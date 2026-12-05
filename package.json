@@ -1,0 +1,47 @@
+{
+  "name": "latch-media-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-reporter=spec client/crypto-worker.test.cjs client/app.test.cjs",
+    "test:mls": "node --test --test-reporter=spec scripts/mls.test.cjs",
+    "test:scripts": "node --test --test-reporter=spec scripts/security-scan.test.cjs scripts/advertise-ip.test.cjs scripts/storage-audit.test.cjs scripts/browser-smoke.test.cjs scripts/call-01-browser-check.test.cjs scripts/load-50p.test.cjs scripts/gate.test.cjs scripts/fips-gate.test.cjs scripts/log-audit.test.cjs scripts/jvb-diag.test.cjs scripts/chrome-log.test.cjs",
+    "test:load": "node scripts/load-50p.cjs",
+    "test:pooled": "node scripts/pooled-acceptance.cjs",
+    "test:shell-browser": "node scripts/shell-smoke.cjs",
+    "test:browser": "node scripts/browser-smoke.cjs",
+    "test:room-fit": "node scripts/room-fit-check.cjs",
+    "test:buttons": "node scripts/button-check.cjs",
+    "test:room-fit:engines": "node scripts/room-fit-check.cjs chromium && node scripts/room-fit-check.cjs firefox && node scripts/room-fit-check.cjs webkit",
+    "check:privacy": "node scripts/check-privacy.cjs",
+    "security:scan": "node scripts/security-scan.cjs",
+    "check:sw": "node scripts/check-sw.cjs",
+    "check:logs": "node scripts/log-audit.cjs",
+    "gate": "node scripts/gate.cjs",
+    "dev": "vite --config client/vite.config.ts",
+    "build": "vite build --config client/vite.config.ts",
+    "typecheck": "tsc -p client/tsconfig.json --noEmit",
+    "test:shell": "vitest run --config client/vite.config.ts",
+    "test:e2e": "node tests/e2e/runner.cjs",
+    "test:e2e:live": "node scripts/test-e2e-live.cjs"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "jsdom": "^30.1.0",
+    "playwright": "1.58.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vite-plugin-pwa": "^1.3.0",
+    "vitest": "^5.0.1"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router-dom": "^7.18.4",
+    "zustand": "5.0.15"
+  }
+}

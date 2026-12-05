@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Share: what you show rises out of the ring. Share screen. -->
+  <path d="M 20 14 A 8 8 0 1 1 4 14 A 8 8 0 1 1 20 14" stroke="currentColor"/>
+  <path d="M 12 14 V 1.5 M 8.5 5 L 12 1.5 L 15.5 5" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg>

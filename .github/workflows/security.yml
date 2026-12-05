@@ -1,0 +1,61 @@
+# Known-vulnerability scans (scripts/security-scan.cjs): govulncheck over both Go services at the
+# Go release the shipped images use, cargo audit over the MLS WebAssembly crate, npm audit over the
+# packages the web client ships. Runs on every pull request and push to main, and every Monday, so
+# an advisory published after a merge still turns this red.
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Any 1.26 Go; the scan switches to the shipped release itself (GOTOOLCHAIN).
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: meet-signal/go.mod
+          cache-dependency-path: meet-signal/go.sum
+
+      - name: Install the scanners (pinned)
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          cargo install cargo-audit --version 0.23.0 --locked
+
+      - name: Scan
+        run: |
+          export PATH="$PATH:$(go env GOPATH)/bin"
+          npm run security:scan
+
+      # The beta gate's suite (passes, requests, grants) is not in the main gate.
+      - name: Beta gate tests
+        working-directory: deploy/beta-gate
+        run: go vet ./... && go test -count=1 ./...
+
+      # The parsers that read what strangers send: 30 s each on every run. Plain `go test` (the gate)
+      # replays only the seeds.
+      - name: Fuzz
+        working-directory: meet-signal
+        run: |
+          go test -run='^$' -fuzz='^FuzzParseAnswer$' -fuzztime=30s ./internal/focus
+          go test -run='^$' -fuzz='^FuzzValidKnock$' -fuzztime=30s ./internal/signal
+          go test -run='^$' -fuzz='^FuzzParseAuth$' -fuzztime=30s ./internal/signal

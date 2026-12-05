@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloche Lines · The grid</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="specimen.css">
+</head>
+<body>
+<main class="sp">
+<header>
+<nav aria-label="Design system"><a href="index.html">Overview</a><a href="colour.html">Colour</a><a href="type.html">Type and voice</a><a href="lines.html">Lines and motion</a><a href="marks.html">Marks</a><a href="components.html">Components</a><a href="grid.html" aria-current="page">The grid</a><button class="cl-btn cl-btn--secondary cl-btn--compact sp-theme" type="button" id="theme">Theme: device</button></nav>
+<p class="cl-label">Cloche design system · Lines</p>
+<h1 class="cl-h1">The grid</h1>
+<p class="cl-lede">In a call the line lives in the gutters. A spine comes down the door side, one rib runs in the gutter under each row, and a short stem rises to each seat.</p>
+</header>
+<section aria-labelledby="g1"><h2 class="cl-h2" id="g1">The rule</h2>
+<div class="sp-row"><button class="cl-btn cl-btn--secondary cl-btn--compact" type="button" id="key">Key change</button><span class="sp-role" id="key-said" role="status"></span></div>
+<div style="overflow-x:auto"><div style="position:relative;width:696px;height:424.0px"><svg width="696" height="424.0" viewBox="0 0 696 424.0" style="position:absolute;inset:0;overflow:visible" fill="none" stroke-linecap="round" aria-hidden="true"><g transform="translate(16.0 18)" stroke="var(--cl-line-strong)" stroke-width="2"><path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79"/></g><path d="M 28.0 52 V 412.0" stroke="var(--cl-line-strong)" stroke-width="2"/><path d="M 28.0 230.0 H 688" stroke="var(--cl-line-strong)" stroke-width="2"/><path d="M 28.0 412.0 H 688" stroke="var(--cl-line-strong)" stroke-width="2"/><path d="M 156.0 230.0 V 218" stroke="var(--cl-line-strong)" stroke-width="1.75"/><path d="M 372.0 230.0 V 218" stroke="var(--cl-line-strong)" stroke-width="1.75"/><path d="M 588.0 230.0 V 218" stroke="var(--cl-line-strong)" stroke-width="1.75"/><path d="M 156.0 412.0 V 400" stroke="var(--cl-line-strong)" stroke-width="1.75"/><path d="M 372.0 412.0 V 400" stroke="var(--cl-line-strong)" stroke-width="1.75"/><path d="M 588.0 412.0 V 400" stroke="var(--cl-line-strong)" stroke-width="1.75"/><g id="pulse"><path pathLength="1" d="M 28.0 52 V 412.0" stroke-width="3"/><path pathLength="1" d="M 28.0 230.0 H 688" stroke-width="3"/><path pathLength="1" d="M 28.0 412.0 H 688" stroke-width="3"/></g></svg><div class="cl-seat" style="position:absolute;left:56px;top:64px;width:200px;height:150px;aspect-ratio:auto"><span class="cl-seat__initial" aria-hidden="true">A</span><span class="cl-seat__name">Ada</span></div><div class="cl-seat" style="position:absolute;left:272px;top:64px;width:200px;height:150px;aspect-ratio:auto"><span class="cl-seat__initial" aria-hidden="true">B</span><span class="cl-seat__name">Ben</span></div><div class="cl-seat" style="position:absolute;left:488px;top:64px;width:200px;height:150px;aspect-ratio:auto" data-state="speaking"><span class="cl-seat__initial" aria-hidden="true">C</span><span class="cl-seat__name">Cleo</span></div><div class="cl-seat" style="position:absolute;left:56px;top:246px;width:200px;height:150px;aspect-ratio:auto"><span class="cl-seat__initial" aria-hidden="true">D</span><span class="cl-seat__name">Mo</span></div><div class="cl-seat" style="position:absolute;left:272px;top:246px;width:200px;height:150px;aspect-ratio:auto"><span class="cl-seat__initial" aria-hidden="true">E</span><span class="cl-seat__name">Sam</span></div><div class="cl-seat" style="position:absolute;left:488px;top:246px;width:200px;height:150px;aspect-ratio:auto"><span class="cl-seat__initial" aria-hidden="true">F</span><span class="cl-seat__name">June</span></div></div></div>
+</section>
+<section aria-labelledby="g2"><h2 class="cl-h2" id="g2">Measures</h2>
+<div class="sp-cards">
+<div class="sp-card"><b>56 px door side</b><p>Holds the spine, and the door mark at its top. <code>--cl-gutter-door</code></p></div>
+<div class="sp-card"><b>32 px between rows</b><p>Holds one rib, centred. <code>--cl-gutter-row</code></p></div>
+<div class="sp-card"><b>16 px between seats</b><p>Room for the outlines, 4 px out on each side. <code>--cl-gutter-seat</code></p></div>
+</div></section>
+<section aria-labelledby="g3"><h2 class="cl-h2" id="g3">Behaviour</h2>
+<div class="sp-cards">
+<div class="sp-card"><h3 class="cl-h3">Seats move</h3><p>Ribs let go while seats move and draw again once they settle. Seat lines fade rather than unwind.</p></div>
+<div class="sp-card"><h3 class="cl-h3">Key change</h3><p>One pulse runs down the spine and along every rib at once, and the room says so in words. Under reduced motion only the words remain.</p></div>
+<div class="sp-card"><h3 class="cl-h3">Phones</h3><p>The spine runs down the left edge with two columns of seats. When a screen is shared, seats sit in a strip with stems off one line.</p></div>
+</div>
+<p>The app’s gallery gap is 12 px today; adopting this rule means widening it to these gutters.</p></section>
+</main>
+<script>
+const root = document.documentElement, themeBtn = document.getElementById('theme');
+const modes = ['device', 'light', 'dark'];
+function setTheme(m) { if (m === 'device') delete root.dataset.theme; else root.dataset.theme = m; themeBtn.textContent = 'Theme: ' + m; }
+themeBtn.addEventListener('click', () => setTheme(modes[(modes.indexOf(themeBtn.textContent.slice(7)) + 1) % 3]));
+function replay(scope) { scope.querySelectorAll('svg.demo, .replay').forEach(el => el.replaceWith(el.cloneNode(true))); }
+
+document.getElementById('key').addEventListener('click', () => {
+  document.querySelectorAll('#pulse path').forEach(p => { p.classList.remove('cl-pulse'); p.getBoundingClientRect(); p.classList.add('cl-pulse'); });
+  document.getElementById('key-said').textContent = 'The room’s key changed. Everyone is still on it.';
+});
+</script>
+</body>
+</html>

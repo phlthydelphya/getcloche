@@ -1,0 +1,37 @@
+# FU-NOLOG-3 / BETA-01 G2: TLS in front of meet-signal; Caddy writes no request record.
+# Vetted by sec rev 2026-10-05 at 32cc037 for Caddy v2.10.2 (behaviour runs on the v2.9.1 image; R-5 live test owed).
+{
+	# Discard every runtime log, including the error log that otherwise
+	# records client IP and the full URL (room id and tokens) on a 502.
+	log default {
+		output discard
+	}
+	# No admin API and no autosaved config: nothing changes at runtime,
+	# nothing extra is written to the config directory.
+	admin off
+	persist_config off
+	# Vetted for Caddy v2.10.2 only (sec rev, 2026-10-05, repo 32cc037). read_body maps to Go's
+	# http.Server.ReadTimeout. It is safe for WebSockets only because v2.10.2's x/net (v0.42.0) keeps
+	# RFC 8441 extended CONNECT off by default; with it on, every WebSocket over HTTP/2 dies at 10 s.
+	# Never set GODEBUG=http2xconnect=1 on this container. Any image change re-opens Q-14 (re-vet).
+	servers {
+		protocols h1 h2
+		timeouts {
+			read_header 5s
+			read_body 10s
+			idle 2m
+		}
+	}
+}
+
+# Set LATCH_DOMAIN to the public host name; Caddy obtains the certificate.
+{$LATCH_DOMAIN} {
+	# No `log` directive: per-request access logging stays off.
+
+	# FU-4: /<room>/ -> /<room>. Room ids match meet-signal's rule
+	# ^[A-Za-z0-9_-]{1,64}$ (meet-signal/internal/site/handlers.go:10).
+	@trailingRoom path_regexp trailingRoom ^/([A-Za-z0-9_-]{1,64})/$
+	redir @trailingRoom /{re.trailingRoom.1} 308
+
+	reverse_proxy meet-signal:8080
+}

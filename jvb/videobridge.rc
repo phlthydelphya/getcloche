@@ -1,0 +1,7 @@
+# NOLOG-01: the bridge's start script (jvb.sh) reads this file. The image starts
+# the JVM with a heap dump on out-of-memory and an error report file on a crash,
+# both written to /tmp, and a performance-counter file while it runs. A crash
+# can also leave a core dump and a compiler replay file. Each would put the
+# bridge's memory or state on disk, so all five are switched off. The error
+# report goes to the console instead, which is not kept.
+JAVA_SYS_PROPS="$JAVA_SYS_PROPS -XX:-HeapDumpOnOutOfMemoryError -XX:+ErrorFileToStderr -XX:-UsePerfData -XX:-CreateCoredumpOnCrash -XX:-DumpReplayDataOnError"

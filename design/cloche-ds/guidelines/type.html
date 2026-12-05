@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloche Lines · Type and voice</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="specimen.css">
+</head>
+<body>
+<main class="sp">
+<header>
+<nav aria-label="Design system"><a href="index.html">Overview</a><a href="colour.html">Colour</a><a href="type.html" aria-current="page">Type and voice</a><a href="lines.html">Lines and motion</a><a href="marks.html">Marks</a><a href="components.html">Components</a><a href="grid.html">The grid</a><button class="cl-btn cl-btn--secondary cl-btn--compact sp-theme" type="button" id="theme">Theme: device</button></nav>
+<p class="cl-label">Cloche design system · Lines</p>
+<h1 class="cl-h1">Type and voice</h1>
+<p class="cl-lede">One family, Nunito, in four weights: a rounded sans whose stroke ends are round like the line’s. Monospace appears only for room names and event logs.</p>
+</header>
+<section aria-labelledby="t1"><h2 class="cl-h2" id="t1">Scale</h2>
+<div><div class="sp-specimen"><span><b>Display</b>64 / 68 · 700 · −0.03em</span><p class="cl-display" style="max-width:none">Step inside.</p></div><div class="sp-specimen"><span><b>Heading 1</b>40 / 44 · 700 · −0.02em</span><p class="cl-h1" style="max-width:none">Mo is at the door.</p></div><div class="sp-specimen"><span><b>Heading 2</b>28 / 34 · 700 · −0.01em</span><p class="cl-h2" style="max-width:none">Your room is ready.</p></div><div class="sp-specimen"><span><b>Heading 3</b>20 / 26 · 600</span><p class="cl-h3" style="max-width:none">Who can come in</p></div><div class="sp-specimen"><span><b>Body large</b>18 / 27 · 400</span><p class="cl-lede" style="max-width:none">Encrypted, so what’s said in the room stays with the people in it.</p></div><div class="sp-specimen"><span><b>Body</b>16 / 24 · 400</span><p class="" style="max-width:none">One knock is plenty. The host will hear it.</p></div><div class="sp-specimen"><span><b>Small</b>14 / 20 · 500</span><p class="cl-small" style="max-width:none">Camera off · Muted · Host</p></div><div class="sp-specimen"><span><b>Label</b>12 / 16 · 700 · +0.08em · capitals</span><p class="cl-label" style="max-width:none">Your room</p></div><div class="sp-specimen"><span><b>Mono</b>15 / 22 · system mono</span><p class="cl-code" style="max-width:none">late-night-letters</p></div></div>
+<p>Nothing under 12 px, in the room or out of it. Ledes wrap at 64 characters.</p></section>
+<section aria-labelledby="t2"><h2 class="cl-h2" id="t2">Voice</h2>
+<div class="sp-cards"><div class="sp-card"><h3 class="cl-h3">A good host</h3><p>Warm and plain, never a security vendor. Say “encrypted”, never “E2EE” or “MLS”.</p></div><div class="sp-card"><h3 class="cl-h3">The room is a place</h3><p>Knock, let in, step out, cover closed. People move through a room, not a session.</p></div><div class="sp-card"><h3 class="cl-h3">Sentence case</h3><p>Full stops on statements, even short ones. Capitals only for labels.</p></div><div class="sp-card"><h3 class="cl-h3">Calm</h3><p>No exclamation marks, no emoji. Reassure in one short line, then stop.</p></div></div></section>
+</main>
+<script>
+const root = document.documentElement, themeBtn = document.getElementById('theme');
+const modes = ['device', 'light', 'dark'];
+function setTheme(m) { if (m === 'device') delete root.dataset.theme; else root.dataset.theme = m; themeBtn.textContent = 'Theme: ' + m; }
+themeBtn.addEventListener('click', () => setTheme(modes[(modes.indexOf(themeBtn.textContent.slice(7)) + 1) % 3]));
+function replay(scope) { scope.querySelectorAll('svg.demo, .replay').forEach(el => el.replaceWith(el.cloneNode(true))); }
+</script>
+</body>
+</html>

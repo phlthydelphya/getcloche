@@ -1,0 +1,225 @@
+/* Inside a panel the share panel is the panel's body, not a card of its own. */
+.latch-flyout .share-panel { background: none; padding: 0; margin: 0; border-radius: 0; }
+/* ROOM-FIT: the legacy call fills the stage's tile area and never grows past it. The
+   frame never scrolls (room.css:160), so the tiles shrink to fit instead. UX-01's
+   GalleryView replaces #grid later; the room-fit check stays as the guard. */
+.latch-room-tiles > .latch-legacy-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-space-2);
+  block-size: 100%;
+  min-block-size: 0;
+}
+/* UX-03: app.js keeps #status and the audio in .legacy-call; the layout below renders the video. */
+.latch-legacy-stage > .legacy-call { flex: none; }
+/* #grid keeps only audio and the sharer's own preview (app.js sharePreview); show it only for the preview. */
+.legacy-call #grid:not(:has(video)) { display: none; }
+/* In the room the sharer's own share is on the stage (the screen share view), so the old preview
+   strip stays hidden there. Hidden audio still plays. */
+.latch-legacy-stage .legacy-call #grid { display: none; }
+/* ROOM-FIT: #grid is one strip of small thumbnails, never a column. Stacked, four of them took
+   552px of a 608px phone stage and left the tiles none, so their Pin buttons sat under the dock.
+   The strip's height is capped by the viewport, and the thumbnails share its width. */
+.latch-legacy-stage .legacy-call #grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 10.5rem);
+  grid-template-rows: minmax(0, 1fr);
+  justify-content: start;
+  block-size: clamp(3.5rem, 18dvh, calc(8rem + 2 * var(--cl-space-2)));
+}
+.latch-legacy-stage .legacy-call #grid > video.tile { max-block-size: 8rem; }
+/* Short landscape phones: the strip turns into a column on the right, so the tiles keep the height. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .latch-room-tiles > .latch-legacy-stage { flex-direction: row-reverse; }
+  .latch-legacy-stage > .legacy-call { flex: 0 0 min(22%, 9rem); min-block-size: 0; display: flex; flex-direction: column; }
+  .latch-legacy-stage .legacy-call #grid {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-auto-rows: minmax(0, 6rem);
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    block-size: auto;
+  }
+  .latch-legacy-layout { flex: 1; min-inline-size: 0; }
+}
+.latch-legacy-layout {
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-space-2);
+  overflow: hidden;
+}
+.latch-legacy-layout > [role='toolbar'] { flex: none; align-self: flex-start; }
+.latch-legacy-layout-body { flex: 1; min-block-size: 0; overflow: hidden; }
+.legacy-call #status { flex: none; margin: 0; padding-inline: var(--cl-space-4); color: var(--cl-text); font-size: 14px; }
+.legacy-call #status:empty { display: none; }
+.legacy-call #grid {
+  flex: 1;
+  min-block-size: 0;
+  display: grid;
+  gap: var(--cl-space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  padding: var(--cl-space-2);
+}
+.legacy-call #grid > video.tile {
+  inline-size: 100%;
+  /* Not block-size: 100%: WebKit resolves a % block size on a grid item against the grid container,
+     not the grid area, so each tile took the whole grid's height (probe-a5b-webkit-fit.out). */
+  block-size: auto;
+  align-self: stretch;
+  min-block-size: 0;
+  object-fit: contain;
+  border-radius: var(--cl-radius-panel);
+  background: var(--cl-surface);
+}
+/* The device lists, shared by the pre-join (prejoin.css restyles them inside .pj-page) and
+   the room dock's device popovers (CallDock, room.css). The Green Room's own rules are in
+   prejoin.css since UI Pass 3. Rows that read as a menu, the chosen one on rose-wash with a check. */
+.latch-prejoin-list { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 4px; }
+.latch-prejoin-list > hr { margin: 3px 4px; border: 0; border-block-start: 1px solid var(--cl-hairline); }
+/* One device picker (DeviceList): a field with the device in use that drops down the others. The
+   list unfolds in the flow, so a scrolling panel or a popover never clips it; its scrollbar is
+   hidden and its ends fade, so a long list still reads as one that scrolls. */
+.latch-device { display: flex; flex-direction: column; gap: 4px; }
+.latch-device-label {
+  margin: 4px 8px 1px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cl-text-2);
+}
+.latch-device-row { display: flex; align-items: center; gap: 10px; }
+.latch-device-icon { flex: none; display: grid; place-items: center; inline-size: 15px; color: var(--cl-text-2); }
+.latch-device:has(.latch-device-icon) > .latch-device-list { margin-inline-start: 25px; }
+.latch-device-field {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  block-size: 34px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+.latch-device-field[aria-expanded='true'] { border-color: currentColor; }
+.latch-device-field:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 1px; }
+.latch-device-field:disabled { cursor: default; opacity: 0.55; }
+.latch-device-value { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.latch-device-chevron { flex: none; }
+.latch-device[data-open] .latch-device-chevron { transform: rotate(180deg); }
+.latch-device-list {
+  margin: 0;
+  padding: 6px 4px;
+  list-style: none;
+  max-block-size: 140px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: 8px;
+  background: var(--cl-surface);
+  box-shadow: inset 0 0 0 1px var(--cl-hairline);
+  -webkit-mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 8px), transparent);
+  mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 8px), transparent);
+}
+.latch-device-list::-webkit-scrollbar { display: none; }
+.latch-device-list[hidden] { display: none; }
+.latch-prejoin-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  inline-size: 100%;
+  box-sizing: border-box;
+  min-block-size: 23px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cl-text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.latch-device-option[data-active] { background: color-mix(in srgb, var(--cl-text) 10%, var(--cl-surface)); }
+.latch-prejoin-check { visibility: hidden; color: var(--cl-accent); }
+.latch-device-option[aria-selected='true'] .latch-prejoin-check { visibility: visible; }
+.latch-prejoin-option:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 1px; }
+.latch-prejoin-option:disabled { cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .latch-device-chevron { transition: transform 0.2s ease-out; }
+  :root[data-motion='still'] .latch-device-chevron { transition: none; }
+}
+/* The design system's Toggle: a small squared slab, tangerine when on (the Lines switch roles), with a dot stamped on its knob. */
+.latch-prejoin-track {
+  position: relative;
+  flex: none;
+  inline-size: 38px;
+  block-size: 18px;
+  border-radius: 5px;
+  background: var(--cl-switch-track);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.35s ease;
+}
+.latch-prejoin-track > span {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  display: grid;
+  place-items: center;
+  inline-size: 18px;
+  block-size: 14px;
+  border-radius: 4px;
+  background: var(--cl-switch-knob);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.26s cubic-bezier(0.3, 1.35, 0.5, 1), background-color 0.26s ease;
+}
+.latch-prejoin-track > span::after { content: ''; inline-size: 4px; block-size: 4px; border-radius: 50%; background: var(--cl-whipped-cream); opacity: 0.6; }
+.latch-prejoin-switch[aria-checked='true'] .latch-prejoin-track { background: var(--cl-switch-track-on); }
+.latch-prejoin-switch[aria-checked='true'] .latch-prejoin-track > span { transform: translateX(16px); background: var(--cl-switch-knob-on); }
+.latch-prejoin-switch[aria-checked='true'] .latch-prejoin-track > span::after { opacity: 1; }
+[dir='rtl'] .latch-prejoin-switch[aria-checked='true'] .latch-prejoin-track > span { transform: translateX(-16px); }
+.latch-prejoin-switch:disabled { opacity: 0.55; }
+/* The camera effects (EffectsList): the switches, then Follow with Off, Me and Group as three
+   small squared choices, the chosen one gold like a switch that is on. */
+.latch-effects { display: flex; flex-direction: column; gap: 2px; }
+.latch-effects-follow { cursor: default; }
+.latch-effects-choices { display: inline-flex; gap: 3px; }
+.latch-effects-choices > button {
+  min-inline-size: 44px;
+  min-block-size: 20px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--cl-switch-track);
+  color: var(--cl-whipped-cream);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.latch-effects-choices > button[aria-checked='true'] { background: var(--cl-switch-track-on); }
+.latch-effects-choices > button:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 1px; }
+.latch-effects-choices > button:disabled { cursor: default; opacity: 0.55; }
+@media (pointer: coarse) { .latch-effects-choices > button { min-block-size: 32px; } }
+@media (pointer: coarse) { .latch-prejoin-option, .latch-device-field { min-block-size: 44px; } }
+/* A burst of knocks scrolls inside its own list instead of pushing the tiles out. */
+.latch-legacy-notices { max-block-size: 30dvh; overflow-y: auto; }
+
+
+.latch-chat-claim {
+  margin: 0 0 var(--cl-space-2);
+  color: var(--cl-text-2);
+  font-size: 0.8125rem;
+}

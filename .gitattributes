@@ -1,0 +1,9 @@
+* text=auto
+
+# Scripts copied into Linux images must keep LF or `sh` fails on the shebang.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
+
+# Read by a shell inside the Linux bridge image: a CR breaks the JVM flags (NOLOG-01).
+jvb/videobridge.rc text eol=lf

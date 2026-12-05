@@ -1,0 +1,76 @@
+/* Cloche Lines: colour (design canvas "Cloche Design System — Lines", Colour board; see ../SOURCES.md).
+   Whipped cream and chocolate carry the interface. Fruit is for shapes, buttons and tiles, never for
+   long text. The dark theme is the avocado: skin and shade around an espresso stone.
+
+   Light and dark follow the device. Every role is one light-dark() pair, so the theme comes from
+   color-scheme: the device's by default, or forced with data-theme="light" | "dark" on any element.
+   Ratios: node design/cloche-ds/tokens/contrast.cjs (WCAG 2.x; 4.5 text, 3 marks, edges, focus). */
+:root {
+  color-scheme: light dark;
+
+  /* Cream and chocolate */
+  --cl-whipped-cream: #FBF6EE;   /* light ground */
+  --cl-cream: #EFE4D3;           /* surfaces, seats and tiles */
+  --cl-creme: #E3D6C3;           /* decorative hairlines only */
+  --cl-cocoa: #745343;           /* secondary text and control edges on light */
+  --cl-chocolate: #3E2A22;       /* text, lines and marks */
+  --cl-night-chocolate: #2A1E19; /* text on tangerine in the dark theme; poster grounds */
+  --cl-espresso: #3A2B24;        /* seats in the dark theme */
+  --cl-biscuit: #C4AF9C;         /* secondary text on espresso seats */
+
+  /* Fruit */
+  --cl-tangerine: #F28C38;       /* primary buttons and fills; accent lines on dark */
+  --cl-ripe-tangerine: #E0661E;  /* primary hover; large blocks and tiles */
+  --cl-burnt-tangerine: #B8471A; /* accent lines; accent text on whipped cream; Leave */
+  --cl-paprika: #9C3B17;         /* accent lines on pistachio; accent text on cream surfaces */
+  --cl-limoncello: #F4DE7A;      /* fills and highlights; focus on dark */
+  --cl-pistachio: #B5CC98;       /* fills and tiles; secondary text and edges on dark */
+  --cl-avocado: #475724;         /* deep blocks and tiles; pressed and selected on dark */
+  --cl-mousse: #8A6452;          /* chocolate mousse: tiles and blocks */
+
+  /* Avocado, the dark theme's grounds */
+  --cl-avocado-skin: #212A16;    /* dark ground */
+  --cl-avocado-shade: #33401F;   /* dark surfaces: panels, the dock, fields */
+
+  /* Roles: light-dark(light, dark) */
+  --cl-ground: light-dark(var(--cl-whipped-cream), var(--cl-avocado-skin));
+  --cl-surface: light-dark(var(--cl-cream), var(--cl-avocado-shade));
+  --cl-seat: light-dark(var(--cl-cream), var(--cl-espresso));
+  --cl-text: light-dark(var(--cl-chocolate), var(--cl-whipped-cream));
+  --cl-text-2: light-dark(var(--cl-cocoa), var(--cl-pistachio));
+  --cl-edge: light-dark(var(--cl-cocoa), var(--cl-pistachio));          /* field and control edges, floor 3 */
+  --cl-hairline: light-dark(var(--cl-creme), rgb(251 246 238 / 14%));   /* decorative dividers, no floor */
+  --cl-line: light-dark(var(--cl-chocolate), var(--cl-whipped-cream));  /* the thread; drawn at 40-70% */
+  --cl-line-quiet: color-mix(in srgb, var(--cl-line) 40%, transparent); /* seat outlines at rest */
+  --cl-line-strong: color-mix(in srgb, var(--cl-line) 70%, transparent);/* the spine and ribs */
+  --cl-accent: light-dark(var(--cl-burnt-tangerine), var(--cl-tangerine)); /* speaking, the pulse, accent strokes */
+  /* Accent and Leave words on a surface card: burnt tangerine on cream is 4.2:1, so a card re-points
+     --cl-accent and --cl-leave to this. The dark theme keeps tangerine. */
+  --cl-accent-on-surface: light-dark(var(--cl-paprika), var(--cl-tangerine));
+  --cl-primary: var(--cl-tangerine);
+  --cl-primary-hover: var(--cl-ripe-tangerine);
+  --cl-on-primary: light-dark(var(--cl-chocolate), var(--cl-night-chocolate));
+  --cl-on-primary-hover: var(--cl-night-chocolate); /* chocolate on ripe tangerine is 3.9:1 */
+  --cl-focus: light-dark(var(--cl-chocolate), var(--cl-limoncello));
+
+  /* Call buttons: rest and pressed */
+  --cl-call: light-dark(var(--cl-cream), var(--cl-avocado));
+  --cl-call-ring: light-dark(var(--cl-chocolate), var(--cl-whipped-cream));
+  --cl-call-accent: light-dark(var(--cl-burnt-tangerine), var(--cl-tangerine));
+  --cl-call-pressed: light-dark(var(--cl-chocolate), var(--cl-whipped-cream));
+  --cl-call-pressed-ring: light-dark(var(--cl-whipped-cream), var(--cl-chocolate));
+  --cl-call-pressed-accent: light-dark(var(--cl-tangerine), var(--cl-burnt-tangerine));
+
+  /* Leave: the only burnt-tangerine button in a call (tangerine in the dark theme) */
+  --cl-leave: light-dark(var(--cl-burnt-tangerine), var(--cl-tangerine));
+  --cl-on-leave: light-dark(var(--cl-whipped-cream), var(--cl-night-chocolate));
+
+  /* Switch */
+  --cl-switch-track: light-dark(var(--cl-creme), var(--cl-avocado-shade));
+  --cl-switch-track-on: var(--cl-tangerine);
+  --cl-switch-knob: var(--cl-ground);
+  --cl-switch-knob-on: light-dark(var(--cl-chocolate), var(--cl-night-chocolate));
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }

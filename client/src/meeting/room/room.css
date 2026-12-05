@@ -1,0 +1,787 @@
+/* The Latch meeting room. One file for the folder, latch_-prefixed classes, the Lines roles only
+   (room-lines.css, loaded after this sheet, restyles the room on them). */
+
+/* The privacy mark (design/BRAND.md §14): the half arch, wordless until tapped. The state word
+   stays in the element for screen readers and the browser checks, but is not drawn. */
+.cloche-privacy { position: relative; display: inline-flex; }
+.latch-status-pill { display: inline-flex; }
+.cloche-privacy-button {
+  display: inline-grid; place-items: center;
+  inline-size: var(--cl-touch); block-size: var(--cl-touch);
+  padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--cl-text-2); cursor: pointer;
+}
+.cloche-privacy-button:hover, .cloche-privacy-button[aria-expanded="true"] { background: color-mix(in srgb, var(--cl-text) 10%, transparent); }
+.cloche-privacy-button:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 2px; }
+.cloche-privacy-arch { display: block; inline-size: 16px; block-size: auto; }
+[data-security="failed"] .cloche-privacy-arch { color: var(--cl-text-2); }
+.cloche-privacy-word {
+  position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.cloche-privacy-card {
+  position: absolute; inset-block-start: calc(100% + 8px); inset-inline-start: 0; z-index: 6;
+  display: grid; gap: 4px;
+  inline-size: max-content; max-inline-size: min(260px, calc(100vw - 32px));
+  padding: 12px 16px; border: 1px solid var(--cl-hairline); border-radius: var(--cl-radius-card);
+  background: var(--cl-surface); color: var(--cl-text); box-shadow: none;
+  font-size: 13px; line-height: 1.4;
+}
+.cloche-privacy-card[hidden] { display: none; }
+.cloche-privacy-card-word { font-size: 14px; font-weight: 650; }
+.cloche-privacy-card-line { color: var(--cl-text-2); }
+/* Visible encryption v1: the room code in the drawer, read aloud group by group. */
+.cloche-privacy-code-block {
+  display: grid; gap: 6px; margin-block-start: 6px; padding-block-start: 10px;
+  border-block-start: 1px solid var(--cl-hairline);
+}
+.cloche-privacy-code-label { font-size: 12px; font-weight: 650; color: var(--cl-text-2); }
+.cloche-privacy-code {
+  display: flex; flex-wrap: wrap; gap: 4px 10px;
+  font-size: 18px; font-weight: 650; letter-spacing: 0.04em; font-variant-numeric: tabular-nums;
+}
+.cloche-privacy-asked { font-weight: 600; }
+.cloche-privacy-ask {
+  justify-self: start; min-block-size: 32px; padding: 4px 12px; border: 1px solid var(--cl-hairline);
+  border-radius: var(--cl-radius-card); background: transparent; color: var(--cl-text); font: inherit; font-weight: 600; cursor: pointer;
+}
+.cloche-privacy-ask:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .cloche-privacy-button { position: relative; }
+  .cloche-privacy-button::before { content: ""; position: absolute; inset: 50% auto auto 50%; inline-size: 44px; block-size: 44px; transform: translate(-50%, -50%); }
+}
+
+/* The dock: a floating bar at the bottom centre of the stage (CALL-01 brief :169). It takes its
+   own row below the tiles, so the stage ends above it and nothing sits under it; the bar keeps
+   its shadow and the 16px gap below. The stage itself never animates; controls do. */
+.latch-dock {
+  flex: none;
+  padding-block-end: var(--cl-space-4);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.latch-dock-bar {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cl-space-2);
+  padding: var(--cl-space-2);
+  border: 1px solid var(--cl-edge);
+  border-radius: var(--cl-radius-panel);
+  background: var(--cl-ground);
+  box-shadow: none;
+}
+.latch-dock-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cl-space-2);
+  min-height: var(--cl-touch);
+  padding: var(--cl-space-2) var(--cl-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--cl-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.latch-dock-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.latch-dock-label { display: inline-block; }
+/* Resting means off: a text-tinted surface. */
+.latch-dock-button--resting { background: color-mix(in srgb, var(--cl-text) 8%, var(--cl-surface)); }
+/* A panel button is open: raised surface, and a 2px inset rule under the label. */
+.latch-dock-button--open {
+  background: var(--cl-surface);
+  box-shadow: inset 0 -2px 0 0 var(--cl-text-2);
+}
+/* Step out: a 2px outline in the leave colour (--cl-leave), never red. The label is what marks
+   it, and it stays at every width. */
+.latch-dock-button--step-out { border: 2px solid var(--cl-leave); }
+.latch-dock-divider {
+  width: 1px;
+  align-self: stretch;
+  margin: var(--cl-space-1) var(--cl-space-1);
+  background: var(--cl-edge);
+}
+.latch-dock-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--cl-radius-pill);
+  /* Colours are set once, in the Cloche room finish below (caution plate with ink text). */
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--cl-weight-semibold);
+}
+.latch-icon { flex: none; }
+/* More opens a small list above its button: a disclosure, not a menu (UX-01 A3). */
+.latch-dock-more { position: relative; display: grid; }
+.latch-dock-popout {
+  position: absolute;
+  inset-block-end: calc(100% + var(--cl-space-2));
+  inset-inline-end: 0;
+  margin: 0;
+  padding: var(--cl-space-2);
+  list-style: none;
+  border: 1px solid var(--cl-hairline);
+  border-radius: var(--cl-radius-panel);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  box-shadow: none;
+}
+.latch-dock-popout-item {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: var(--cl-touch);
+  padding: 0 var(--cl-space-4);
+  border: 0;
+  border-radius: var(--cl-radius-field);
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* Below 720px the bar becomes a grid, and phone order puts Camera first. With chat it is 3 + 2. */
+@media (max-width: 719px) {
+  .latch-dock-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .latch-dock[data-chat="true"] .latch-dock-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .latch-dock-button--camera { order: 1; }
+  .latch-dock-button--mic { order: 2; }
+  .latch-dock-button--people { order: 3; }
+  .latch-dock-button--chat { order: 4; }
+  .latch-dock-more { order: 4; }
+  .latch-dock-button--end, .latch-dock-button--step-out { order: 5; }
+  .latch-dock-divider { display: none; }
+  .latch-dock-button { padding-inline: var(--cl-space-2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .latch-dock-button { transition: background-color var(--cl-dur-state) var(--cl-ease-state); }
+}
+
+/* Tile parts, for VideoTile (UX-01) later. They do not go into the room yet. */
+.latch-nameplate {
+  display: inline-block;
+  max-width: 100%;
+  padding: var(--cl-space-1) var(--cl-space-2);
+  border-radius: var(--cl-radius-pill);
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--cl-weight-semibold);
+}
+.latch-nameplate--ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.latch-resting-chip {
+  display: inline-block;
+  padding: var(--cl-space-1) var(--cl-space-2);
+  border-radius: var(--cl-radius-pill);
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 12px;
+  line-height: 16px;
+}
+.latch-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.latch-avatar--accent { background: var(--cl-tangerine); }
+.latch-avatar--front { background: var(--cl-avocado); }
+.latch-avatar--you { background: transparent; }
+/* Art colours are decorative, so the initial is large: 32px on a 64px circle. The ink follows
+   the edition, because the art fills invert between them. */
+.latch-avatar-initial {
+  font-family: var(--cl-font);
+  font-size: 32px;
+  line-height: 1;
+  font-weight: var(--cl-weight-bold);
+  color: var(--cl-text);
+}
+.latch-avatar-u { inline-size: 100%; block-size: 100%; object-fit: contain; }
+
+/* The room frame. It fills the viewport and never scrolls: only panel bodies do. */
+.latch-room {
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+  overflow: hidden;
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+}
+.latch-room *, .latch-room *::before, .latch-room *::after { box-sizing: border-box; }
+/* Room redesign R1: one sheet holds the header, the stage and the panels. */
+.latch-room-sheet { display: flex; flex-direction: column; flex: 1; min-block-size: 0; }
+.latch-room-header {
+  display: flex;
+  align-items: center;
+  gap: var(--cl-space-4);
+  flex: none;
+  min-block-size: 64px;
+  padding-inline: var(--cl-space-4);
+  border-bottom: 1px solid var(--cl-hairline);
+  background: var(--cl-ground);
+}
+.latch-room-divider {
+  inline-size: 1px;
+  block-size: 24px;
+  background: var(--cl-hairline);
+}
+.latch-room-heading {
+  margin: 0;
+  font-size: 25px;
+  line-height: 30px;
+  font-weight: var(--cl-weight-bold);
+  letter-spacing: -0.04em;
+}
+.latch-room-body {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+  position: relative;
+}
+.latch-room-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-inline-size: 0;
+  margin: var(--cl-space-4);
+  border-radius: var(--cl-radius-panel);
+  background: var(--cl-ground);
+  color: var(--cl-text);
+}
+.latch-room-stage :focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 3px; }
+.latch-room-status { flex: none; }
+.latch-room-meta {
+  flex: none;
+  margin: 0;
+  color: var(--cl-text-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.latch-room-notices { flex: none; }
+/* The tiles are the wiring's: the frame gives them the space and stays out of their grid. */
+.latch-room-tiles { flex: 1; min-block-size: 0; }
+.latch-room-flyouts { flex: none; }
+/* Tablet and desktop panels reserve their own column; they never cover a camera. */
+.latch-room[data-layout="stack"] .latch-room-flyouts {
+  inline-size: clamp(260px, 30vw, 328px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-space-4);
+  margin-block: var(--cl-space-4);
+  margin-inline-end: var(--cl-space-4);
+  min-block-size: 0;
+}
+/* Phone panels reserve the lower half of the room, with cameras resizing above them. */
+.latch-room[data-layout="sheet"] .latch-room-body { flex-direction: column; }
+.latch-room[data-layout="sheet"] .latch-room-flyouts {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 48%;
+  min-block-size: 0;
+  max-block-size: 48%;
+  margin: 0 16px 16px;
+  padding: 0;
+}
+.latch-room[data-layout="sheet"] .latch-room-stage { min-block-size: 0; flex-basis: 52%; }
+.latch-room-flyouts:not(:has(.latch-flyout)) { display: none !important; }
+.cloche-flyout-anchor, .cloche-flyout-mount { display: contents; }
+.latch-flyout-stack:has([data-detached="true"]) .latch-flyout:not([data-collapsed="true"]) { flex: 1; max-height: none !important; }
+.cloche-popout-window { padding: 6px; min-inline-size: 0; min-block-size: 0; }
+.cloche-popout-window .latch-flyout { flex: 1; max-height: none !important; min-inline-size: 0; min-block-size: 0; border-radius: 12px; margin: 0; overflow: hidden; }
+.cloche-popout-window .latch-flyout-header { flex-wrap: wrap; gap: 4px; padding: 6px 8px; min-block-size: 40px; }
+.cloche-popout-window .latch-flyout-title { min-inline-size: 0; font-size: 16px; line-height: 20px; overflow-wrap: anywhere; }
+.cloche-popout-window .latch-flyout-header-buttons { gap: 0; flex-wrap: wrap; }
+.cloche-popout-window .latch-flyout-body { padding: 8px; }
+.cloche-popout-window .latch-flyout-count { min-inline-size: 20px; block-size: 20px; padding-inline: 4px; }
+.cloche-popout-window .latch-chat { min-inline-size: 0; }
+.cloche-popout-window .latch-chat-picker { inline-size: 100%; min-inline-size: 0; }
+.cloche-popout-window .cloche-person-actions .latch-dock-popout { position: fixed; inset: auto 8px 8px; inline-size: auto; max-inline-size: none; min-inline-size: 0; max-block-size: calc(100dvh - 16px); }
+.cloche-popout-blocked { color: var(--cl-text-2); font-size: 13px; margin: 0 0 12px; }
+
+/* The flyouts: cards on the canvas beside the stage. The stack is a definite-height column, so
+   a panel's max-height is a share of the column and not of itself. */
+.latch-flyout-stack { display: flex; flex-direction: column; gap: var(--cl-space-4); flex: 1; min-block-size: 0; }
+.latch-flyout {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-block-size: 0;
+  inline-size: 100%;
+  border: 1px solid var(--cl-hairline);
+  border-radius: var(--cl-radius-panel);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  box-shadow: none;
+}
+.latch-flyout--fill { flex: 1 1 auto; }
+/* The sheet is a non-modal <dialog open>, which the UA positions absolutely; static puts it back in
+   the flyout column, so it rises from the bottom edge instead of opening below it. */
+.latch-flyout--sheet {
+  position: static;
+  border: none;
+  border-radius: var(--cl-radius-panel) var(--cl-radius-panel) 0 0;
+  box-shadow: none;
+  max-block-size: 100%;
+}
+.latch-flyout-header {
+  display: flex;
+  align-items: center;
+  gap: var(--cl-space-2);
+  flex: none;
+  padding: var(--cl-space-2) var(--cl-space-2) var(--cl-space-2) var(--cl-space-4);
+  border-bottom: 1px solid var(--cl-hairline);
+}
+.latch-flyout-title {
+  margin: 0;
+  font-size: 25px;
+  line-height: 30px;
+  font-weight: var(--cl-weight-bold);
+  letter-spacing: -0.04em;
+}
+.latch-flyout-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 24px;
+  block-size: 24px;
+  padding-inline: var(--cl-space-2);
+  border-radius: var(--cl-radius-pill);
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--cl-weight-semibold);
+}
+.latch-flyout-header-buttons { margin-inline-start: auto; display: flex; gap: var(--cl-space-1); }
+.latch-flyout-header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 40px;
+  min-block-size: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--cl-radius-field);
+  background: transparent;
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 14px;
+  cursor: pointer;
+}
+.latch-flyout-header-button:hover { background: var(--cl-ground); }
+/* Only the body scrolls. */
+.latch-flyout-body {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: var(--cl-space-3) var(--cl-space-4) var(--cl-space-4);
+}
+.latch-flyout :focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 3px; }
+
+/* Who’s here */
+.latch-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--cl-space-1); }
+.latch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--cl-space-3);
+  padding: var(--cl-space-1) var(--cl-space-2);
+  border-radius: var(--cl-radius-field);
+}
+.latch-row-text { display: grid; gap: var(--cl-space-1); min-inline-size: 0; }
+/* A row is smaller than a tile, but the initial stays at 24px or more. */
+.latch-row .latch-avatar { inline-size: 44px; block-size: 44px; }
+.latch-row .latch-avatar-initial { font-size: 24px; }
+.latch-row-name {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--cl-weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.latch-row .latch-resting-chip {
+  background: var(--cl-ground);
+  color: var(--cl-text-2);
+  justify-self: start;
+}
+.latch-bring-button {
+  inline-size: 100%;
+  min-block-size: var(--cl-touch);
+  margin-block-start: var(--cl-space-3);
+  border: 1px solid var(--cl-hairline);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--cl-weight-semibold);
+  cursor: pointer;
+}
+.latch-bring-button:hover { background: var(--cl-ground); }
+
+/* The host's waiting room, above the people in the room. */
+.latch-waiting { margin-block-end: var(--cl-space-3); }
+.latch-section-title {
+  margin: 0 0 var(--cl-space-1);
+  padding-inline: var(--cl-space-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--cl-weight-semibold);
+  color: var(--cl-text-2);
+}
+.latch-row--waiting { align-items: flex-start; padding-inline: var(--cl-space-2); border-radius: var(--cl-radius-field); background: var(--cl-ground); }
+.latch-row--waiting + .latch-row--waiting { margin-block-start: var(--cl-space-1); }
+.latch-waiting-actions { display: flex; flex-wrap: wrap; gap: var(--cl-space-1); }
+.latch-waiting-button {
+  min-block-size: var(--cl-touch);
+  padding-inline: var(--cl-space-3);
+  border: 1px solid var(--cl-hairline);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--cl-weight-semibold);
+  cursor: pointer;
+}
+.latch-waiting-button:hover:not(:disabled) { background: var(--cl-ground); }
+.latch-waiting-button:disabled { cursor: default; opacity: 0.6; }
+.latch-waiting-button--primary { background: var(--cl-text); color: var(--cl-surface); border-color: var(--cl-text); }
+.latch-waiting-button--primary:hover:not(:disabled) { background: var(--cl-text); opacity: 0.9; }
+.latch-waiting-retry, .latch-waiting-note { font-size: 14px; color: var(--cl-text-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .latch-flyout { transition: max-height var(--cl-dur-draw-short) var(--cl-ease-draw); }
+  .latch-bring-button, .latch-flyout-header-button { transition: background-color var(--cl-dur-state) var(--cl-ease-state); }
+}
+
+/* The empty room. The art is decorative, so it never sits behind a person. */
+.latch-empty-room {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--cl-space-4);
+  block-size: 100%;
+  padding: var(--cl-space-4);
+  text-align: center;
+}
+.latch-empty-room-art { inline-size: 96px; block-size: 96px; }
+.latch-empty-room-art > svg { stroke-width: 0.75; }
+.latch-empty-room-line {
+  margin: 0;
+  color: var(--cl-text);
+  font-size: 25px;
+  line-height: 30px;
+  font-weight: var(--cl-weight-bold);
+  letter-spacing: -0.04em;
+}
+
+/* The ways a call ends: the RecoveryCard stands on the doorway page (doorways/doorway.css). */
+
+/* Cloche room finish. The kit owns the palette; call behaviour remains with its caller. */
+.latch-room {
+  font-weight: var(--cl-weight-medium);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { .latch-room { color-scheme: dark; } }
+[data-theme="light"] .latch-room { color-scheme: light; }
+[data-theme="dark"] .latch-room { color-scheme: dark; }
+.latch-room-header .ds-wordmark { display: block; }
+.latch-room-header { block-size: 68px; }
+.latch-room-heading { font-size: 16px; letter-spacing: -0.02em; }
+/* The initial follows its fruit, the same in both themes: whipped cream on avocado, night
+   chocolate on tangerine. */
+.latch-room .latch-avatar-initial { color: var(--cl-whipped-cream); }
+.latch-room .latch-avatar--accent .latch-avatar-initial { color: var(--cl-night-chocolate); }
+.latch-room-stage { border-radius: 20px; }
+.latch-dock-bar { flex-wrap: nowrap; gap: 6px; padding: 6px; border-color: color-mix(in srgb, var(--cl-text) 16%, transparent); border-radius: 20px; background: color-mix(in srgb, var(--cl-surface) 78%, transparent); }
+.latch-dock-button { position: relative; min-height: 36px; padding: 8px; border-radius: 50%; }
+.latch-dock[data-icons="true"] .latch-dock-button { inline-size: 36px; block-size: 36px; padding: 0; }
+.latch-dock[data-icons="true"] .latch-dock-label,
+.latch-row .latch-resting-chip {
+  position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.latch-dock-button[data-tip]::after {
+  content: attr(data-tip); position: absolute; inset-block-end: calc(100% + 12px); inset-inline-start: 50%; transform: translateX(-50%);
+  padding: 5px 9px; border: 1px solid var(--cl-hairline); border-radius: 10px; background: var(--cl-surface); color: var(--cl-text); font-size: 12px;
+  opacity: 0; pointer-events: none; z-index: 3;
+}
+.latch-dock-button:hover::after, .latch-dock-button:focus-visible::after, .latch-dock-button:active::after { opacity: 1; }
+.latch-dock-badge { position: absolute; inset-block-start: -4px; inset-inline-end: -5px; background: var(--cl-ground); color: var(--cl-text); }
+.latch-dock-divider { block-size: 20px; align-self: center; margin: 0 2px; }
+.latch-dock-button.latch-dock-button--open { background: var(--cl-text); color: var(--cl-ground); box-shadow: none; }
+.latch-dock-popout { z-index: 5; min-inline-size: 0; inline-size: max-content; max-inline-size: min(240px, calc(100vw - 32px)); max-block-size: 60dvh; overflow-y: auto; padding: 4px; border-radius: 12px; }
+.latch-dock-popout-item { min-block-size: 32px; padding-inline: 9px; white-space: normal; text-align: start; font-size: 13px; }
+.latch-dock-popout-item:hover, .latch-dock-popout-item:focus-visible { background: var(--cl-ground); }
+.latch-dock-popout-item[data-danger="true"] { color: var(--cl-leave); border-top: 1px solid var(--cl-hairline); border-radius: 0 0 10px 10px; margin-block-start: 4px; }
+/* Slice 1: the small arrow beside Mic and Camera (design/BRAND.md §15). It opens that button's
+   devices as Getting ready's own rows (legacyCall.css .latch-prejoin-list), above the dock. */
+.latch-dock-device { position: relative; display: inline-flex; align-items: center; gap: 1px; }
+.latch-dock-arrow {
+  position: relative; display: grid; place-items: center; inline-size: 18px; block-size: 36px; padding: 0;
+  border: 0; border-radius: 9px; background: transparent; color: var(--cl-text-2); cursor: pointer;
+}
+.latch-dock-arrow:hover, .latch-dock-arrow--open { background: color-mix(in srgb, var(--cl-text) 10%, transparent); color: var(--cl-text); }
+.latch-dock-arrow:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 2px; }
+.latch-dock-arrow[data-tip]::after {
+  content: attr(data-tip); position: absolute; inset-block-end: calc(100% + 12px); inset-inline-start: 50%; transform: translateX(-50%);
+  padding: 5px 9px; border: 1px solid var(--cl-hairline); border-radius: 10px; background: var(--cl-surface); color: var(--cl-text); font-size: 12px;
+  white-space: nowrap; opacity: 0; pointer-events: none; z-index: 3;
+}
+.latch-dock-arrow:hover::after, .latch-dock-arrow:focus-visible::after { opacity: 1; }
+.latch-dock-arrow[aria-expanded="true"]::after { display: none; }
+.latch-dock-devices { inset-inline: 0 auto; inline-size: min(280px, calc(100vw - 32px)); max-inline-size: none; padding: 0; }
+.latch-dock-devices .latch-prejoin-option { min-block-size: 32px; font-size: 13px; }
+.latch-dock-devices-note { margin: 0; padding: 6px 12px 10px; font-size: 12px; line-height: 1.5; color: var(--cl-text-2); }
+.latch-flyout { border-color: var(--cl-hairline); box-shadow: none; }
+.latch-flyout-header { min-block-size: 52px; }
+.latch-flyout-header-button { min-inline-size: 36px; min-block-size: 36px; }
+.latch-row { position: relative; min-block-size: 58px; gap: 8px; padding: 6px 0; }
+.latch-row-text { flex: 1; }
+.latch-row-name { font-size: 14px; }
+.latch-row .latch-avatar { inline-size: 36px; block-size: 36px; }
+.cloche-person-media { display: flex; gap: 4px; margin-inline-start: auto; }
+.cloche-media-mark { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 50%; background: color-mix(in srgb, var(--cl-ground) 60%, transparent); color: var(--cl-text-2); }
+.cloche-media-mark svg { inline-size: 14px; block-size: 14px; }
+.cloche-media-mark { --cl-mark-accent: currentColor; }
+.cloche-media-mark[data-resting="true"] { color: var(--cl-accent); }
+.cloche-person-actions { position: relative; flex: none; }
+.cloche-person-menu-button { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--cl-text); cursor: pointer; }
+.cloche-person-menu-button:hover, .cloche-person-menu-button[aria-expanded="true"] { background: var(--cl-ground); }
+.cloche-person-actions .latch-dock-popout { inset-block: 100% auto; }
+.cloche-sharing-notice { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; inline-size: fit-content; margin: 0 auto; padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--cl-text) 20%, transparent); border-radius: var(--cl-radius-pill); background: color-mix(in srgb, var(--cl-surface) 55%, transparent); font-size: 13px; }
+.cloche-sharing-notice button { min-block-size: var(--cl-touch); border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cloche-video-tile { container-type: size; }
+.cloche-tile-mic { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 50%; background: color-mix(in srgb, var(--cl-ground) 70%, transparent); color: var(--cl-text); }
+/* Slice 3: a raised hand beside the name, and reactions rising from the tile's foot. */
+.cloche-tile-hand { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 50%; background: var(--cl-accent); color: var(--cl-ground); }
+.cloche-tile-hand svg, .cloche-hand-mark svg { inline-size: 14px; block-size: 14px; }
+.cloche-hand-mark { color: var(--cl-accent); }
+.cloche-tile-reactions { position: absolute; inset-inline: 0; inset-block-end: 40px; display: flex; justify-content: center; gap: 4px; pointer-events: none; }
+.cloche-tile-reaction { font-size: 32px; line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .cloche-tile-reaction { animation: cloche-reaction-rise 4s ease-out forwards; }
+}
+[data-motion="still"] .cloche-tile-reaction { animation: none !important; }
+@keyframes cloche-reaction-rise {
+  0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+  10% { opacity: 1; transform: translateY(0) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-48px); }
+}
+.latch-dock-reactions { display: flex; gap: 2px; inset-inline-end: auto; inset-inline-start: 50%; transform: translateX(-50%); }
+/* A compact dock (React moved into More) is too narrow to centre the row on More: it centres on
+   the bar instead, and More's menu ends at the bar's end. */
+.latch-dock[data-compact] .latch-dock-bar { position: relative; }
+.latch-dock[data-compact] .latch-dock-more { position: static; }
+.latch-dock-reaction { display: grid; place-items: center; inline-size: 40px; block-size: 40px; border: 0; border-radius: var(--cl-radius-field); background: none; font-size: 22px; cursor: pointer; }
+.latch-dock-reaction:hover { background: var(--cl-ground); }
+.latch-dock-reaction:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 1px; }
+.cloche-tile-actions { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; }
+.cloche-tile-menu-button { display: grid; place-items: center; inline-size: 36px; block-size: 36px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--cl-text); cursor: pointer; }
+.cloche-tile-menu-button:hover, .cloche-tile-menu-button[aria-expanded="true"] { background: transparent; color: var(--cl-primary); }
+.cloche-tile-menu-button:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 2px; }
+.cloche-tile-menu-portal { position: fixed; z-index: 30; display: block; min-block-size: 0; background: transparent; }
+.cloche-tile-menu-portal .latch-dock-popout { position: relative; inset: auto; margin: 0; max-inline-size: min(220px, calc(100vw - 32px)); max-block-size: var(--cloche-tile-menu-height); }
+@media (max-width: 719px) { .cloche-tile-menu-button { inline-size: 40px; block-size: 40px; } }
+@media (max-width: 719px) {
+  .latch-room-header { block-size: 60px; gap: 12px; }
+  .latch-room-header .ds-wordmark { --ds-wordmark-size: 22px; }
+  .latch-room-heading { font-size: 14px; }
+  .latch-dock { padding-inline: 0; padding-block-end: 12px; }
+  .latch-dock-bar, .latch-dock[data-chat="true"] .latch-dock-bar { display: flex; flex-wrap: nowrap; gap: 0; padding: 3px; max-inline-size: 100%; }
+  .latch-dock[data-icons="true"] .latch-dock-button { inline-size: 40px; block-size: 40px; min-height: 40px; }
+  .latch-dock-button--mic, .latch-dock-device--mic { order: 0; }
+  .latch-dock-button--camera, .latch-dock-device--camera { order: 1; }
+  /* Inside its wrapper the button keeps its place before its arrow. */
+  .latch-dock-device > .latch-dock-button { order: 0; }
+  .latch-dock-button--chat { order: 2; }
+  .latch-dock-button--people { order: 3; }
+  .latch-dock-button--hand { order: 4; }
+  .latch-dock-react { order: 5; }
+  /* Share screen (with or without its arrow) and More follow React, as on a wide stage. Without
+     a place of their own, Share screen sat between Mic and Camera, and More before React. */
+  .latch-dock-button--share, .latch-dock-device--share, .latch-dock-more { order: 5; }
+  .latch-dock-button--end, .latch-dock-button--step-out { order: 6; }
+  .latch-dock[data-icons="false"] .latch-dock-bar { flex-wrap: wrap; }
+  .latch-room[data-layout="sheet"] .latch-room-flyouts { padding-inline: 0; }
+  .latch-flyout-header-button, .cloche-person-menu-button { min-inline-size: 40px; min-block-size: 40px; }
+  .latch-dock-popout-item { min-block-size: 40px; }
+  .latch-dock-arrow { inline-size: 16px; block-size: 40px; }
+  .latch-dock-devices .latch-prejoin-option { min-block-size: 40px; }
+  /* On a phone the bar spans the screen: the popover sits over it, edge to edge. */
+  .latch-dock-devices { position: fixed; inset: auto 8px calc(var(--cl-touch) + 24px); inline-size: auto; }
+}
+
+/* ROOM-FIT, short landscape phones (812×375, 667×375): the header, the status row, the knock
+   list and the dock left the tiles 44px, so everything around the stage gets slimmer. The
+   status pill and the knocks share one row, the knock list keeps two rows in view and scrolls,
+   and an open panel sits beside the stage instead of taking the lower half. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .latch-room-header { block-size: 48px; }
+  .latch-room-header .ds-wordmark { --ds-wordmark-size: 19px; }
+  .latch-room-stage { margin: 8px; }
+  .latch-room-top { grid-template-columns: auto minmax(0, 1fr) auto; padding: 8px 8px 0; }
+  .latch-room-meta { grid-column: 3; }
+  .latch-room-notices { grid-column: 2; grid-row: 1; }
+  .latch-room-notices .latch-legacy-notices { max-block-size: 22dvh; }
+  .latch-dock { padding-block-end: 6px; }
+  .latch-room[data-layout="sheet"] .latch-room-body { flex-direction: row; }
+  .latch-room[data-layout="sheet"] .latch-room-stage { flex: 1 1 auto; }
+  .latch-room[data-layout="sheet"] .latch-room-flyouts { flex: 0 0 46%; max-block-size: none; margin: 8px 8px 8px 0; }
+}
+
+/* Small, local responses: the controls move, never the faces or the stage. */
+@keyframes cloche-popout-enter {
+  from { opacity: 0; transform: translateY(var(--cloche-popout-enter-y, 6px)) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cloche-flyout-enter {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes cloche-sheet-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cloche-panel-body-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .latch-room .latch-dock-popout {
+    transform-origin: bottom right;
+    animation: cloche-popout-enter var(--cl-dur-state) var(--cl-ease-draw);
+  }
+  .latch-room .cloche-person-actions .latch-dock-popout {
+    --cloche-popout-enter-y: -6px;
+    transform-origin: top right;
+  }
+  .latch-room .latch-flyout {
+    animation: cloche-flyout-enter var(--cl-dur-draw-short) var(--cl-ease-draw);
+  }
+  /* On a phone the panel is a sheet across the stage: it fades in rather than sliding sideways,
+     so it never pokes past the window's edge while it arrives (scripts/lib/room-fit.cjs). */
+  .latch-room[data-layout='sheet'] .latch-flyout { animation-name: cloche-sheet-enter; }
+  .latch-room .latch-flyout-body {
+    animation: cloche-panel-body-enter var(--cl-dur-state) var(--cl-ease-draw);
+  }
+  .latch-room :where(button) {
+    transition: scale var(--cl-dur-state) var(--cl-ease-draw), translate var(--cl-dur-state) var(--cl-ease-draw), background-color var(--cl-dur-state) var(--cl-ease-state), box-shadow var(--cl-dur-state) var(--cl-ease-state);
+  }
+  .latch-room :where(button):active:not(:disabled):not([aria-busy="true"]) {
+    scale: .98;
+    translate: 0 .5px;
+  }
+  .latch-room .latch-dock-button::after { transition: opacity var(--cl-dur-state) var(--cl-ease-state); }
+}
+/* Still motion can be set on the room itself or on an ancestor, including the review page. */
+[data-motion="still"] :is(.latch-dock-popout, .latch-flyout, .latch-flyout-body, .latch-room button),
+.latch-room[data-motion="still"] button,
+[data-motion="still"] .latch-dock-button::after {
+  animation: none !important;
+  transition: none !important;
+  scale: none !important;
+  translate: none !important;
+}
+
+/* Touch: every control in the room catches taps across at least 44px, however small it looks
+   (design/BRAND.md, Space and shape). The hit area is invisible and drawn on ::before. */
+@media (pointer: coarse) {
+  .latch-room :is(.latch-dock-button, .cloche-person-menu-button, .cloche-tile-menu-button, .latch-flyout-header-button) { position: relative; }
+  .latch-room :is(.latch-dock-button, .cloche-person-menu-button, .cloche-tile-menu-button, .latch-flyout-header-button)::before {
+    content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
+    inline-size: max(100%, var(--cl-touch)); block-size: max(100%, var(--cl-touch)); transform: translate(-50%, -50%);
+  }
+  .latch-room .latch-dock-popout-item { min-block-size: var(--cl-touch); }
+}
+
+/* ROOM-FIT (C2): a host's layout toolbar wraps to two more rows (the multi-pin controls), so on a phone
+   with a panel open (the stage is 52% of the room) the layout body was left 12px and the tile Pin and
+   Spotlight buttons sat under the dock. The call's preview strip is only a thumbnail there, so it gives
+   the layout its height back. Landscape phones lay the strip out as a column and are left alone. */
+@media not ((orientation: landscape) and (max-height: 30rem)) {
+  .latch-room[data-layout="sheet"] .latch-legacy-stage .legacy-call #grid {
+    block-size: clamp(3.5rem, 9dvh, calc(8rem + 2 * var(--cl-space-2)));
+  }
+}
+
+/* Slice 4: host and co-host controls in Who's here. */
+.cloche-room-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cloche-room-action {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.cloche-room-action[data-danger] {
+  color: var(--cl-leave);
+}
+.cloche-role-label {
+  font-size: 0.75em;
+  opacity: 0.8;
+  margin-inline-end: 6px;
+}
+.latch-moderation-notice {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cl-surface);
+  color: var(--cl-text);
+}
+
+/* Slice 5: Admit all, above the waiting list. */
+.latch-waiting-all {
+  margin-bottom: 8px;
+}
+
+/* Host Step out guard: the choice opens above the dock's end, where Step out sits. The box keeps
+   the pill in the bar's flow as before (display: contents). */
+.latch-dock-step-out-box { display: contents; }
+.latch-dock-bar:has(> .latch-dock-step-out-choice) { position: relative; }
+.latch-dock-step-out-choice { inset-inline: auto 0; inline-size: min(300px, calc(100vw - 32px)); max-inline-size: none; padding: 0; }
+.latch-step-out-choice { display: grid; gap: 10px; padding: 14px; }
+.latch-step-out-choice-lede { margin: 0; font-weight: 600; }
+.latch-step-out-choice-note { margin: 0; font-size: 13px; color: var(--cl-text-2); }
+.latch-step-out-choice-text {
+  justify-self: start; padding: 4px 2px; border: 0; background: none; color: inherit; font: inherit;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.latch-step-out-choice-text:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.latch-step-out-choice hr { inline-size: 100%; margin: 2px 0; border: 0; border-block-start: 1px solid var(--cl-hairline); }
+/* The wordmark in a room: the name only, not a link (owner, 2026-12-04). */
+.latch-room-home { display: inline-flex; align-items: center; flex: none; }
+/* Admission puts focus on the head count (LegacyCallRoute), which draws no ring for it. */
+.latch-room-heading:focus { outline: none; }

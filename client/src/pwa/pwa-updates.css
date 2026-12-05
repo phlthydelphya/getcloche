@@ -1,0 +1,7 @@
+.cloche-pwa-update {
+  position: fixed;
+  inset-inline-end: max(12px, env(safe-area-inset-right));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  inline-size: min(420px, calc(100% - 24px));
+  z-index: 20;
+}

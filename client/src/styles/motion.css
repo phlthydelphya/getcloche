@@ -1,0 +1,9 @@
+/* The guard: reduced motion or Still motion means still frames. The change still happens. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+:root[data-motion='still']::view-transition-group(*),
+:root[data-motion='still']::view-transition-old(*),
+:root[data-motion='still']::view-transition-new(*) { animation: none !important; }

@@ -1,0 +1,8 @@
+{
+  "name": "latch-load",
+  "private": true,
+  "description": "Dependencies of the 50P-03b load container (scripts/load/Dockerfile).",
+  "dependencies": {
+    "undici": "7.29.0"
+  }
+}

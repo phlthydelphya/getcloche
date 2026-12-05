@@ -1,0 +1,212 @@
+/* Cloche Lines: components (Components board). Round where people touch, flat everywhere, no
+   shadows. Plain CSS on plain elements, so any page or framework can use them; the markup each
+   class expects is in ../guidelines/components.html. Every colour is a role from tokens/colors.css,
+   so a component follows the theme of whatever it sits in. */
+
+/* ---- Type roles ---- */
+.cl-display { font: var(--cl-display); letter-spacing: var(--cl-display-tracking); margin: 0; }
+.cl-h1 { font: var(--cl-h1); letter-spacing: var(--cl-h1-tracking); margin: 0; }
+.cl-h2 { font: var(--cl-h2); letter-spacing: var(--cl-h2-tracking); margin: 0; }
+.cl-h3 { font: var(--cl-h3); margin: 0; }
+.cl-lede { font: var(--cl-body-lg); color: var(--cl-text-2); max-width: var(--cl-measure); margin: 0; }
+.cl-small { font: var(--cl-small); }
+.cl-label { font: var(--cl-label); letter-spacing: var(--cl-label-tracking); text-transform: uppercase; }
+.cl-code { font: var(--cl-mono); }
+
+/* ---- Marks: one circle and one stroke, 24 px. Inline the SVG from ../marks/ inside. ---- */
+.cl-mark {
+  --cl-mark-accent: var(--cl-accent);
+  display: inline-flex;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: inherit;
+}
+.cl-mark > svg { display: block; width: 100%; height: 100%; }
+
+/* ---- Buttons. One primary per screen. ---- */
+.cl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cl-space-2);
+  min-height: var(--cl-control);
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--cl-radius-pill);
+  background: transparent;
+  color: var(--cl-text);
+  font: 700 16px/1 var(--cl-font);
+  cursor: pointer;
+  transition: background-color var(--cl-dur-state) var(--cl-ease-state),
+    color var(--cl-dur-state) var(--cl-ease-state), border-color var(--cl-dur-state) var(--cl-ease-state);
+}
+.cl-btn:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 3px; }
+.cl-btn:active:not(:disabled) { transform: translateY(1px); }
+.cl-btn:disabled { opacity: .5; cursor: default; }
+.cl-btn--primary { background: var(--cl-primary); color: var(--cl-on-primary); }
+.cl-btn--primary:hover:not(:disabled) { background: var(--cl-primary-hover); color: var(--cl-on-primary-hover); }
+.cl-btn--secondary { padding: 0 24px; border: 1.5px solid var(--cl-text); font-weight: 600; }
+.cl-btn--secondary:hover:not(:disabled) { background: var(--cl-surface); }
+.cl-btn--quiet { padding: 0 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.cl-btn--quiet:hover:not(:disabled) { color: var(--cl-accent); }
+.cl-btn--compact { min-height: var(--cl-touch); padding-inline: 20px; }
+
+/* ---- Call buttons: a mark in a circle. Pressed turns chocolate (cream in the dark theme). ---- */
+.cl-callbtn {
+  --cl-mark-accent: var(--cl-call-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cl-call-button);
+  height: var(--cl-call-button);
+  padding: 0;
+  border: 0;
+  border-radius: var(--cl-radius-pill);
+  background: var(--cl-call);
+  color: var(--cl-call-ring);
+  cursor: pointer;
+  transition: background-color var(--cl-dur-state) var(--cl-ease-state), color var(--cl-dur-state) var(--cl-ease-state);
+}
+.cl-callbtn[aria-pressed="true"] {
+  --cl-mark-accent: var(--cl-call-pressed-accent);
+  background: var(--cl-call-pressed);
+  color: var(--cl-call-pressed-ring);
+}
+.cl-callbtn:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 3px; }
+/* Leave is the only burnt-tangerine button in a call, and the only one with a word in it. */
+.cl-callbtn--leave {
+  --cl-mark-accent: var(--cl-on-leave);
+  width: auto;
+  gap: var(--cl-space-2);
+  padding: 0 22px 0 16px;
+  background: var(--cl-leave);
+  color: var(--cl-on-leave);
+  font: 700 16px/1 var(--cl-font);
+}
+
+/* ---- Fields ---- */
+.cl-field { display: grid; gap: 6px; }
+.cl-field__label { font: 600 14px/20px var(--cl-font); }
+.cl-field__help { font: var(--cl-small); font-weight: 400; color: var(--cl-text-2); }
+.cl-input {
+  box-sizing: border-box;
+  min-height: var(--cl-control);
+  width: 100%;
+  padding: 0 16px;
+  border: 1.5px solid var(--cl-edge);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font: var(--cl-body);
+}
+.cl-input:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 2px; }
+.cl-input::placeholder { color: var(--cl-text-2); }
+.cl-input--code { background: var(--cl-surface); font: var(--cl-mono); }
+.cl-field__row { display: flex; gap: var(--cl-space-2); }
+
+/* ---- Switch: the knob is the circle again, hollow when off, filled when on. ---- */
+.cl-switch {
+  position: relative;
+  flex: none;
+  width: 60px;
+  height: 34px;
+  padding: 0;
+  border: 1.5px solid var(--cl-text);
+  border-radius: var(--cl-radius-pill);
+  background: var(--cl-switch-track);
+  cursor: pointer;
+  transition: background-color var(--cl-dur-state) var(--cl-ease-state);
+}
+.cl-switch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--cl-edge);
+  border-radius: 50%;
+  background: var(--cl-switch-knob);
+  transform: translateY(-50%);
+  transition: left var(--cl-dur-state) var(--cl-ease-state), background-color var(--cl-dur-state) var(--cl-ease-state);
+}
+.cl-switch[aria-checked="true"] { background: var(--cl-switch-track-on); }
+.cl-switch[aria-checked="true"]::after { left: 29px; border-color: transparent; background: var(--cl-switch-knob-on); }
+.cl-switch:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 3px; }
+.cl-setting { display: flex; align-items: center; justify-content: space-between; gap: var(--cl-space-4); }
+
+/* ---- Seats. The outline sits out in the gutter, never over the face. Its line closes (appears)
+   only once that person's key is ready; while it is not, the seat says Joining in words. ---- */
+.cl-seat {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--cl-radius-seat);
+  background: var(--cl-seat);
+  color: var(--cl-text);
+  outline: var(--cl-stroke-hairline) solid var(--cl-line-quiet);
+  outline-offset: 4px;
+  transition: outline-color var(--cl-dur-state) var(--cl-ease-state);
+}
+.cl-seat > video, .cl-seat > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.cl-seat__initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: var(--cl-h1);
+  color: var(--cl-text-2);
+}
+.cl-seat__name {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border-radius: var(--cl-radius-pill);
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font: var(--cl-small);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cl-seat__name .cl-mark { width: 16px; height: 16px; }
+.cl-seat[data-state="speaking"] { outline-color: var(--cl-accent); outline-width: var(--cl-stroke-speaking); }
+.cl-seat[data-state="joining"] { outline-color: transparent; }
+.cl-seat[data-state="joining"] .cl-seat__initial { opacity: .5; }
+
+/* ---- Knock: someone at the door. The host decides; Not now is never a refusal in red. ---- */
+.cl-knock {
+  display: flex;
+  align-items: center;
+  gap: var(--cl-space-4);
+  padding: var(--cl-space-3) var(--cl-space-3) var(--cl-space-3) var(--cl-space-5);
+  border-radius: var(--cl-radius-card);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+}
+.cl-knock__words { flex: 1 1 auto; min-width: 0; font: var(--cl-h3); }
+.cl-knock .cl-mark { --cl-mark-accent: var(--cl-accent); }
+
+/* ---- Dock: the room's bar. Room name in mono, then the call buttons, Leave last. ---- */
+.cl-dock {
+  display: flex;
+  align-items: center;
+  gap: var(--cl-space-3);
+  padding: 10px 12px 10px 20px;
+  border-radius: var(--cl-radius-panel);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+}
+.cl-dock__room { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.cl-dock__name { font: var(--cl-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cl-dock__status { font: var(--cl-small); font-weight: 400; color: var(--cl-text-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-btn, .cl-callbtn, .cl-switch, .cl-switch::after, .cl-seat { transition: none; }
+}

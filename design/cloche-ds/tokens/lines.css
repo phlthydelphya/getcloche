@@ -1,0 +1,68 @@
+/* Cloche Lines: lines and motion (Lines and motion board). One line runs through Cloche, from the
+   door to every seat. It moves only when something real happens in the room, and each movement
+   means one thing. Lines draw and settle; they never blink. When nothing happens, nothing moves.
+   Motion is never the only signal: text or a mark says it too. Round ends and joins everywhere.
+   Lines live in gutters and edges, never across faces. */
+:root {
+  /* Weights */
+  --cl-stroke-hairline: 1.75px;  /* seat outlines when nobody is talking */
+  --cl-stroke-line: 2px;         /* the thread, and marks at 24 px */
+  --cl-stroke-arc: 2.5px;        /* the dome and the closing cover */
+  --cl-stroke-speaking: 2.5px;   /* breathes up to --cl-stroke-speaking-max with a voice */
+  --cl-stroke-speaking-max: 4.5px;
+
+  /* Timing */
+  --cl-dur-draw: 650ms;          /* draws run 400-900 ms; longer lines take longer */
+  --cl-dur-draw-short: 400ms;
+  --cl-dur-draw-long: 900ms;
+  --cl-ease-draw: cubic-bezier(.22, 1, .36, 1);
+  --cl-dur-state: 200ms;         /* hover, press, toggles */
+  --cl-ease-state: ease;
+  --cl-dur-breathe: 1.8s;        /* alternating, only while someone speaks */
+  --cl-ease-breathe: ease-in-out;
+  --cl-dur-pulse: 1.5s;          /* one pulse per key change */
+  --cl-ease-pulse: cubic-bezier(.45, 0, .2, 1);
+  --cl-stagger: 90ms;            /* between items drawing together */
+}
+
+/* A path drawn on. Give the path pathLength="1" so the dash maths holds for any length. */
+.cl-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cl-draw var(--cl-dur-draw) var(--cl-ease-draw) forwards;
+}
+@keyframes cl-draw { to { stroke-dashoffset: 0; } }
+
+/* Seat lines fade rather than unwind when a person leaves or a seat moves. */
+.cl-fade {
+  animation: cl-fade var(--cl-dur-draw-short) var(--cl-ease-state) forwards;
+}
+@keyframes cl-fade { to { opacity: 0; } }
+
+/* Shift: the room's key changed. One soft pulse travels the path once (pathLength="1"). */
+.cl-pulse {
+  stroke: var(--cl-accent);
+  stroke-dasharray: .08 1;
+  stroke-dashoffset: .08;
+  animation: cl-pulse var(--cl-dur-pulse) var(--cl-ease-pulse) forwards;
+}
+@keyframes cl-pulse { to { stroke-dashoffset: -1; } }
+
+/* Presence: someone is talking. In the product the width follows the audio level (sampled at
+   15 fps or less); this class is the stand-in for pages without a level to read. */
+.cl-breathe {
+  animation: cl-breathe var(--cl-dur-breathe) var(--cl-ease-breathe) infinite alternate;
+}
+@keyframes cl-breathe {
+  from { stroke-width: var(--cl-stroke-speaking); outline-width: var(--cl-stroke-speaking); }
+  to { stroke-width: var(--cl-stroke-speaking-max); outline-width: var(--cl-stroke-speaking-max); }
+}
+
+/* Reduced motion: show the end state and skip the drawing. A pulse has no end state to show, so
+   the change is told in words alone. */
+@media (prefers-reduced-motion: reduce) {
+  .cl-draw { animation: none; stroke-dashoffset: 0; }
+  .cl-fade { animation: none; opacity: 0; }
+  .cl-pulse { animation: none; stroke-dasharray: none; opacity: 0; }
+  .cl-breathe { animation: none; }
+}

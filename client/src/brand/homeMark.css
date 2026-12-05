@@ -1,0 +1,3 @@
+/* The logo as the way home (HomeMark.tsx): it keeps the colour and size of the page it sits on. */
+.home-mark { display: inline-flex; align-items: center; color: inherit; text-decoration: none; border-radius: 6px; }
+.home-mark:focus-visible { outline: 3px solid var(--cl-focus); outline-offset: 3px; }

@@ -1,0 +1,38 @@
+/* Layout for the specimen pages in this folder only; not part of the design system. */
+.sp { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 56px 40px 96px; display: flex; flex-direction: column; gap: 48px; }
+.sp header { display: flex; flex-direction: column; gap: 12px; }
+.sp nav { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font: var(--cl-small); }
+.sp nav a[aria-current="page"] { color: var(--cl-accent); }
+.sp nav .sp-theme { margin-left: auto; }
+.sp section { display: flex; flex-direction: column; gap: 16px; }
+.sp p { margin: 0; max-width: var(--cl-measure); }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.sp-swatch { display: flex; flex-direction: column; gap: 8px; }
+.sp-chip { height: 104px; border-radius: 14px; box-sizing: border-box; padding: 14px 16px; display: flex; align-items: flex-end; justify-content: space-between; border: 1px solid rgb(62 42 34 / 14%); font: 700 28px/1 var(--cl-font); }
+.sp-chip small { font: 600 13px/1 var(--cl-font); }
+.sp-meta { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.sp-meta b { font: 700 16px/1.2 var(--cl-font); }
+.sp-meta code, .sp code { font: 13px/1.4 var(--cl-font-mono); }
+.sp-role { font: var(--cl-small); font-weight: 400; color: var(--cl-text-2); }
+.sp-table { border: 1px solid var(--cl-hairline); border-radius: var(--cl-radius-card); overflow: hidden; }
+.sp-table > div { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.6fr; border-top: 1px solid var(--cl-hairline); font: var(--cl-small); font-weight: 400; }
+.sp-table > div:first-child { border-top: 0; background: var(--cl-surface); }
+.sp-table > div > span { padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+.sp-dot { --sp-c: transparent; width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--sp-c); border: 1px solid rgb(127 127 127 / 35%); }
+.sp-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 24px; }
+.sp-panel { background: var(--cl-ground); color: var(--cl-text); border-radius: var(--cl-radius-panel); padding: 28px; display: flex; flex-direction: column; gap: 24px; border: 1px solid var(--cl-hairline); }
+.sp-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.sp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.sp-card { background: var(--cl-surface); border-radius: var(--cl-radius-card); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.sp-card svg.demo { width: 100%; height: 120px; }
+.sp-poster { aspect-ratio: 1; border-radius: var(--cl-radius-card); display: flex; flex-direction: column; justify-content: space-between; padding: 20px; box-sizing: border-box; }
+.sp-poster .cl-mark { width: 112px; height: 112px; align-self: center; }
+.sp-poster .cl-mark svg { stroke-width: 1.4; }
+.sp-small-marks { display: flex; flex-wrap: wrap; gap: 20px 28px; }
+.sp-small-marks figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font: var(--cl-small); font-weight: 400; color: var(--cl-text-2); }
+.sp-specimen { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--cl-hairline); }
+.sp-specimen > span { font: var(--cl-small); font-weight: 400; color: var(--cl-text-2); }
+.sp-specimen > span b { display: block; color: var(--cl-text); font-weight: 700; }
+.sp-seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
+.sp button.sp-play { align-self: flex-start; }
+@media (max-width: 640px) { .sp { padding: 32px 16px 64px; } .sp-specimen { grid-template-columns: 1fr; gap: 6px; } .sp-panels { grid-template-columns: 1fr; } .sp-table > div { grid-template-columns: 1fr 1fr 1fr; } .sp-table > div > span:last-child { display: none; } }

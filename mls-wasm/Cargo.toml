@@ -1,0 +1,34 @@
+[package]
+name = "latch-mls"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+description = "OpenMLS compiled to WASM: MLS group keying for Latch E2EE video"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Test-only surface (package mutations, trial-HPKE negative fixtures). The
+# browser builds (scripts/build-wasm.*) never pass this feature. The openmls
+# feature provides `test_utils::frankenstein` for the R3-H1 package mutations
+# and `MlsGroup::ensure_persistence`, the only public path to a genuine
+# `LibraryError` for the R3-L2 classification test.
+test-utils = ["openmls/test-utils"]
+
+[dependencies]
+openmls = { version = "0.9", features = ["js"] }
+openmls_rust_crypto = { version = "0.6", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_basic_credential = "0.6"
+wasm-bindgen = "=0.2.128"
+serde = { version = "1", features = ["derive"] }
+serde_bytes = "0.11"
+serde-wasm-bindgen = "0.6"
+console_error_panic_hook = "0.1"
+# WASM builds need JS-backed randomness for every getrandom in the graph.
+getrandom = { version = "0.2", features = ["js"] }
+getrandom3 = { package = "getrandom", version = "0.3", features = ["wasm_js"] }
+
+[profile.release]
+opt-level = "z"
+lto = true

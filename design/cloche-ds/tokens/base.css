@@ -1,0 +1,12 @@
+/* Cloche Lines: page basics. */
+body {
+  margin: 0;
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font: var(--cl-body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+a:hover { color: var(--cl-accent); }
+:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 2px; }
+::selection { background: var(--cl-limoncello); color: var(--cl-chocolate); }

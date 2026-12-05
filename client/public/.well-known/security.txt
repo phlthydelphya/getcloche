@@ -1,0 +1,7 @@
+# Found a security problem in Cloche? Thank you. How to report it, and what happens next:
+# https://github.com/phlthydelphya/getcloche/blob/main/SECURITY.md
+Contact: mailto:phlthyphresh@getcloche.app
+Expires: 2027-11-30T23:59:59Z
+Preferred-Languages: en
+Canonical: https://getcloche.app/.well-known/security.txt
+Policy: https://github.com/phlthydelphya/getcloche/blob/main/SECURITY.md

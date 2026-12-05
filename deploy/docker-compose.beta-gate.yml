@@ -1,0 +1,48 @@
+# BETA-GATE overlay: Telegram beta gatekeeper in front of room creation. NOT sec-rev vetted.
+# Use on top of the beta overlay, never alone:
+#
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.beta.yml \
+#     -f deploy/docker-compose.beta-gate.yml up -d --build
+#
+# deploy/check-beta-exposure.cjs is deliberately left unchanged and FAILS on this stack (4th
+# service, gate volume, unvetted Caddyfile.gated, unpinned env). Re-vet before public use.
+#
+# Privacy boundary: only beta-gate sees Telegram IDs and passes. Caddy asks it before gated
+# requests (forward_auth), copies no header back, and drops Cookie before meet-signal.
+#
+# Extra VPS-side .env values (never committed):
+#   TELEGRAM_BOT_TOKEN  from @BotFather
+#   ADMIN_TELEGRAM_ID   numeric Telegram user ID of the operator (admin commands, no code needed)
+#   LATCH_ALIASES       space-separated host names that redirect to LATCH_DOMAIN (Caddyfile.gated),
+#                       for example "www.<domain> <old-name>.duckdns.org"; each needs an A record
+#                       or CNAME to the VM, and none may be LATCH_DOMAIN itself
+
+services:
+  beta-gate:
+    build:
+      context: ./deploy/beta-gate
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in .env}
+      ADMIN_TELEGRAM_ID: ${ADMIN_TELEGRAM_ID:?Set ADMIN_TELEGRAM_ID in .env}
+      LATCH_DOMAIN: ${LATCH_DOMAIN:?Set LATCH_DOMAIN in .env}
+    # Not published: reachable only by caddy on the project network. Outbound HTTPS to
+    # api.telegram.org only (long polling, no webhook, no inbound port).
+    volumes:
+      # passes.json (user ID, token hash, status, wave) and the token secret. Nothing else.
+      - beta_gate_data:/data
+    logging:
+      driver: none
+    restart: unless-stopped
+
+  caddy:
+    environment:
+      LATCH_ALIASES: ${LATCH_ALIASES:?Set LATCH_ALIASES in .env (host names that redirect to LATCH_DOMAIN)}
+    volumes:
+      # Replaces the vetted /etc/caddy/Caddyfile mount from the beta overlay (same target).
+      - ./deploy/caddy/Caddyfile.gated:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - meet-signal
+      - beta-gate
+
+volumes:
+  beta_gate_data:

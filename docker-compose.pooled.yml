@@ -1,0 +1,26 @@
+# Test only (Slice 7 kit, docs/superpowers/plans/2026-11-22-slice7-pooled-media-kit.md).
+# Use with docker-compose.yml only, under its own project name, for example:
+#   HTTP_PORT=18093 JVB_PORT=10003 docker compose -p latch-pool \
+#     -f docker-compose.yml -f docker-compose.pooled.yml up --build -d
+# Pooled receive slots ship in the base stack since Slice 8, so this overlay
+# changes no behaviour: it publishes the bridge's private REST on loopback only,
+# for the probe and the Slice 8 bridge view. NOLOG-01: like
+# docker-compose.test.yml, this overlay keeps container logs; it serves test
+# traffic on a developer machine and is never part of a deployment.
+services:
+  jvb:
+    ports:
+      - "127.0.0.1:${POOL_REST_PORT:-18083}:8080"
+    volumes:
+      - ./jvb/logging.test.properties:/defaults/logging.properties:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "1"
+  meet-signal:
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "1"

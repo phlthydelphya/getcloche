@@ -1,0 +1,21 @@
+client/pkg/
+mls-wasm/target/
+.env
+node_modules/
+.cache/
+artifacts/
+meet-signal/*.exe
+client/pkg-node/
+.cache-*.log
+.remember/
+client/dist/
+.superdesign/
+.agents/
+exports/
+
+# design-sync (claude.ai/design) machine state; the durable inputs under .design-sync/ are committed
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules

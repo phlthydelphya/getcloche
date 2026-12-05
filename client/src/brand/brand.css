@@ -1,0 +1,11 @@
+/* Cloche brand type: the accent serif. design/BRAND.md, Type: at most one italic Fraunces beat per
+   screen, on the headline, in rose; never in body text, buttons, navigation or labels. The colour
+   and weight inside headlines come from styles/cloche.css. */
+.latch-accent {
+  font-family: var(--cl-font);
+  font-size-adjust: ex-height .519;
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.01em;
+}

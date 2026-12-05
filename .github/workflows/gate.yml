@@ -1,0 +1,67 @@
+# GATE-01's "then CI on push": runs `npm run gate` (scripts/gate.cjs) on every pull
+# request and every push to main. The gate's own console summary is the record; each
+# step's full log is uploaded when the gate fails. On a PR it runs at the head SHA, so
+# it does not test the merge with main; a stale branch is re-gated after merging main.
+name: gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Check out the PR head, not GitHub's merge commit, so "GATE PASS at <sha>"
+          # names a commit that exists on the branch and can be cited as evidence.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # The gate diffs against a base commit to pick its lanes and the LAN/CR scrub.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: meet-signal/go.mod
+          cache-dependency-path: meet-signal/go.sum
+
+      - name: Install the WASM toolchain
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo install wasm-pack --version 0.15.0 --locked
+
+      - run: npm ci
+
+      # The gate rebuilds WASM only when mls-wasm/ changed, but the MLS tests and the
+      # client build always need client/pkg-node and client/pkg (both gitignored).
+      - name: Build the WASM packages
+        working-directory: mls-wasm
+        run: |
+          wasm-pack build --release --target web --out-dir ../client/pkg
+          wasm-pack build --release --target nodejs --out-dir ../client/pkg-node -- --features test-utils
+
+      - name: Gate
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/gate.cjs --base "$BASE" --log-dir "$RUNNER_TEMP/gate"
+
+      - name: Upload the gate logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-logs
+          path: ${{ runner.temp }}/gate

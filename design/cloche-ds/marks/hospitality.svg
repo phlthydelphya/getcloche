@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Hospitality: The lid lifts. The host opens the room to you. -->
+  <path d="M 3 17 H 21" stroke="currentColor"/>
+  <path d="M 4.31 10.26 A 9 9 0 0 1 21 17" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg>

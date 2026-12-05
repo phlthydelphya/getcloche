@@ -1,0 +1,8 @@
+{
+  "name": "latch-slice8-gen",
+  "private": true,
+  "description": "Slice 8 load machine: the Playwright client and browser servers (scripts/slice8/gen-server.cjs, scripts/pooled-acceptance.cjs). Same version as the repository root.",
+  "dependencies": {
+    "playwright": "1.58.2"
+  }
+}

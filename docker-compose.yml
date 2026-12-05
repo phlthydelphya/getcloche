@@ -1,0 +1,59 @@
+name: latch
+
+services:
+  jvb:
+    image: jitsi/jvb:stable-10741
+    environment:
+      # REST-only mode: no Prosody/Jicofo, meet-signal is the focus.
+      COLIBRI_REST_ENABLED: "true"
+      JVB_DISABLE_XMPP: "1"
+      JVB_DISABLE_STUN: "1"
+      JVB_PORT: ${JVB_PORT:-10000}
+      JVB_ADVERTISE_IPS: ${JVB_ADVERTISE_IPS:?Set JVB_ADVERTISE_IPS to the host LAN address in .env}
+      JVB_ADVERTISE_PRIVATE_CANDIDATES: "true"
+      # XMPP is disabled; these exist only to satisfy the image's templating.
+      JVB_AUTH_PASSWORD: "unused-xmpp-disabled"
+      XMPP_SERVER: "unused"
+    volumes:
+      # The stock image's init script chowns config files before dropping root.
+      - ./jvb/custom-jvb.conf:/config/custom-jvb.conf
+      # NOLOG-01: the image renders /defaults/logging.properties over /config at
+      # every start, so the bridge's logging is switched off at the template.
+      - ./jvb/logging.properties:/defaults/logging.properties:ro
+      # NOLOG-01: the start script reads this file; it turns off the JVM's heap
+      # dump, core dump, error report file, replay file and counter file.
+      - ./jvb/videobridge.rc:/usr/share/jitsi-videobridge/lib/videobridge.rc:ro
+    expose:
+      - "8080" # private REST + health, reachable by meet-signal only
+    ports:
+      - "${JVB_PORT:-10000}:${JVB_PORT:-10000}/udp"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/about/health >/dev/null 2>&1 || wget -qO- http://localhost:8080/about/health >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+    # NOLOG-01: no container log is kept. Run attached to see startup output.
+    logging:
+      driver: "none"
+
+  meet-signal:
+    build:
+      context: .
+      dockerfile: meet-signal/Dockerfile
+    environment:
+      JVB_URL: http://jvb:8080
+      ADDR: ":8080"
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      # Optional: seat fewer people per room than the shipped 60 on smaller hardware.
+      LATCH_ROOM_CAP: ${LATCH_ROOM_CAP:-}
+    ports:
+      - "${HTTP_PORT:-8080}:8080"
+    depends_on:
+      jvb:
+        condition: service_healthy
+    restart: unless-stopped
+    # NOLOG-01: no container log is kept. Run attached to see startup output.
+    logging:
+      driver: "none"

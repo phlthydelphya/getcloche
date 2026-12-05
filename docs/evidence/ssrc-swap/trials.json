@@ -1,0 +1,1526 @@
+[
+  {
+    "index": 0,
+    "gapMs": 0,
+    "room": "ssrcswap-1789940820491-0",
+    "offers": [
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3089956856
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 1973507317
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 1129633533
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 1542337060
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      },
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3089956856
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 1973507317
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      },
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3089956856
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 1973507317
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 1818848151
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 2822495699
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      }
+    ],
+    "verdict": "VALID",
+    "mid": "r2v",
+    "directionPath": [
+      "sendonly",
+      "sendonly",
+      "sendonly"
+    ],
+    "control": {
+      "recvIdentity": {
+        "first": 4,
+        "last": 4,
+        "preserved": true
+      },
+      "xformIdentity": {
+        "first": 19,
+        "last": 19,
+        "preserved": true
+      },
+      "directionEver": [
+        "recvonly"
+      ],
+      "ssrc": {
+        "first": 1973507317,
+        "last": 1973507317
+      },
+      "framesDecoded": {
+        "first": 16,
+        "last": 609,
+        "resumed": true
+      },
+      "stallMs": null,
+      "transformFrames": {
+        "first": 16,
+        "last": 625
+      },
+      "transformResumed": true
+    },
+    "fromSSRC": 1542337060,
+    "toSSRC": 2822495699,
+    "slot": {
+      "recvIdentity": {
+        "first": 6,
+        "last": 6,
+        "preserved": true
+      },
+      "xformIdentity": {
+        "first": 20,
+        "last": 20,
+        "preserved": true
+      },
+      "directionEver": [
+        "recvonly"
+      ],
+      "ssrc": {
+        "first": 1542337060,
+        "last": 2822495699
+      },
+      "framesDecoded": {
+        "first": 1,
+        "last": 593,
+        "resumed": true
+      },
+      "stallMs": 259,
+      "transformFrames": {
+        "first": 0,
+        "last": 594
+      },
+      "transformResumed": true
+    },
+    "ontrackRefired": true,
+    "epochTimeline": [
+      {
+        "t": 126.79999999701977,
+        "text": ""
+      },
+      {
+        "t": 420.79999999701977,
+        "text": "E2EE ready · epoch 0"
+      },
+      {
+        "t": 1327.0999999940395,
+        "text": "E2EE ready · epoch 1"
+      },
+      {
+        "t": 1915,
+        "text": "E2EE ready · epoch 2"
+      },
+      {
+        "t": 2516.2999999970198,
+        "text": "E2EE ready · epoch 3"
+      },
+      {
+        "t": 2915.2999999970198,
+        "text": "E2EE ready · epoch 4"
+      }
+    ],
+    "kidMisses": 3,
+    "decryptFail": 0
+  },
+  {
+    "index": 1,
+    "gapMs": 100,
+    "room": "ssrcswap-1789940853798-1",
+    "offers": [
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3742443606
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 2311796975
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 2721148023
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 3033721882
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      },
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3742443606
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 2311796975
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      },
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3742443606
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 2311796975
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3909071192
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 3693329016
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      }
+    ],
+    "verdict": "VALID",
+    "mid": "r2v",
+    "directionPath": [
+      "sendonly",
+      "sendonly",
+      "sendonly"
+    ],
+    "control": {
+      "recvIdentity": {
+        "first": 4,
+        "last": 4,
+        "preserved": true
+      },
+      "xformIdentity": {
+        "first": 19,
+        "last": 19,
+        "preserved": true
+      },
+      "directionEver": [
+        "recvonly"
+      ],
+      "ssrc": {
+        "first": 2311796975,
+        "last": 2311796975
+      },
+      "framesDecoded": {
+        "first": 11,
+        "last": 607,
+        "resumed": true
+      },
+      "stallMs": null,
+      "transformFrames": {
+        "first": 6,
+        "last": 617
+      },
+      "transformResumed": true
+    },
+    "fromSSRC": 3033721882,
+    "toSSRC": 3693329016,
+    "slot": {
+      "recvIdentity": {
+        "first": 6,
+        "last": 6,
+        "preserved": true
+      },
+      "xformIdentity": {
+        "first": 20,
+        "last": 20,
+        "preserved": true
+      },
+      "directionEver": [
+        "recvonly"
+      ],
+      "ssrc": {
+        "first": 3033721882,
+        "last": 3693329016
+      },
+      "framesDecoded": {
+        "first": 1,
+        "last": 596,
+        "resumed": true
+      },
+      "stallMs": 258,
+      "transformFrames": {
+        "first": 0,
+        "last": 590
+      },
+      "transformResumed": true
+    },
+    "ontrackRefired": true,
+    "epochTimeline": [
+      {
+        "t": 138.5,
+        "text": ""
+      },
+      {
+        "t": 226.90000000596046,
+        "text": "E2EE ready · epoch 0"
+      },
+      {
+        "t": 627.9000000059605,
+        "text": "E2EE ready · epoch 1"
+      },
+      {
+        "t": 1026.5,
+        "text": "E2EE ready · epoch 2"
+      },
+      {
+        "t": 1527,
+        "text": "E2EE ready · epoch 3"
+      },
+      {
+        "t": 1926.2999999970198,
+        "text": "E2EE ready · epoch 4"
+      }
+    ],
+    "kidMisses": 2,
+    "decryptFail": 0
+  },
+  {
+    "index": 2,
+    "gapMs": 500,
+    "room": "ssrcswap-1789940886204-2",
+    "offers": [
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3580759133
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 388497721
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3503286353
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 4046512010
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      },
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3580759133
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 388497721
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      },
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 3580759133
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 388497721
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 1002865941
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 1483435746
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      }
+    ],
+    "verdict": "VALID",
+    "mid": "r2v",
+    "directionPath": [
+      "sendonly",
+      "sendonly",
+      "sendonly"
+    ],
+    "control": {
+      "recvIdentity": {
+        "first": 4,
+        "last": 4,
+        "preserved": true
+      },
+      "xformIdentity": {
+        "first": 19,
+        "last": 19,
+        "preserved": true
+      },
+      "directionEver": [
+        "recvonly"
+      ],
+      "ssrc": {
+        "first": 388497721,
+        "last": 388497721
+      },
+      "framesDecoded": {
+        "first": 10,
+        "last": 631,
+        "resumed": true
+      },
+      "stallMs": null,
+      "transformFrames": {
+        "first": 5,
+        "last": 625
+      },
+      "transformResumed": true
+    },
+    "fromSSRC": 4046512010,
+    "toSSRC": 1483435746,
+    "slot": {
+      "recvIdentity": {
+        "first": 6,
+        "last": 6,
+        "preserved": true
+      },
+      "xformIdentity": {
+        "first": 20,
+        "last": 20,
+        "preserved": true
+      },
+      "directionEver": [
+        "recvonly"
+      ],
+      "ssrc": {
+        "first": 4046512010,
+        "last": 1483435746
+      },
+      "framesDecoded": {
+        "first": 1,
+        "last": 597,
+        "resumed": true
+      },
+      "stallMs": 258,
+      "transformFrames": {
+        "first": 0,
+        "last": 593
+      },
+      "transformResumed": true
+    },
+    "ontrackRefired": true,
+    "epochTimeline": [
+      {
+        "t": 259,
+        "text": ""
+      },
+      {
+        "t": 344.20000000298023,
+        "text": "E2EE ready · epoch 0"
+      },
+      {
+        "t": 749.7000000029802,
+        "text": "E2EE ready · epoch 1"
+      },
+      {
+        "t": 1144.7999999970198,
+        "text": "E2EE ready · epoch 2"
+      },
+      {
+        "t": 1651.7000000029802,
+        "text": "E2EE ready · epoch 3"
+      },
+      {
+        "t": 2444.7999999970198,
+        "text": "E2EE ready · epoch 4"
+      }
+    ],
+    "kidMisses": 1,
+    "decryptFail": 0
+  },
+  {
+    "index": 3,
+    "gapMs": 2000,
+    "room": "ssrcswap-1789940919109-3",
+    "offers": [
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 1903748743
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 1004126702
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 4134556219
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 3471953463
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      },
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 1903748743
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 1004126702
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      },
+      {
+        "audio": {
+          "kind": "audio",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "video": {
+          "kind": "video",
+          "dir": "recvonly",
+          "ssrc": 0
+        },
+        "r0a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r0v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r1a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 1903748743
+        },
+        "r1v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 1004126702
+        },
+        "r2a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 2856058871
+        },
+        "r2v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 2434115375
+        },
+        "r3a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r3v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r4v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r5v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r6v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7a": {
+          "kind": "audio",
+          "dir": "sendonly",
+          "ssrc": 0
+        },
+        "r7v": {
+          "kind": "video",
+          "dir": "sendonly",
+          "ssrc": 0
+        }
+      }
+    ],
+    "verdict": "VALID",
+    "mid": "r2v",
+    "directionPath": [
+      "sendonly",
+      "sendonly",
+      "sendonly"
+    ],
+    "control": {
+      "recvIdentity": {
+        "first": 4,
+        "last": 4,
+        "preserved": true
+      },
+      "xformIdentity": {
+        "first": 19,
+        "last": 19,
+        "preserved": true
+      },
+      "directionEver": [
+        "recvonly"
+      ],
+      "ssrc": {
+        "first": 1004126702,
+        "last": 1004126702
+      },
+      "framesDecoded": {
+        "first": 21,
+        "last": 611,
+        "resumed": true
+      },
+      "stallMs": 264,
+      "transformFrames": {
+        "first": 13,
+        "last": 668
+      },
+      "transformResumed": true
+    },
+    "fromSSRC": 3471953463,
+    "toSSRC": 2434115375,
+    "slot": {
+      "recvIdentity": {
+        "first": 6,
+        "last": 6,
+        "preserved": true
+      },
+      "xformIdentity": {
+        "first": 20,
+        "last": 20,
+        "preserved": true
+      },
+      "directionEver": [
+        "recvonly"
+      ],
+      "ssrc": {
+        "first": 3471953463,
+        "last": 2434115375
+      },
+      "framesDecoded": {
+        "first": 1,
+        "last": 587,
+        "resumed": true
+      },
+      "stallMs": 263,
+      "transformFrames": {
+        "first": 0,
+        "last": 590
+      },
+      "transformResumed": true
+    },
+    "ontrackRefired": true,
+    "epochTimeline": [
+      {
+        "t": 219.20000000298023,
+        "text": ""
+      },
+      {
+        "t": 302.20000000298023,
+        "text": "E2EE ready · epoch 0"
+      },
+      {
+        "t": 708.2999999970198,
+        "text": "E2EE ready · epoch 1"
+      },
+      {
+        "t": 1801.2000000029802,
+        "text": "E2EE ready · epoch 2"
+      },
+      {
+        "t": 2301.3999999910593,
+        "text": "E2EE ready · epoch 3"
+      },
+      {
+        "t": 4701.5,
+        "text": "E2EE ready · epoch 4"
+      }
+    ],
+    "kidMisses": 2,
+    "decryptFail": 0
+  }
+]

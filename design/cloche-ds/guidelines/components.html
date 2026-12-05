@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloche Lines · Components</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="specimen.css">
+</head>
+<body>
+<main class="sp">
+<header>
+<nav aria-label="Design system"><a href="index.html">Overview</a><a href="colour.html">Colour</a><a href="type.html">Type and voice</a><a href="lines.html">Lines and motion</a><a href="marks.html">Marks</a><a href="components.html" aria-current="page">Components</a><a href="grid.html">The grid</a><button class="cl-btn cl-btn--secondary cl-btn--compact sp-theme" type="button" id="theme">Theme: device</button></nav>
+<p class="cl-label">Cloche design system · Lines</p>
+<h1 class="cl-h1">Components</h1>
+<p class="cl-lede">Round where people touch, flat everywhere, no shadows. Plain CSS classes on plain elements; every colour is a role, so each panel below follows its own theme. The buttons and switches work.</p>
+</header>
+<section aria-labelledby="k1"><h2 class="cl-h2" id="k1">In both themes</h2>
+<div class="sp-panels"><div class="sp-panel" data-theme="light">
+<p class="cl-label">Light</p>
+<div class="sp-row"><button class="cl-btn cl-btn--primary" type="button">Open a room</button><button class="cl-btn cl-btn--secondary" type="button">Copy link</button><button class="cl-btn cl-btn--quiet" type="button">Not now</button></div>
+<div class="sp-row" data-call>
+<button class="cl-callbtn" type="button" aria-pressed="false" aria-label="Mute microphone" data-on="speaking" data-off="mute"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 17 12 A 7 7 0 1 1 3 12 A 7 7 0 1 1 17 12" stroke="currentColor"/>
+  <path d="M 19.01 5.69 A 11 11 0 0 1 19.01 18.31" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span></button>
+<button class="cl-callbtn" type="button" aria-pressed="false" aria-label="Turn camera off" data-on="camera-on" data-off="camera-off"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 9 12 A 3 3 0 1 0 15 12 A 3 3 0 1 0 9 12 Z" fill="currentColor" stroke="none"/>
+</svg></span></button>
+<button class="cl-callbtn" type="button" aria-pressed="false" aria-label="Lock the door" data-on="door" data-off="lock-door"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+</svg></span></button>
+<button class="cl-callbtn cl-callbtn--leave" type="button"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 18.89 17.79 A 9 9 0 1 1 18.89 6.21" stroke="currentColor"/>
+  <path d="M 12 12 H 23" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span>Leave</button>
+</div>
+<div class="cl-field"><label class="cl-field__label" for="name-light">Your name</label><input class="cl-input" id="name-light" value="Ada"><span class="cl-field__help">This is how others see you.</span></div>
+<div class="cl-field"><label class="cl-field__label" for="room-light">Room name</label><div class="cl-field__row"><input class="cl-input cl-input--code" id="room-light" value="late-night-letters" readonly><button class="cl-btn cl-btn--secondary" type="button">Copy</button></div><span class="cl-field__help">One room, one name. It’s gone when everyone leaves.</span></div>
+<div class="cl-setting"><div><b id="sw1-light">Ask people to knock</b><div class="cl-field__help">You let each person in yourself.</div></div><button class="cl-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw1-light"></button></div>
+<div class="cl-setting"><div><b id="sw2-light">Join with camera off</b><div class="cl-field__help">Turn it on once you’re inside.</div></div><button class="cl-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw2-light"></button></div>
+<div class="sp-seats">
+<div class="cl-seat"><span class="cl-seat__initial" aria-hidden="true">A</span><span class="cl-seat__name">Ada</span></div>
+<div class="cl-seat" data-state="speaking"><span class="cl-seat__initial" aria-hidden="true">C</span><span class="cl-seat__name">Cleo · Speaking</span></div>
+<div class="cl-seat"><span class="cl-seat__initial" aria-hidden="true">B</span><span class="cl-seat__name"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 5.64 5.64 L 18.36 18.36" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span>Ben · Muted</span></div>
+<div class="cl-seat" data-state="joining"><span class="cl-seat__initial" aria-hidden="true">S</span><span class="cl-seat__name"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 12 12 A 5 5 0 1 1 2 12 A 5 5 0 1 1 12 12" stroke="currentColor"/>
+  <path d="M 12 12 H 22 M 19 12 V 15.5" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span>Sam · Joining</span></div>
+</div>
+<div class="cl-knock" role="status"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 0.8 12 A 1.6 1.6 0 1 0 4 12 A 1.6 1.6 0 1 0 0.8 12 Z" style="fill: var(--cl-mark-accent, currentColor)" stroke="none"/>
+</svg></span><span class="cl-knock__words">Mo is at the door.</span><button class="cl-btn cl-btn--quiet cl-btn--compact" type="button">Not now</button><button class="cl-btn cl-btn--primary cl-btn--compact" type="button">Let in</button></div>
+<div class="cl-dock"><div class="cl-dock__room"><span class="cl-dock__name">late-night-letters</span><span class="cl-dock__status">4 people · encrypted</span></div>
+<button class="cl-callbtn" type="button" aria-pressed="true" aria-label="Unmute microphone"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 5.64 5.64 L 18.36 18.36" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span></button>
+<button class="cl-callbtn cl-callbtn--leave" type="button"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 18.89 17.79 A 9 9 0 1 1 18.89 6.21" stroke="currentColor"/>
+  <path d="M 12 12 H 23" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span>Leave</button></div>
+</div><div class="sp-panel" data-theme="dark">
+<p class="cl-label">Dark: avocado</p>
+<div class="sp-row"><button class="cl-btn cl-btn--primary" type="button">Open a room</button><button class="cl-btn cl-btn--secondary" type="button">Copy link</button><button class="cl-btn cl-btn--quiet" type="button">Not now</button></div>
+<div class="sp-row" data-call>
+<button class="cl-callbtn" type="button" aria-pressed="false" aria-label="Mute microphone" data-on="speaking" data-off="mute"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 17 12 A 7 7 0 1 1 3 12 A 7 7 0 1 1 17 12" stroke="currentColor"/>
+  <path d="M 19.01 5.69 A 11 11 0 0 1 19.01 18.31" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span></button>
+<button class="cl-callbtn" type="button" aria-pressed="false" aria-label="Turn camera off" data-on="camera-on" data-off="camera-off"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 9 12 A 3 3 0 1 0 15 12 A 3 3 0 1 0 9 12 Z" fill="currentColor" stroke="none"/>
+</svg></span></button>
+<button class="cl-callbtn" type="button" aria-pressed="false" aria-label="Lock the door" data-on="door" data-off="lock-door"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+</svg></span></button>
+<button class="cl-callbtn cl-callbtn--leave" type="button"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 18.89 17.79 A 9 9 0 1 1 18.89 6.21" stroke="currentColor"/>
+  <path d="M 12 12 H 23" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span>Leave</button>
+</div>
+<div class="cl-field"><label class="cl-field__label" for="name-dark">Your name</label><input class="cl-input" id="name-dark" value="Ada"><span class="cl-field__help">This is how others see you.</span></div>
+<div class="cl-field"><label class="cl-field__label" for="room-dark">Room name</label><div class="cl-field__row"><input class="cl-input cl-input--code" id="room-dark" value="late-night-letters" readonly><button class="cl-btn cl-btn--secondary" type="button">Copy</button></div><span class="cl-field__help">One room, one name. It’s gone when everyone leaves.</span></div>
+<div class="cl-setting"><div><b id="sw1-dark">Ask people to knock</b><div class="cl-field__help">You let each person in yourself.</div></div><button class="cl-switch" type="button" role="switch" aria-checked="true" aria-labelledby="sw1-dark"></button></div>
+<div class="cl-setting"><div><b id="sw2-dark">Join with camera off</b><div class="cl-field__help">Turn it on once you’re inside.</div></div><button class="cl-switch" type="button" role="switch" aria-checked="false" aria-labelledby="sw2-dark"></button></div>
+<div class="sp-seats">
+<div class="cl-seat"><span class="cl-seat__initial" aria-hidden="true">A</span><span class="cl-seat__name">Ada</span></div>
+<div class="cl-seat" data-state="speaking"><span class="cl-seat__initial" aria-hidden="true">C</span><span class="cl-seat__name">Cleo · Speaking</span></div>
+<div class="cl-seat"><span class="cl-seat__initial" aria-hidden="true">B</span><span class="cl-seat__name"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 5.64 5.64 L 18.36 18.36" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span>Ben · Muted</span></div>
+<div class="cl-seat" data-state="joining"><span class="cl-seat__initial" aria-hidden="true">S</span><span class="cl-seat__name"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 12 12 A 5 5 0 1 1 2 12 A 5 5 0 1 1 12 12" stroke="currentColor"/>
+  <path d="M 12 12 H 22 M 19 12 V 15.5" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span>Sam · Joining</span></div>
+</div>
+<div class="cl-knock" role="status"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 0.8 12 A 1.6 1.6 0 1 0 4 12 A 1.6 1.6 0 1 0 0.8 12 Z" style="fill: var(--cl-mark-accent, currentColor)" stroke="none"/>
+</svg></span><span class="cl-knock__words">Mo is at the door.</span><button class="cl-btn cl-btn--quiet cl-btn--compact" type="button">Not now</button><button class="cl-btn cl-btn--primary cl-btn--compact" type="button">Let in</button></div>
+<div class="cl-dock"><div class="cl-dock__room"><span class="cl-dock__name">late-night-letters</span><span class="cl-dock__status">4 people · encrypted</span></div>
+<button class="cl-callbtn" type="button" aria-pressed="true" aria-label="Unmute microphone"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 5.64 5.64 L 18.36 18.36" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span></button>
+<button class="cl-callbtn cl-callbtn--leave" type="button"><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 18.89 17.79 A 9 9 0 1 1 18.89 6.21" stroke="currentColor"/>
+  <path d="M 12 12 H 23" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span>Leave</button></div>
+</div></div></section>
+<section aria-labelledby="k2"><h2 class="cl-h2" id="k2">Rules</h2>
+<div class="sp-cards">
+<div class="sp-card"><h3 class="cl-h3">Buttons</h3><p>One primary a screen: tangerine with a chocolate label, ripe tangerine with a night-chocolate label on hover. Secondary is a chocolate outline. Quiet is for “not now”.</p></div>
+<div class="sp-card"><h3 class="cl-h3">Call buttons</h3><p>A mark in a 56 px circle, named for screen readers. Pressed turns chocolate (cream in the dark). Leave is the only burnt-tangerine button in a call, and the only one with a word.</p></div>
+<div class="sp-card"><h3 class="cl-h3">Switches</h3><p><code>role="switch"</code> with <code>aria-checked</code>. The knob is the circle again: hollow when off, filled when on.</p></div>
+<div class="sp-card"><h3 class="cl-h3">Seats</h3><p>The outline sits 4 px out, in the gutter. It warms to the accent while someone speaks, and it is missing until that person’s key is ready, when the seat says Joining in words.</p></div>
+</div></section>
+</main>
+<script>
+const root = document.documentElement, themeBtn = document.getElementById('theme');
+const modes = ['device', 'light', 'dark'];
+function setTheme(m) { if (m === 'device') delete root.dataset.theme; else root.dataset.theme = m; themeBtn.textContent = 'Theme: ' + m; }
+themeBtn.addEventListener('click', () => setTheme(modes[(modes.indexOf(themeBtn.textContent.slice(7)) + 1) % 3]));
+function replay(scope) { scope.querySelectorAll('svg.demo, .replay').forEach(el => el.replaceWith(el.cloneNode(true))); }
+
+const MARKS = {"speaking": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n    <path d=\"M 17 12 A 7 7 0 1 1 3 12 A 7 7 0 1 1 17 12\" stroke=\"currentColor\"/>\n  <path d=\"M 19.01 5.69 A 11 11 0 0 1 19.01 18.31\" style=\"stroke: var(--cl-mark-accent, currentColor)\"/>\n</svg>", "mute": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n    <path d=\"M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12\" stroke=\"currentColor\"/>\n  <path d=\"M 5.64 5.64 L 18.36 18.36\" style=\"stroke: var(--cl-mark-accent, currentColor)\"/>\n</svg>", "camera-on": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n    <path d=\"M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12\" stroke=\"currentColor\"/>\n  <path d=\"M 9 12 A 3 3 0 1 0 15 12 A 3 3 0 1 0 9 12 Z\" fill=\"currentColor\" stroke=\"none\"/>\n</svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n    <path d=\"M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12\" stroke=\"currentColor\"/>\n  <path d=\"M 3 12 H 21\" style=\"stroke: var(--cl-mark-accent, currentColor)\"/>\n  <path d=\"M 3 12 A 9 9 0 0 1 21 12 Z\" fill=\"currentColor\" stroke=\"none\"/>\n</svg>", "door": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n    <path d=\"M 5.11 6.21 A 9 9 0 1 1 5.11 17.79\" stroke=\"currentColor\"/>\n</svg>", "lock-door": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n    <path d=\"M 5.11 6.21 A 9 9 0 1 1 5.11 17.79\" stroke=\"currentColor\"/>\n  <path d=\"M 5.11 6.21 V 17.79\" style=\"stroke: var(--cl-mark-accent, currentColor)\"/>\n</svg>"};
+document.querySelectorAll('.cl-switch').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') === 'true' ? 'false' : 'true')));
+document.querySelectorAll('[data-call] .cl-callbtn[data-on]').forEach(b => b.addEventListener('click', () => {
+  const pressed = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', String(pressed));
+  b.querySelector('.cl-mark').innerHTML = MARKS[pressed ? b.dataset.off : b.dataset.on];
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* The Lines sheets (design/cloche-ds/tokens/): every screen reads the --cl-* roles. base.css stays
+   out: it would restyle body on every screen. The components sheet styles only cl- classes. */
+@import '@latch/cloche-ds/tokens/fonts.css';
+@import '@latch/cloche-ds/tokens/colors.css';
+@import '@latch/cloche-ds/tokens/typography.css';
+@import '@latch/cloche-ds/tokens/space.css';
+@import '@latch/cloche-ds/tokens/lines.css';
+@import '@latch/cloche-ds/components/components.css';
+
+/* Light and dark follow the device; data-theme="light" | "dark" forces one. These blocks win over
+   the Lines :root one and follow the device the same way; the build lowers light-dark() through
+   them. */
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+
+body { font-weight: var(--cl-weight-medium); }
+
+/* Headlines: heavy sans, tight, with one turn in the accent colour (.latch-accent). */
+h1, h2 { font-weight: var(--cl-weight-bold); letter-spacing: -0.045em; color: var(--cl-text); }
+h1 .latch-accent, h2 .latch-accent { color: var(--cl-accent); font-weight: 400; letter-spacing: -0.02em; }
+
+/* The eyebrow: small caps line with an accent dot. */
+.cloche-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 var(--cl-space-5);
+  font-size: 12px; line-height: 1.5; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cl-text);
+}
+.cloche-eyebrow::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--cl-accent); }

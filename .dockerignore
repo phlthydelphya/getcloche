@@ -1,0 +1,12 @@
+**/target
+**/node_modules
+**/*.test.cjs
+**/*_test.go
+client/pkg
+client/pkg-node
+.cache-*.log
+.git
+.env
+artifacts
+.cache
+docs

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="306" viewBox="-6 -4 242 306" role="img" aria-labelledby="arch-title">
+  <title id="arch-title">Cloche half arch</title>
+  <path id="sandstone" fill="#d4b89a" d="M0 0A230 290 0 0 1 230 290H208A208 268 0 0 0 0 22Z"/>
+  <path id="canyon-clay" fill="#ca8573" d="M0 22A208 268 0 0 1 208 290H176A176 238 0 0 0 0 52Z"/>
+  <path id="moss" fill="#52695a" d="M0 52A176 238 0 0 1 176 290H148A148 208 0 0 0 0 82Z"/>
+</svg>

@@ -1,0 +1,170 @@
+/* Scroll choreography for the public site (BRAND.md §11, Scroll).
+
+   useScrollReveal sets data-reveal="on" on .site only when motion is allowed, and marks each piece
+   data-revealed the first time it enters the view. Every hidden state below needs both, so without
+   script, under reduced motion or the Still switch, and in print, everything simply stands.
+   A piece with focus inside it never waits. Only opacity, translate, scale, filter, clip-path and
+   background-size move. */
+
+.site {
+  --reveal-ease: cubic-bezier(.16, 1, .3, 1);
+  --reveal-draw: cubic-bezier(.65, 0, .35, 1);
+  --reveal-bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --reveal-step: 80ms;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Each piece: a 28px rise into place, 80ms after the piece before it in the same sequence (at
+     most eight steps, so nothing waits long). */
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(
+    .landing-copy > *, .landing-intro > *, .landing-feature, .landing-step, .landing-use,
+    .landing-room-mat, .landing-calm-list > li, .landing-band, .landing-foot,
+    .info-hero-words > *, .info-hero-mat, .info-part, .info-stack-row, .info-case > li,
+    .info-steps > li, .info-list > li, .info-never > li, .info-text > p, .info-more, .info-close > *
+  ) {
+    --reveal-at: calc(min(var(--reveal-i, 0), 8) * var(--reveal-step));
+    transition:
+      opacity 900ms var(--reveal-ease) var(--reveal-at),
+      translate 1100ms var(--reveal-ease) var(--reveal-at),
+      scale 1100ms var(--reveal-ease) var(--reveal-at),
+      filter 900ms var(--reveal-ease) var(--reveal-at);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(
+    .landing-copy > *, .landing-intro > *, .landing-feature, .landing-step, .landing-use,
+    .landing-room-mat, .landing-calm-list > li, .landing-band, .landing-foot,
+    .info-hero-words > *, .info-hero-mat, .info-part, .info-stack-row, .info-case > li,
+    .info-steps > li, .info-list > li, .info-never > li, .info-text > p, .info-more, .info-close > *
+  ):not([data-revealed], :focus-within) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  /* The big plates also grow into place. */
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-band, .landing-room-mat, .info-close > *):not([data-revealed], :focus-within) {
+    scale: .97;
+  }
+
+  /* Headings sharpen out of a blur, the way the pages change, and their italic phrase follows a
+     beat later. */
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-title, .landing-h2):not([data-revealed], :focus-within) {
+    filter: blur(8px);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-title, .landing-h2, .landing-band-title, .info-close-title) .landing-serif {
+    transition:
+      opacity 900ms var(--reveal-ease) calc(var(--reveal-at, 0ms) + 220ms),
+      filter 900ms var(--reveal-ease) calc(var(--reveal-at, 0ms) + 220ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-title, .landing-h2):not([data-revealed], :focus-within) .landing-serif,
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-band, .info-close > *):not([data-revealed], :focus-within) .landing-serif {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  /* Pictures settle inside their mats. The still life's slight life scales with its picture. */
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-mounted, .landing-band-picture) > :is(.landing-pic, .sm) {
+    transition: scale 1600ms var(--reveal-ease) var(--reveal-at, 0ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-step, .landing-use, .info-hero-mat, .landing-band):not([data-revealed], :focus-within) :is(.landing-mounted, .landing-band-picture) > :is(.landing-pic, .sm) {
+    scale: 1.14;
+  }
+
+  /* Step numbers land with the small bounce. */
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-step-number, .info-step-number) {
+    transition:
+      scale 650ms var(--reveal-bounce) calc(var(--reveal-at, 0ms) + 420ms),
+      opacity 300ms ease calc(var(--reveal-at, 0ms) + 420ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.landing-step, .info-steps > li):not([data-revealed], :focus-within) :is(.landing-step-number, .info-step-number) {
+    opacity: 0;
+    scale: .4;
+  }
+
+  /* The pen marks draw on: arrows, list dashes and ticks. */
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.info-part-arrow, .landing-band-arrow) {
+    transition: clip-path 800ms var(--reveal-draw) calc(var(--reveal-at, 0ms) + 450ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .landing-intro > .landing-disc-link .landing-disc-arrow {
+    transition: transform .2s ease, clip-path 700ms var(--reveal-draw) calc(var(--reveal-at, 0ms) + 300ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] :is(.info-part, .landing-band):not([data-revealed], :focus-within) :is(.info-part-arrow, .landing-band-arrow),
+  :root:not([data-motion='still']) .site[data-reveal='on'] .landing-intro > .landing-disc-link:not([data-revealed], :focus-within) .landing-disc-arrow {
+    clip-path: inset(0 100% 0 0);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .info-list > li::before {
+    transition: clip-path 500ms var(--reveal-draw) calc(var(--reveal-at, 0ms) + 200ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .info-list > li:not([data-revealed], :focus-within)::before {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  /* Never kept: each thing is struck through in turn, then the one thing kept lands. The list
+     runs its whole length rather than the usual eight steps. */
+  :root:not([data-motion='still']) .site[data-reveal='on'] .info-never > li {
+    --reveal-at: calc(var(--reveal-i, 0) * 70ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .info-never s {
+    text-decoration: none;
+    background: linear-gradient(var(--cl-accent), var(--cl-accent)) no-repeat 0 58% / 100% 2px;
+    transition: background-size 560ms var(--reveal-draw) calc(var(--reveal-at, 0ms) + 240ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .info-never > li:not([data-revealed], :focus-within) s {
+    background-size: 0% 2px;
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .info-never > .info-never-kept {
+    transition:
+      opacity 900ms var(--reveal-ease) calc(var(--reveal-at) + 300ms),
+      translate 1100ms var(--reveal-ease) calc(var(--reveal-at) + 300ms),
+      scale 700ms var(--reveal-bounce) calc(var(--reveal-at) + 300ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .info-never > .info-never-kept:not([data-revealed], :focus-within) {
+    scale: .8;
+  }
+
+  /* The footer's arch bands draw in once, sand then clay then moss, as on the way into a room. */
+  :root:not([data-motion='still']) .site[data-reveal='on'] .landing-foot .cloche-wordmark path {
+    transition: clip-path 520ms var(--reveal-draw) calc(var(--reveal-at, 0ms) + 200ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .landing-foot .cloche-wordmark path:nth-of-type(2) {
+    transition-delay: calc(var(--reveal-at, 0ms) + 340ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .landing-foot .cloche-wordmark path:nth-of-type(3) {
+    transition-delay: calc(var(--reveal-at, 0ms) + 480ms);
+  }
+  :root:not([data-motion='still']) .site[data-reveal='on'] .landing-foot:not([data-revealed], :focus-within) .cloche-wordmark path {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Tied to the scroll itself, where the browser can: the table scene drifts slower than the page
+   and the hero's words lift away as the front page moves on; the reading pages carry a thin
+   sand, clay and moss line for how far down you've read. */
+@supports (animation-timeline: scroll()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion='still']) .site .landing-scene img {
+      animation: cl-scene-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 100vh;
+    }
+    :root:not([data-motion='still']) .site .landing-copy {
+      animation: cl-copy-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 85vh;
+    }
+    :root:not([data-motion='still']) .site .info::before {
+      content: '';
+      position: fixed;
+      z-index: 40;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 3px;
+      pointer-events: none;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, var(--cl-limoncello), var(--cl-tangerine) 55%, var(--cl-avocado));
+      animation: cl-read-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes cl-scene-drift { to { translate: 0 16%; scale: 1.06; } }
+@keyframes cl-copy-lift { 35% { opacity: 1; } to { translate: 0 -72px; opacity: 0; } }
+@keyframes cl-read-progress { from { scale: 0 1; } to { scale: 1 1; } }

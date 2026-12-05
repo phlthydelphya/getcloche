@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="136" viewBox="-8 -6 316 136" color="#263b31" role="img" aria-labelledby="wordmark-title">
+  <title id="wordmark-title">Cloche</title>
+  <path id="sandstone" fill="#d4b89a" d="M208 0A92 116 0 0 1 300 116H291.2A83.2 107.2 0 0 0 208 8.8Z"/>
+  <path id="canyon-clay" fill="#ca8573" d="M208 8.8A83.2 107.2 0 0 1 291.2 116H278.4A70.4 95.2 0 0 0 208 20.8Z"/>
+  <path id="moss" fill="#52695a" d="M208 20.8A70.4 95.2 0 0 1 278.4 116H267.2A59.2 83.2 0 0 0 208 32.8Z"/>
+  <text x="0" y="105" fill="currentColor" font-family="'Instrument Sans',system-ui,sans-serif" font-size="70" font-weight="600" letter-spacing="-2"><tspan class="brand-name">Cloche</tspan></text>
+</svg>

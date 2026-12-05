@@ -1,0 +1,328 @@
+/* The landing, in Cloche Lines (the "Landing" board, 2026-12-03): a light, flat page,
+   one ring and one stroke for every mark, round pills, no shadows. Its colours are the design system's
+   --cl-* roles, so light and dark follow the shell (the dark page is the avocado); blocks that keep
+   one colour in both themes, the fruit cards and the chocolate bands, name it from the palette. Every class here starts ln-; the reading pages
+   (How it works, Transparency) wear this sheet too, with their own blocks in info/info.css. The page sheet under both is layouts/site.css. Every card the guide line passes round carries a
+   scroll move (.ln-fx-*), driven by --e, --a and --d from landingJourney.ts; without motion
+   those stay 0 and nothing moves. Text colours are set wherever text sits, because the shell's
+   global `p { color }` would win otherwise. */
+
+/* Nunito, the Lines face, comes from the design system's font sheet, which styles/cloche.css loads
+   for every screen. */
+
+
+/* ---- The landing (Cloche Lines) ---- */
+.site-main:has(> .ln-page) { max-width: none; padding: 0; }
+
+.ln-page {
+  --m-ring: var(--cl-text);
+  --m-acc: var(--cl-accent);
+  position: relative;
+  overflow-x: clip;
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+.ln-page p { margin: 0; color: inherit; line-height: 1.5; }
+.ln-page :is(h1, h2, h3) { margin: 0; color: inherit; font-weight: 700; }
+.ln-page a { color: inherit; }
+.ln-page a:hover { color: var(--cl-accent); }
+.ln-page :is(a, button):focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 3px; border-radius: 8px; }
+.ln-page .ln-accent { color: var(--cl-accent); }
+
+/* A mark: the ring takes --m-ring and the accent stroke --m-acc, so a card can recolour both. */
+.ln-mark { flex: none; }
+.ln-mark-ring { stroke: var(--m-ring); }
+.ln-mark-accent { stroke: var(--m-acc); }
+.ln-mark-fill { fill: var(--m-ring); stroke: none; }
+
+/* The page column: 1240px with a 32px gutter (16px on a phone). */
+.ln-top, .ln-hero, .ln-promises, .ln-section, .ln-foot { box-sizing: border-box; max-width: 1240px; margin-inline: auto; padding-inline: 32px; }
+@media (max-width: 759px) { .ln-top, .ln-hero, .ln-promises, .ln-section, .ln-foot { padding-inline: 16px; } }
+
+/* The header: the wordmark and the page links, then the theme switch and See how it works. */
+.ln-top { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-block: 24px; }
+.ln-top-left { display: flex; align-items: center; gap: 16px 40px; flex-wrap: wrap; }
+.ln-top-right { display: flex; align-items: center; gap: 12px; }
+/* On a phone the header is two short rows: the wordmark with the switch and See the room, then the
+   page links on one line, so the hero starts near the top. */
+@media (max-width: 759px) {
+  .ln-top { display: grid; grid-template-columns: auto auto auto 1fr auto; align-items: center; gap: 0; padding-block: 12px 0; }
+  .ln-top-left { display: contents; }
+  .ln-top .ln-wordmark { grid-area: 1 / 1; }
+  .ln-top .site-header-divider { grid-area: 1 / 2; margin-inline: 10px; }
+  .ln-top .customer { grid-area: 1 / 3; }
+  .ln-top-right { grid-area: 1 / 5; gap: 8px; }
+  .ln-top .ln-nav { grid-area: 2 / 1 / 3 / -1; flex-wrap: nowrap; gap: 0 20px; overflow-x: auto; scrollbar-width: none; font-size: 15px; white-space: nowrap; }
+  .ln-top .ln-pill { padding: 0 16px; }
+  .ln-hero { padding-block: 20px 56px; gap: 32px; }
+}
+.ln-wordmark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.ln-page .ln-wordmark:hover { color: inherit; }
+.ln-page .customer { font-weight: 600; }
+.ln-nav { display: flex; gap: 0 28px; flex-wrap: wrap; font-size: 16px; font-weight: 600; }
+.ln-nav a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.ln-round {
+  inline-size: 44px; block-size: 44px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  border: 1.5px solid var(--cl-text); border-radius: 999px; background: transparent; color: var(--cl-text);
+  --m-ring: currentColor; --m-acc: currentColor;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ln-pill {
+  min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center;
+  border: 1.5px solid var(--cl-text); border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ln-round:hover, .ln-page .ln-pill:hover { background: var(--cl-text); color: var(--cl-ground); }
+
+/* The hero: the campaign line, the lede, Pull up a chair, and the drawn table beside them. */
+.ln-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-block: 40px 72px; }
+.ln-hero-copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.ln-page .ln-title { font-size: clamp(48px, 6.2vw, 84px); line-height: 1.02; letter-spacing: -0.035em; }
+.ln-page .ln-hero-line { font-size: 26px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+.ln-page .ln-lede { max-width: 44ch; font-size: 19px; line-height: 1.55; color: var(--cl-text-2); }
+.ln-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 8px; }
+/* A failed Pull up a chair follows its button for readers, and wraps under both buttons on screen. */
+.ln-act > [role='alert'] { order: 1; flex-basis: 100%; }
+.ln-page .ln-beta { max-width: 52ch; font-size: 15px; line-height: 1.5; color: var(--cl-text-2); }
+.ln-page .ln-beta strong { color: var(--cl-text); }
+.ln-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ln-pass { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ln-page .ln-beta--dark { font-size: 14px; color: var(--cl-biscuit); }
+.ln-page .ln-beta--dark .ln-pass { color: var(--cl-limoncello); }
+.ln-hero-art-box { flex: 1 1 420px; min-width: 0; }
+.ln-hero-art { display: block; max-width: 620px; margin-left: auto; }
+.ln-ink { stroke: var(--cl-text); }
+.ln-accent-stroke { stroke: var(--cl-accent); }
+.ln-fill-tangerine { fill: var(--cl-tangerine); }
+.ln-fill-limoncello { fill: var(--cl-limoncello); }
+.ln-fill-pistachio { fill: var(--cl-pistachio); }
+
+/* The hero's table draws itself once; the speaking seat then breathes. */
+.ln-draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: ln-draw var(--dur, 900ms) cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) forwards; }
+.ln-breathe { animation: ln-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) forwards, ln-breathe 1.8s ease-in-out calc(var(--delay, 0ms) + 900ms) infinite alternate; }
+.ln-fade { opacity: 0; animation: ln-fade 0.6s ease var(--delay, 0ms) forwards; }
+@keyframes ln-draw { to { stroke-dashoffset: 0; } }
+@keyframes ln-fade { to { opacity: 1; } }
+@keyframes ln-breathe { from { stroke-width: 2.5px; } to { stroke-width: 4.5px; } }
+
+/* Pull up a chair: the round tangerine pill. The busy words sit over the resting ones, so the
+   button keeps its width. */
+.ln-page .ln-cta {
+  min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--cl-primary); color: var(--cl-on-primary); font: inherit; font-size: 17px; font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ln-page .ln-cta:hover { background: var(--cl-primary-hover); color: var(--cl-on-primary-hover); }
+/* Request a beta pass is a link drawn as the tangerine pill. On the beta it comes first, and Pull up
+   a chair steps back to the outlined pill beside it. */
+.ln-page a.ln-cta { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.ln-page .ln-cta--second { background: transparent; color: var(--cl-text); box-shadow: inset 0 0 0 1.5px var(--cl-text); }
+.ln-page .ln-cta--second:hover { background: var(--cl-text); color: var(--cl-ground); }
+.ln-page .ln-band .ln-cta--second { color: var(--cl-whipped-cream); box-shadow: inset 0 0 0 1.5px var(--cl-whipped-cream); }
+.ln-page .ln-band .ln-cta--second:hover { background: var(--cl-whipped-cream); color: var(--cl-night-chocolate); }
+@media (max-width: 480px) { .ln-hero .ln-act > .ln-cta { flex: 1 1 100%; } }
+.ln-page .ln-cta[aria-busy='true'] { cursor: progress; }
+.ln-cta-label { display: grid; }
+.ln-cta-label > span { grid-area: 1 / 1; }
+.ln-cta-label > [data-shown='false'] { visibility: hidden; }
+
+/* The three promises (four in the work edition). */
+.ln-promises { list-style: none; margin-block: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.ln-promise { box-sizing: border-box; min-height: 200px; padding: 26px; border-radius: 20px; display: flex; gap: 20px; align-items: flex-start; }
+.ln-promise-words { display: flex; flex-direction: column; gap: 8px; }
+.ln-promise-title { font-size: 22px; line-height: 1.25; font-weight: 700; }
+.ln-promise-sub { font-size: 16px; line-height: 1.45; }
+.ln-promise--tangerine { background: var(--cl-ripe-tangerine); color: var(--cl-night-chocolate); --m-ring: var(--cl-night-chocolate); --m-acc: var(--cl-whipped-cream); }
+.ln-promise--chocolate { background: light-dark(var(--cl-night-chocolate), var(--cl-espresso)); color: var(--cl-whipped-cream); --m-ring: var(--cl-whipped-cream); --m-acc: var(--cl-tangerine); }
+.ln-promise--limoncello { background: var(--cl-limoncello); color: var(--cl-chocolate); --m-ring: var(--cl-chocolate); --m-acc: var(--cl-burnt-tangerine); }
+.ln-promise--pistachio { background: var(--cl-pistachio); color: var(--cl-night-chocolate); --m-ring: var(--cl-night-chocolate); --m-acc: var(--cl-paprika); }
+
+/* The world falls away: a dark stage held in view while the page scrolls past it. Its layers sit
+   at different depths, and the perspective changes against them, so the crowd and the rings pull
+   back while the cover stays where it is. */
+.ln-thread { position: relative; margin-top: 120px; height: calc(var(--vh, 760px) * var(--vlen, 1)); }
+.ln-vt-stage {
+  position: sticky; top: 0; height: var(--vh, 760px); overflow: hidden;
+  background: var(--cl-night-chocolate); color: var(--cl-whipped-cream);
+  perspective: var(--persp, 1400px); perspective-origin: var(--ox, 50%) var(--oy, 50%);
+}
+.ln-vt-layer { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.ln-vt-layer svg { display: block; }
+.ln-vt-far {
+  width: 3600px; height: 2200px; margin: -1100px 0 0 -1800px; transform: translateZ(-1400px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+.ln-vt-mid { width: 1800px; height: 1000px; margin: -500px 0 0 -900px; transform: translateZ(-300px); }
+.ln-vt-subject { width: 420px; height: 300px; margin: -150px 0 0 -210px; }
+.ln-vt-near { width: 2000px; height: 1200px; margin: -600px 0 0 -1000px; transform: translateZ(320px); }
+@media (max-width: 480px) { .ln-vt-subject { transform: scale(0.8); } }
+.ln-vt-words {
+  position: absolute; inset: 0; max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px;
+  display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+}
+.ln-vt-a { display: flex; flex-direction: column; gap: 14px; opacity: calc(1.6 - var(--t, 0.3) * 2.4); transform: translateY(calc(var(--t, 0.3) * -60px)); }
+.ln-vt-b { align-self: flex-end; max-width: 520px; text-align: right; display: flex; flex-direction: column; gap: 14px; opacity: calc(var(--t, 0.3) * 2.4 - 1); transform: translateY(calc((1 - var(--t, 0.3)) * 40px)); }
+/* Standing still, both lines show. */
+.ln-page:not(.is-live) :is(.ln-vt-a, .ln-vt-b) { opacity: 1; transform: none; }
+.ln-page .ln-vt-title { font-size: clamp(40px, 6vw, 84px); line-height: 1; letter-spacing: -0.035em; color: var(--cl-whipped-cream); }
+.ln-page .ln-vt-sub { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.03em; color: var(--cl-whipped-cream); }
+.ln-page .ln-accent-dark { color: var(--cl-tangerine); }
+.ln-page .ln-vt-body { font-size: 18px; line-height: 1.5; color: var(--cl-creme); }
+
+/* The sections: an intro beside its cards. */
+.ln-section { padding-top: 120px; }
+.ln-intro { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.ln-page .ln-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cl-accent); }
+.ln-page .ln-eyebrow--dark { color: var(--cl-limoncello); }
+.ln-page .ln-h2 { font-size: clamp(36px, 4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; }
+.ln-page .ln-body { max-width: 42ch; font-size: 18px; line-height: 1.55; color: var(--cl-text-2); }
+.ln-more { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; font-weight: 700; text-decoration: none; }
+
+.ln-how { display: flex; flex-wrap: wrap; gap: 48px; }
+.ln-steps { flex: 2 1 600px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.ln-step, .ln-use { display: flex; flex-direction: column; gap: 10px; }
+.ln-step-card { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; background: var(--cl-surface); display: flex; align-items: center; justify-content: center; }
+.ln-step-number { position: absolute; left: 14px; top: 14px; inline-size: 34px; block-size: 34px; border-radius: 999px; background: var(--cl-ground); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; }
+.ln-step-title, .ln-use-title { font-size: 19px; font-weight: 700; }
+.ln-step-sub, .ln-use-sub { font-size: 16px; line-height: 1.45; color: var(--cl-text-2); }
+
+/* Under the hood: the door for the technically curious. Each fact hangs from one hairline, as
+   seats hang from the room's rule. */
+.ln-under { display: flex; flex-direction: column; gap: 44px; }
+.ln-under .ln-intro { flex: none; }
+.ln-page .ln-under .ln-body { max-width: 56ch; }
+.ln-under-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.ln-under-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+.ln-under-item { display: flex; flex-direction: column; gap: 10px; padding-top: 22px; border-top: 1.5px solid var(--cl-line-strong, var(--cl-text)); }
+.ln-under-title { font-size: 19px; font-weight: 700; }
+.ln-under-sub { font-size: 16px; line-height: 1.45; color: var(--cl-text-2); }
+
+/* Around the table: a drawn room, its seats on one line. */
+.ln-calm { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 56px; }
+.ln-calm .ln-intro { flex: 2 1 340px; }
+/* On a phone the room comes first, straight after the promises: show the room, then talk about it. */
+@media (max-width: 759px) { .ln-calm { flex-wrap: wrap; gap: 32px; } }
+.ln-room { flex: 3 1 520px; min-width: 0; box-sizing: border-box; padding: 20px; border-radius: 24px; background: var(--cl-surface); display: flex; flex-wrap: wrap; gap: 20px; }
+.ln-room-side { flex: 1 1 170px; display: flex; flex-direction: column; gap: 16px; padding: 6px; }
+.ln-room-mark { display: inline-flex; align-items: center; gap: 8px; }
+.ln-room-name, .ln-room-who { display: flex; flex-direction: column; gap: 2px; }
+.ln-room-name > :first-child { font-size: 18px; font-weight: 700; }
+.ln-room-name > :last-child { font-size: 13px; color: var(--cl-text-2); }
+.ln-room-people { display: flex; flex-direction: column; gap: 10px; }
+.ln-room-person { display: flex; align-items: center; gap: 10px; }
+.ln-room-who > :first-child { font-size: 14px; font-weight: 600; }
+.ln-room-who > :last-child { font-size: 12px; color: var(--cl-text-2); }
+.ln-initial { inline-size: 32px; block-size: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: var(--cl-chocolate); }
+.ln-initial--tangerine { background: var(--cl-tangerine); }
+.ln-initial--pistachio { background: var(--cl-pistachio); }
+.ln-initial--limoncello { background: var(--cl-limoncello); }
+.ln-initial--mousse { background: var(--cl-mousse); color: var(--cl-whipped-cream); }
+.ln-room-stage { flex: 2 1 300px; min-width: 0; box-sizing: border-box; padding: 18px; border-radius: 18px; background: var(--cl-ground); display: flex; flex-direction: column; gap: 4px; }
+.ln-room-seats { display: grid; grid-template-columns: repeat(var(--seats, 3), minmax(0, 1fr)); gap: 12px; }
+.ln-seat { position: relative; aspect-ratio: 3 / 4; border-radius: 12px; background: var(--cl-surface); border: 1.75px solid var(--cl-line-quiet); }
+.ln-seat--speaking { border: 2.5px solid var(--cl-accent); }
+.ln-seat svg { position: absolute; inset: 0; fill: none; stroke: var(--cl-text); stroke-opacity: 0.45; stroke-width: 2; stroke-linecap: round; }
+.ln-seat svg * { vector-effect: non-scaling-stroke; }
+.ln-seat-name { position: absolute; left: 8px; bottom: 6px; font-size: 12px; font-weight: 600; }
+.ln-room-line { display: block; }
+.ln-room-line path { fill: none; stroke: var(--cl-text); stroke-opacity: 0.7; stroke-width: 2; stroke-linecap: round; }
+.ln-room-dock { display: flex; align-items: center; gap: 10px; padding-top: 10px; flex-wrap: wrap; }
+.ln-room-button { inline-size: 40px; block-size: 40px; border-radius: 999px; background: var(--cl-surface); display: flex; align-items: center; justify-content: center; }
+.ln-room-step-out { margin-left: auto; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--cl-leave); color: var(--cl-on-leave); display: flex; align-items: center; font-size: 14px; font-weight: 700; }
+/* The knock: the page's one playful moment, started only by a tap and silent. */
+.ln-room-people { list-style: none; margin: 0; padding: 0; }
+.ln-room-knock, .ln-room-letin {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 700;
+  --m-ring: currentColor; --m-acc: currentColor;
+}
+.ln-room-knock { background: var(--cl-ground); color: var(--cl-text); box-shadow: inset 0 0 0 1.5px var(--cl-text); }
+.ln-room-knock:hover { background: var(--cl-text); color: var(--cl-ground); }
+.ln-room-letin { background: var(--cl-primary); color: var(--cl-on-primary); }
+.ln-room-letin:hover { background: var(--cl-primary-hover); color: var(--cl-on-primary-hover); }
+.ln-room-waiting { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; background: var(--cl-ground); }
+@media (prefers-reduced-motion: no-preference) {
+  .ln-room[data-knock='knocking'] .ln-room-mark svg { animation: ln-knock 0.7s ease-out; transform-origin: 12% 100%; }
+  .ln-room-person--fresh, .ln-room-waiting, .ln-seat--fresh { animation: ln-arrive 0.45s ease-out both; }
+  .ln-room-line path { transition: d 0.45s ease-out; }
+}
+/* Knock, knock: two small hops, the second smaller, each landing with a little squash. */
+@keyframes ln-knock {
+  0%, 100% { transform: none; }
+  15% { transform: translateY(-5px) scaleY(1.04); }
+  30% { transform: translateY(0) scale(1.05, 0.94); }
+  45% { transform: translateY(-3px); }
+  60% { transform: translateY(0) scale(1.03, 0.97); }
+}
+@keyframes ln-arrive { from { opacity: 0; transform: translateY(6px); } }
+.ln-calm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 600; }
+.ln-calm-list li { display: flex; align-items: center; gap: 12px; }
+
+/* Who it's for. */
+.ln-uses { display: flex; flex-direction: column; gap: 36px; }
+.ln-uses:focus { outline: none; }
+.ln-uses-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; }
+.ln-uses-head .ln-intro { flex: 1 1 520px; }
+.ln-page .ln-uses-head .ln-body { max-width: 52ch; }
+.ln-use-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.ln-use-card { aspect-ratio: 1 / 1; border-radius: 20px; background: var(--cl-surface); display: flex; align-items: center; justify-content: center; }
+
+/* The closing band. */
+.ln-band { box-sizing: border-box; padding: 40px; border-radius: 28px; background: light-dark(var(--cl-night-chocolate), var(--cl-espresso)); color: var(--cl-whipped-cream); display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px; --m-ring: var(--cl-whipped-cream); --m-acc: var(--cl-tangerine); }
+.ln-band-words { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.ln-page .ln-band-title { font-size: clamp(34px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -0.03em; color: var(--cl-whipped-cream); }
+.ln-page .ln-band-sub { font-size: 18px; line-height: 1.5; color: var(--cl-biscuit); }
+.ln-band-act { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.ln-page .ln-band :is(a, button):focus-visible { outline-color: var(--cl-limoncello); }
+
+.ln-foot { padding-block: 72px 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.ln-foot .ln-nav { font-size: 15px; }
+.ln-page .ln-credit { font-size: 14px; color: var(--cl-text-2); }
+
+/* The guide line, its head and its chapter pill. They show only while the page moves; standing
+   still, the line is drawn whole and its head and pill stay hidden. */
+.ln-guide { position: absolute; left: 0; top: 0; z-index: 6; overflow: visible; pointer-events: none; }
+.ln-guide-ghost { stroke: var(--cl-text); stroke-opacity: 0.28; stroke-width: 1.5; stroke-dasharray: 1.5 9; }
+.ln-guide-path { stroke: var(--cl-accent); stroke-width: 2.5; }
+.ln-guide-halo { fill: var(--cl-accent); transform-box: fill-box; transform-origin: center; animation: ln-halo 1.4s ease-in-out infinite alternate; }
+.ln-guide-dot { fill: var(--cl-ground); stroke: var(--cl-accent); stroke-width: 2.5; }
+.ln-guide-core { fill: var(--cl-accent); }
+@keyframes ln-halo { from { transform: scale(0.6); opacity: 0.55; } to { transform: scale(1.35); opacity: 0.12; } }
+.ln-guide-pill {
+  position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  background: var(--cl-night-chocolate); border: 1px solid color-mix(in srgb, var(--cl-whipped-cream) 28%, transparent); color: var(--cl-whipped-cream);
+  font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; transform: translate(-400px, -400px);
+}
+.ln-guide-num { color: var(--cl-limoncello); font-variant-numeric: tabular-nums; }
+.ln-guide-num[hidden] { display: none; }
+.ln-guide-ghost, .ln-guide-head, .ln-guide-pill { opacity: 0; transition: opacity 0.4s ease; }
+.ln-page.is-live :is(.ln-guide-ghost, .ln-guide-head, .ln-guide-pill) { opacity: 1; }
+/* On a phone the pill would sit over the words; the line and its head are enough. */
+@media (max-width: 759px) { .ln-page.is-live .ln-guide-pill { opacity: 0; } }
+
+/* The scroll moves. Each runs off --e (-1 above the middle of the view, 0 there, 1 below), --a
+   (how far from it) and --d; the hero runs off --h. All are 0 when the page stands still. */
+.ln-hero-copy { transform: translateY(calc(var(--h, 0) * 90px)); opacity: calc(1 - var(--h, 0) * 0.55); }
+.ln-hero-art { transform: scale(calc(1 + var(--h, 0) * 0.16)); transform-origin: 97.86% 81.82%; }
+.ln-page.is-live :is([data-fx], .ln-hero-copy, .ln-hero-art) { will-change: transform; }
+.ln-fx-rise { transform-origin: 50% 100%; transform: perspective(1100px) translate3d(0, calc(var(--e, 0) * var(--spd, 1) * 150px), 0) rotateX(calc(var(--e, 0) * -44deg)); opacity: calc(1 - var(--a, 0) * 0.5); }
+.ln-fx-door { transform-origin: 0% 50%; transform: perspective(900px) rotateY(calc(var(--e, 0) * var(--spd, 1) * -56deg)); opacity: calc(1 - var(--a, 0) * 0.35); }
+.ln-fx-table { transform-origin: 50% 100%; transform: perspective(1300px) rotateX(calc(var(--e, 0) * 64deg)) scale(calc(1 - var(--a, 0) * 0.12)); }
+.ln-fx-scatter { transform: translate3d(0, calc(var(--e, 0) * var(--spd, 1) * 190px), 0) rotate(calc(var(--e, 0) * var(--rot, 0) * 1deg)) scale(calc(1 - var(--a, 0) * 0.1)); }
+.ln-fx-dolly { transform: scale(calc(1 + var(--e, 0) * 0.45)); }
+.ln-fx-dolly > * { transform: scale(calc(1 / (1 + var(--e, 0) * 0.45))); }
+.ln-fx-drift { transform: translateY(calc(var(--d, 0) * -70px)); }
+
+/* Reduced motion or Still motion: every drawing stands finished and nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .ln-page .ln-draw { stroke-dashoffset: 0; }
+  .ln-page .ln-fade { opacity: 1; }
+  .ln-page :is([data-fx], [data-fx] > *, .ln-hero-copy, .ln-hero-art) { transform: none !important; opacity: 1 !important; }
+  .ln-page :is(.ln-round, .ln-pill, .ln-cta, .ln-guide-ghost, .ln-guide-head, .ln-guide-pill) { transition: none; }
+}
+:root[data-motion='still'] .ln-page :is(.ln-draw, .ln-breathe, .ln-fade, .ln-guide-halo) { animation: none; stroke-dashoffset: 0; opacity: 1; }
+:root[data-motion='still'] .ln-page :is([data-fx], [data-fx] > *, .ln-hero-copy, .ln-hero-art) { transform: none !important; opacity: 1 !important; }

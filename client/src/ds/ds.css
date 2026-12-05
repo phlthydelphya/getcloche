@@ -1,0 +1,18 @@
+/* Design-system pieces ported to the shell (SHELL-RESTYLE-01 D3).
+   Classes, never inline styles: a piece's size comes in through one custom property set on the
+   element (--ds-wordmark-size), with its fallback here, and its colour from
+   the text around it. The Lines marks are the .cl-mark component (ds/Mark.tsx). */
+
+/* Wordmark: the Lines lockup (design/cloche-ds/logos/cloche-wordmark.svg), 4.473em wide and 0.765em
+   tall at the name's type size, --ds-wordmark-size (24px unless a page sets it). It inks in the
+   text colour, its plate in --cl-accent. The name itself is hidden text, so it reads as the name. */
+.ds-wordmark {
+  --cl-mark-accent: var(--cl-accent);
+  position: relative; display: inline-block; flex: none; vertical-align: middle; line-height: 0;
+  inline-size: calc(var(--ds-wordmark-size, 24px) * 4.473); color: inherit;
+}
+.ds-wordmark-art > svg { display: block; inline-size: 100%; block-size: auto; }
+.ds-wordmark-name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Still (Still.tsx): the <picture> around a still takes no box, so the <img> lays out as if bare. */
+.cl-still { display: contents; }

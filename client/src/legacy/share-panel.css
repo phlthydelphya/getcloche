@@ -1,0 +1,19 @@
+/* The share sheet's inside in Lines (the beta mockups' RoomInvite and RoomShare boards): each part
+   under a small accent label, the invite's QR beside its link and a filled Copy, the room link and
+   password under a hairline with outlined buttons. The sheet around it (Getting ready's dialog, the
+   room's flyout) draws the panel; this draws only what is inside. */
+.share-panel { display: flex; flex-direction: column; gap: 16px; color: var(--cl-text); font-family: var(--cl-font); }
+.share-option { display: flex; flex-direction: column; gap: 12px; }
+.share-option + .share-option { padding-block-start: 16px; border-block-start: 1px solid var(--cl-hairline); }
+.share-panel h2 { margin: 0; font: var(--cl-label); letter-spacing: var(--cl-label-tracking); text-transform: uppercase; color: var(--cl-accent); }
+.share-panel p { margin: 0; font-size: 15px; line-height: 1.5; }
+.share-qr { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.share-qr svg, .share-qr canvas, .share-qr img { flex: none; border-radius: 12px; background: var(--cl-whipped-cream); }
+.share-row { display: flex; align-items: center; gap: 8px; }
+.share-row .share-value { flex: 1; min-inline-size: 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; }
+.share-row .cl-btn, .share-qr .cl-btn { white-space: nowrap; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-panel .share-danger { border-color: var(--cl-leave); color: var(--cl-leave); }
+.share-status { font-size: 14px; color: var(--cl-text-2); }
+.share-panel .share-status--alert { color: var(--cl-accent); font-weight: 700; }
+

@@ -1,0 +1,82 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>RTCRtpScriptTransform receives no frames on a transceiver that was negotiated inactive</title>
+<body style="font:14px monospace">
+<h3>RTCRtpScriptTransform: no frames on a slot first negotiated as `inactive`</h3>
+<p>Two loopback RTCPeerConnections, one worker, no server. Allow camera when asked
+(or run Chrome with --use-fake-device-for-media-stream --use-fake-ui-for-media-stream).</p>
+<pre id="out">running...</pre>
+<script>
+const log = m => out.textContent += "\n" + m;
+const workerSrc = `
+  let counts = {};
+  onrtctransform = e => {
+    const { readable, writable, options } = e.transformer;
+    counts[options.label] = counts[options.label] || 0;
+    readable.pipeThrough(new TransformStream({
+      transform(f, c) { counts[options.label]++; c.enqueue(f); }
+    })).pipeTo(writable).catch(err => postMessage({ error: err.message }));
+  };
+  onmessage = () => postMessage({ counts });
+`;
+(async () => {
+  out.textContent = "";
+  const worker = new Worker(URL.createObjectURL(new Blob([workerSrc], {type:"application/javascript"})));
+  const poll = () => new Promise(r => { worker.onmessage = ({data}) => r(data.counts); worker.postMessage("poll"); });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  const t1 = (await navigator.mediaDevices.getUserMedia({video:true})).getVideoTracks()[0];
+  const t2 = (await navigator.mediaDevices.getUserMedia({video:true})).getVideoTracks()[0];
+
+  const pc1 = new RTCPeerConnection(), pc2 = new RTCPeerConnection();
+  pc1.onicecandidate = e => e.candidate && pc2.addIceCandidate(e.candidate);
+  pc2.onicecandidate = e => e.candidate && pc1.addIceCandidate(e.candidate);
+
+  let n = 0; const receivers = {};
+  pc2.ontrack = e => {
+    const label = ++n === 1 ? "ACTIVE" : "WAS_INACTIVE";
+    receivers[label] = e.receiver;
+    e.receiver.transform = new RTCRtpScriptTransform(worker, { label });
+  };
+
+  // What the RTP layer thinks it delivered to each receiver.
+  const rtpStats = async () => {
+    const o = {};
+    for (const [label, r] of Object.entries(receivers)) {
+      (await r.getStats()).forEach(s => {
+        if (s.type === "inbound-rtp")
+          o[label] = { packetsReceived: s.packetsReceived, framesDecoded: s.framesDecoded, framesReceived: s.framesReceived };
+      });
+    }
+    return o;
+  };
+
+  pc1.addTransceiver(t1, { direction: "sendonly" });          // active from turn one
+  const slot = pc1.addTransceiver(t2, { direction: "inactive" }); // inactive, activated below
+
+  const negotiate = async () => {
+    await pc1.setLocalDescription(await pc1.createOffer());
+    await pc2.setRemoteDescription(pc1.localDescription);
+    await pc2.setLocalDescription(await pc2.createAnswer());
+    await pc1.setRemoteDescription(pc2.localDescription);
+  };
+
+  await negotiate();
+  await wait(3000);
+  log("after 1st negotiation : " + JSON.stringify(await poll()));
+
+  slot.direction = "sendonly";            // flip inactive -> sendonly
+  await negotiate();                      // renegotiate; pc2 fires ontrack, transform attached
+  await wait(3000);
+  const final = await poll();
+  log("after activation      : " + JSON.stringify(final));
+  log("inbound-rtp getStats  : " + JSON.stringify(await rtpStats()));
+  log("");
+  log(final.WAS_INACTIVE > 0
+    ? "PASS - frames reached the transform on the activated slot"
+    : "BUG  - ACTIVE slot receives frames, WAS_INACTIVE slot receives ZERO,"
+      + "\n       although its transform was attached after activation and"
+      + "\n       getStats() shows inbound RTP arriving on that receiver.");
+  pc1.close(); pc2.close();
+})().catch(e => log("ERROR " + e.message));
+</script>

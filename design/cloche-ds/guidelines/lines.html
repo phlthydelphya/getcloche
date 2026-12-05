@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloche Lines · Lines and motion</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="specimen.css">
+</head>
+<body>
+<main class="sp">
+<header>
+<nav aria-label="Design system"><a href="index.html">Overview</a><a href="colour.html">Colour</a><a href="type.html">Type and voice</a><a href="lines.html" aria-current="page">Lines and motion</a><a href="marks.html">Marks</a><a href="components.html">Components</a><a href="grid.html">The grid</a><button class="cl-btn cl-btn--secondary cl-btn--compact sp-theme" type="button" id="theme">Theme: device</button></nav>
+<p class="cl-label">Cloche design system · Lines</p>
+<h1 class="cl-h1">Lines and motion</h1>
+<p class="cl-lede">One line runs through Cloche, from the door to every seat. It moves only when something real happens in the room, and each movement means one thing.</p>
+</header>
+<section aria-labelledby="l1"><h2 class="cl-h2" id="l1">Rules</h2>
+<div class="sp-cards">
+<div class="sp-card"><p>Lines draw and settle. They never blink.</p></div>
+<div class="sp-card"><p>When nothing happens, nothing moves.</p></div>
+<div class="sp-card"><p>Motion is never the only signal. Text or a mark says it too.</p></div>
+<div class="sp-card"><p>In big rooms, only the people speaking animate.</p></div>
+</div></section>
+<section aria-labelledby="l2"><h2 class="cl-h2" id="l2">Weights</h2>
+<p>Round ends and round joins everywhere. Lines live in gutters and edges, never across faces.</p>
+<div class="sp-cards"><div class="sp-card"><svg viewBox="0 0 200 24" style="width:100%;height:24px" aria-hidden="true"><path d="M 6 12 H 194" stroke="var(--cl-line-strong)" stroke-width="1.75" stroke-linecap="round"/></svg><b>Hairline · 1.75 px</b><span class="sp-role">Seat outlines when nobody is talking</span></div><div class="sp-card"><svg viewBox="0 0 200 24" style="width:100%;height:24px" aria-hidden="true"><path d="M 6 12 H 194" stroke="var(--cl-text)" stroke-width="2" stroke-linecap="round"/></svg><b>Line · 2 px</b><span class="sp-role">The thread, and marks at 24 px</span></div><div class="sp-card"><svg viewBox="0 0 200 24" style="width:100%;height:24px" aria-hidden="true"><path d="M 6 12 H 194" stroke="var(--cl-text)" stroke-width="2.5" stroke-linecap="round"/></svg><b>Arc · 2.5 px</b><span class="sp-role">The dome and the closing cover</span></div><div class="sp-card"><svg viewBox="0 0 200 24" style="width:100%;height:24px" aria-hidden="true"><path d="M 6 12 H 194" stroke="var(--cl-accent)" stroke-width="3.5" stroke-linecap="round"/></svg><b>Speaking · 2.5 to 4.5 px</b><span class="sp-role">Breathes with a voice, in the accent</span></div></div></section>
+<section aria-labelledby="l3"><h2 class="cl-h2" id="l3">What each movement means</h2>
+<p>In the product each one plays once, when its event fires. Here they play when the page opens and when you press Play again.</p>
+<button class="cl-btn cl-btn--secondary cl-btn--compact sp-play" type="button" id="play">Play again</button>
+<div class="sp-cards" id="events"><div class="sp-card"><svg class="demo" viewBox="0 0 240 120" aria-hidden="true"><path d="M 90 30 H 150 A 10 10 0 0 1 160 40 V 80 A 10 10 0 0 1 150 90 H 90 A 10 10 0 0 1 80 80 V 40 A 10 10 0 0 1 90 30 Z" fill="none" stroke="var(--cl-accent)" stroke-width="2.5" class="cl-breathe"/></svg><h3 class="cl-h3">Presence</h3><p>Someone is talking. Their outline warms and breathes with their voice.</p><p class="sp-role"><b>Fires on:</b> audio level over the speaking threshold, sampled at 15 fps or less.</p></div><div class="sp-card"><svg class="demo" viewBox="0 0 240 120" aria-hidden="true"><path d="M 26.4 46.6 A 22 22 0 1 1 26.4 73.4" stroke="var(--cl-line-strong)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M 48 60 H 140" pathLength="1" class="cl-draw" stroke="var(--cl-text)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M 150 34 H 218 A 10 10 0 0 1 228 44 V 92 A 10 10 0 0 1 218 102 H 150 A 10 10 0 0 1 140 92 V 44 A 10 10 0 0 1 150 34 Z" pathLength="1" class="cl-draw" style="animation-delay:600ms" stroke="var(--cl-text)" stroke-width="1.75" fill="none"/></svg><h3 class="cl-h3">Connection</h3><p>Someone is let in. The line runs on to their seat and closes around it once their key is ready.</p><p class="sp-role"><b>Fires on:</b> MLS Welcome processed; the member’s frame key acknowledged.</p></div><div class="sp-card"><svg class="demo" viewBox="0 0 240 120" aria-hidden="true"><path d="M 12 60 H 228" stroke="var(--cl-line-strong)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M 12 60 H 228" pathLength="1" class="cl-pulse" stroke-width="3" stroke-linecap="round" fill="none"/></svg><h3 class="cl-h3">Shift</h3><p>The room’s key changes. One soft pulse runs along the line. No alarm.</p><p class="sp-role"><b>Fires on:</b> a new MLS epoch; the media key rotated.</p></div><div class="sp-card"><svg class="demo" viewBox="0 0 240 120" aria-hidden="true"><path d="M 26.4 46.6 A 22 22 0 1 1 26.4 73.4" stroke="var(--cl-line-strong)" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="10" cy="60" r="3.5" fill="var(--cl-accent)"/><path d="M 48 60 H 120" pathLength="1" class="cl-draw" stroke="var(--cl-accent)" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="136" cy="60" r="14" stroke="var(--cl-text)" stroke-width="2" fill="none"/></svg><h3 class="cl-h3">Direction</h3><p>Someone knocks. A short line runs from the door to the host.</p><p class="sp-role"><b>Fires on:</b> a knock request delivered to the host.</p></div><div class="sp-card"><svg class="demo" viewBox="0 0 240 120" aria-hidden="true"><path d="M 70 92 H 170" stroke="var(--cl-text)" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M 78 92 A 42 42 0 0 1 162 92" pathLength="1" class="cl-draw" stroke="var(--cl-text)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="120" cy="44" r="3" fill="var(--cl-text)"/></svg><h3 class="cl-h3">Cover closed</h3><p>Everyone steps out. The line draws back to the door and the cover closes.</p><p class="sp-role"><b>Fires on:</b> room ended; keys discarded.</p></div></div></section>
+<section aria-labelledby="l4"><h2 class="cl-h2" id="l4">Timing</h2><div class="sp-table"><div><span>Move</span><span>Duration</span><span>Ease</span><span>Use</span></div><div><span><b>Draw</b></span><span>400–900 ms</span><span><code>cubic-bezier(.22, 1, .36, 1)</code></span><span>--cl-dur-draw, --cl-ease-draw</span></div><div><span><b>State</b></span><span>200 ms</span><span><code>ease</code></span><span>hover, press, toggles: --cl-dur-state</span></div><div><span><b>Breathe</b></span><span>1.8 s, alternating</span><span><code>ease-in-out</code></span><span>only while someone speaks: --cl-dur-breathe</span></div><div><span><b>Pulse</b></span><span>1.5 s, once</span><span><code>cubic-bezier(.45, 0, .2, 1)</code></span><span>one per key change: --cl-dur-pulse</span></div><div><span><b>Stagger</b></span><span>90 ms</span><span><code></code></span><span>between items drawing together: --cl-stagger</span></div><div><span><b>Reduced</b></span><span>0</span><span><code></code></span><span>show the end state; skip the drawing</span></div></div>
+<p>Tokens and the <code>.cl-draw</code>, <code>.cl-fade</code>, <code>.cl-pulse</code> and <code>.cl-breathe</code> helpers are in <code>tokens/lines.css</code>. A drawn path carries <code>pathLength="1"</code>.</p></section>
+</main>
+<script>
+const root = document.documentElement, themeBtn = document.getElementById('theme');
+const modes = ['device', 'light', 'dark'];
+function setTheme(m) { if (m === 'device') delete root.dataset.theme; else root.dataset.theme = m; themeBtn.textContent = 'Theme: ' + m; }
+themeBtn.addEventListener('click', () => setTheme(modes[(modes.indexOf(themeBtn.textContent.slice(7)) + 1) % 3]));
+function replay(scope) { scope.querySelectorAll('svg.demo, .replay').forEach(el => el.replaceWith(el.cloneNode(true))); }
+document.getElementById('play').addEventListener('click', () => replay(document.getElementById('events')));</script>
+</body>
+</html>

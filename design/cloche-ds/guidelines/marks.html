@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloche Lines · Marks</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="specimen.css">
+</head>
+<body>
+<main class="sp">
+<header>
+<nav aria-label="Design system"><a href="index.html">Overview</a><a href="colour.html">Colour</a><a href="type.html">Type and voice</a><a href="lines.html">Lines and motion</a><a href="marks.html" aria-current="page">Marks</a><a href="components.html">Components</a><a href="grid.html">The grid</a><button class="cl-btn cl-btn--secondary cl-btn--compact sp-theme" type="button" id="theme">Theme: device</button></nav>
+<p class="cl-label">Cloche design system · Lines</p>
+<h1 class="cl-h1">Marks</h1>
+<p class="cl-lede">Every Cloche mark is one circle, cut, turned or crossed by one stroke. The same shapes work as a poster and as a 24 px icon.</p>
+</header>
+<section aria-labelledby="m1"><h2 class="cl-h2" id="m1">Grammar</h2>
+<div class="sp-cards">
+<div class="sp-card"><p>One ring: radius 9 on a 24 grid.</p></div>
+<div class="sp-card"><p>One accent stroke per mark, never two.</p></div>
+<div class="sp-card"><p>Cut it, turn it or cross it. Never decorate it.</p></div>
+<div class="sp-card"><p>2 px at 24 px, round ends, round joins.</p></div>
+</div>
+<p>The files are in <code>marks/</code>. The ring takes <code>currentColor</code>; the accent stroke takes <code>--cl-mark-accent</code> and falls back to the ring’s colour. Inline them; an <code>&lt;img&gt;</code> cannot pass either colour in.</p></section>
+<section aria-labelledby="m2"><h2 class="cl-h2" id="m2">As posters</h2><div class="sp-cards"><div class="sp-poster" style="background:#2A1E19;color:#FBF6EE"><span class="cl-label">Pillar</span><span class="cl-mark" style="color:#FBF6EE;--cl-mark-accent:#F28C38"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 3 12 H 21" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Privacy</b><p class="cl-small" style="font-weight:400">Sealed. The cover meets the plate, and what's said stays in.</p></div></div><div class="sp-poster" style="background:#E0661E;color:#2A1E19"><span class="cl-label">Pillar</span><span class="cl-mark" style="color:#2A1E19;--cl-mark-accent:#FBF6EE"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 3 17 H 21" stroke="currentColor"/>
+  <path d="M 4.31 10.26 A 9 9 0 0 1 21 17" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Hospitality</b><p class="cl-small" style="font-weight:400">The lid lifts. The host opens the room to you.</p></div></div><div class="sp-poster" style="background:#F4DE7A;color:#3E2A22"><span class="cl-label">Pillar</span><span class="cl-mark" style="color:#3E2A22;--cl-mark-accent:#B8471A"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 12 3 V 12" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Presence</b><p class="cl-small" style="font-weight:400">One hand, held at now. The room lasts while you're in it.</p></div></div><div class="sp-poster" style="background:#475724;color:#FBF6EE"><span class="cl-label">The mark</span><span class="cl-mark" style="color:#FBF6EE;--cl-mark-accent:#F28C38"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 3 18 A 9 9 0 0 1 21 18" stroke="currentColor"/>
+  <path d="M 1.5 18 H 22.5" style="stroke: var(--cl-mark-accent, currentColor)"/>
+  <path d="M 10.5 6.2 A 1.5 1.5 0 1 0 13.5 6.2 A 1.5 1.5 0 1 0 10.5 6.2 Z" fill="currentColor" stroke="none"/>
+</svg></span><div><b class="cl-h3">Cloche</b><p class="cl-small" style="font-weight:400">Dome, plate and knob. Half the circle, and the whole idea.</p></div></div><div class="sp-poster" style="background:#8A6452;color:#FBF6EE"><span class="cl-label">The door</span><span class="cl-mark" style="color:#2A1E19;--cl-mark-accent:#F4DE7A"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 0.8 12 A 1.6 1.6 0 1 0 4 12 A 1.6 1.6 0 1 0 0.8 12 Z" style="fill: var(--cl-mark-accent, currentColor)" stroke="none"/>
+</svg></span><div><b class="cl-h3">Knock</b><p class="cl-small" style="font-weight:400">Someone waits just outside the opening.</p></div></div><div class="sp-poster" style="background:#EFE4D3;color:#3E2A22"><span class="cl-label">The door</span><span class="cl-mark" style="color:#3E2A22;--cl-mark-accent:#B8471A"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 1 12 H 12" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Let in</b><p class="cl-small" style="font-weight:400">The line comes through the door to the table.</p></div></div><div class="sp-poster" style="background:#2A1E19;color:#FBF6EE"><span class="cl-label">The door</span><span class="cl-mark" style="color:#FBF6EE;--cl-mark-accent:#F28C38"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 5.11 6.21 V 17.79" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Lock door</b><p class="cl-small" style="font-weight:400">The opening closes. No one else comes in.</p></div></div><div class="sp-poster" style="background:#E0661E;color:#2A1E19"><span class="cl-label">The door</span><span class="cl-mark" style="color:#2A1E19;--cl-mark-accent:#FBF6EE"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 18.89 17.79 A 9 9 0 1 1 18.89 6.21" stroke="currentColor"/>
+  <path d="M 12 12 H 23" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Leave</b><p class="cl-small" style="font-weight:400">The line goes out the other side.</p></div></div><div class="sp-poster" style="background:#F4DE7A;color:#3E2A22"><span class="cl-label">In the call</span><span class="cl-mark" style="color:#3E2A22;--cl-mark-accent:#B8471A"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 12 12 A 5 5 0 1 1 2 12 A 5 5 0 1 1 12 12" stroke="currentColor"/>
+  <path d="M 12 12 H 22 M 19 12 V 15.5" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Key ready</b><p class="cl-small" style="font-weight:400">A small key, cut for this room only.</p></div></div><div class="sp-poster" style="background:#475724;color:#FBF6EE"><span class="cl-label">In the call</span><span class="cl-mark" style="color:#FBF6EE;--cl-mark-accent:#F28C38"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 17 12 A 7 7 0 1 1 3 12 A 7 7 0 1 1 17 12" stroke="currentColor"/>
+  <path d="M 19.01 5.69 A 11 11 0 0 1 19.01 18.31" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Speaking</b><p class="cl-small" style="font-weight:400">A voice, carried just past the edge. Also the microphone, on.</p></div></div><div class="sp-poster" style="background:#8A6452;color:#FBF6EE"><span class="cl-label">In the call</span><span class="cl-mark" style="color:#2A1E19;--cl-mark-accent:#F4DE7A"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 5.64 5.64 L 18.36 18.36" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><div><b class="cl-h3">Mute</b><p class="cl-small" style="font-weight:400">One clean slash. The line rests.</p></div></div><div class="sp-poster" style="background:#EFE4D3;color:#3E2A22"><span class="cl-label">In the call</span><span class="cl-mark" style="color:#3E2A22;--cl-mark-accent:#B8471A"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 3 12 H 21" style="stroke: var(--cl-mark-accent, currentColor)"/>
+  <path d="M 3 12 A 9 9 0 0 1 21 12 Z" fill="currentColor" stroke="none"/>
+</svg></span><div><b class="cl-h3">Camera off</b><p class="cl-small" style="font-weight:400">The shutter comes down halfway.</p></div></div><div class="sp-poster" style="background:#2A1E19;color:#FBF6EE"><span class="cl-label">In the call</span><span class="cl-mark" style="color:#FBF6EE;--cl-mark-accent:#F28C38"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 9 12 A 3 3 0 1 0 15 12 A 3 3 0 1 0 9 12 Z" fill="currentColor" stroke="none"/>
+</svg></span><div><b class="cl-h3">Camera on</b><p class="cl-small" style="font-weight:400">An open eye.</p></div></div><div class="sp-poster" style="background:#E0661E;color:#2A1E19"><span class="cl-label">The door</span><span class="cl-mark" style="color:#2A1E19;--cl-mark-accent:#FBF6EE"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+</svg></span><div><b class="cl-h3">Door open</b><p class="cl-small" style="font-weight:400">The opening, with nobody at it.</p></div></div></div></section>
+<section aria-labelledby="m3"><h2 class="cl-h2" id="m3">At 24 px</h2><div class="sp-small-marks"><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 3 12 H 21" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Privacy</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 3 17 H 21" stroke="currentColor"/>
+  <path d="M 4.31 10.26 A 9 9 0 0 1 21 17" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Hospitality</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 12 3 V 12" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Presence</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 3 18 A 9 9 0 0 1 21 18" stroke="currentColor"/>
+  <path d="M 1.5 18 H 22.5" style="stroke: var(--cl-mark-accent, currentColor)"/>
+  <path d="M 10.5 6.2 A 1.5 1.5 0 1 0 13.5 6.2 A 1.5 1.5 0 1 0 10.5 6.2 Z" fill="currentColor" stroke="none"/>
+</svg></span><figcaption>Cloche</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 0.8 12 A 1.6 1.6 0 1 0 4 12 A 1.6 1.6 0 1 0 0.8 12 Z" style="fill: var(--cl-mark-accent, currentColor)" stroke="none"/>
+</svg></span><figcaption>Knock</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 1 12 H 12" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Let in</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 5.11 6.21 V 17.79" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Lock door</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 18.89 17.79 A 9 9 0 1 1 18.89 6.21" stroke="currentColor"/>
+  <path d="M 12 12 H 23" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Leave</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 12 12 A 5 5 0 1 1 2 12 A 5 5 0 1 1 12 12" stroke="currentColor"/>
+  <path d="M 12 12 H 22 M 19 12 V 15.5" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Key ready</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 17 12 A 7 7 0 1 1 3 12 A 7 7 0 1 1 17 12" stroke="currentColor"/>
+  <path d="M 19.01 5.69 A 11 11 0 0 1 19.01 18.31" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Speaking</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 5.64 5.64 L 18.36 18.36" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg></span><figcaption>Mute</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 3 12 H 21" style="stroke: var(--cl-mark-accent, currentColor)"/>
+  <path d="M 3 12 A 9 9 0 0 1 21 12 Z" fill="currentColor" stroke="none"/>
+</svg></span><figcaption>Camera off</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 21 12 A 9 9 0 1 1 3 12 A 9 9 0 1 1 21 12" stroke="currentColor"/>
+  <path d="M 9 12 A 3 3 0 1 0 15 12 A 3 3 0 1 0 9 12 Z" fill="currentColor" stroke="none"/>
+</svg></span><figcaption>Camera on</figcaption></figure><figure><span class="cl-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+</svg></span><figcaption>Door open</figcaption></figure></div></section>
+</main>
+<script>
+const root = document.documentElement, themeBtn = document.getElementById('theme');
+const modes = ['device', 'light', 'dark'];
+function setTheme(m) { if (m === 'device') delete root.dataset.theme; else root.dataset.theme = m; themeBtn.textContent = 'Theme: ' + m; }
+themeBtn.addEventListener('click', () => setTheme(modes[(modes.indexOf(themeBtn.textContent.slice(7)) + 1) % 3]));
+function replay(scope) { scope.querySelectorAll('svg.demo, .replay').forEach(el => el.replaceWith(el.cloneNode(true))); }
+</script>
+</body>
+</html>

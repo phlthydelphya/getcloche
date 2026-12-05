@@ -1,0 +1,8 @@
+# Experiment overlay for B3-MEDIA-1-ONEPATH-1: never a deployment file, not used by any npm script.
+# Added on top of docker-compose.yml + docker-compose.test.yml + docker-compose.sharetest.yml for one
+# pre-registered smoke series only. It makes the bridge advertise a single candidate (the address in
+# JVB_ADVERTISE_IPS) by not signalling its private host candidate.
+services:
+  jvb:
+    environment:
+      JVB_ADVERTISE_PRIVATE_CANDIDATES: "false"

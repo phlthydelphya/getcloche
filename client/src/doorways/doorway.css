@@ -1,0 +1,159 @@
+/* The doorways in Lines (the beta mockups' Not found, Offline, Password, Host pass, Waiting and
+   Ending boards, 2026-12-03): the password, host pass, waiting, ending, not-found and recovery
+   pages. The wordmark and the page's name sit over the ground; the art (a fruit disc with a drawn
+   mark, or your seat) stands left of the words; one column on phones. Colours are the design
+   system's --cl-* roles, so light and dark follow the shell; the discs keep their fruit in both. */
+
+.door {
+  position: relative; isolation: isolate; box-sizing: border-box;
+  display: flex; flex-direction: column; min-block-size: 100dvh;
+  background: var(--cl-ground); color: var(--cl-text);
+  font-family: var(--cl-font); overflow-x: clip;
+}
+
+/* The waiting screen covers the mounted room; the room behind it keeps its layout. */
+.door-behind { display: contents; }
+.door-overlay { position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain; }
+.door-overlay[inert] { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='still']) .door-overlay[inert] {
+    animation: waiting-sheet-lift var(--cl-dur-draw-short) var(--cl-ease-draw) both;
+  }
+}
+@keyframes waiting-sheet-lift {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-18px) scale(.98); }
+}
+
+.door-head, .door-grid { box-sizing: border-box; inline-size: 100%; max-inline-size: 1240px; margin-inline: auto; padding-inline: 32px; }
+.door-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 24px; }
+.door-head .home-mark { display: inline-flex; color: var(--cl-text); text-decoration: none; }
+.door-chip { font-size: 14px; font-weight: 600; color: var(--cl-text-2); }
+
+.door-grid {
+  flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 48px 96px; padding-block: 24px 72px;
+}
+.door-art { flex: 0 1 360px; display: flex; flex-direction: column; align-items: center; gap: 16px; min-inline-size: 0; }
+.door-side { flex: 1 1 420px; max-inline-size: 560px; min-inline-size: 0; display: flex; flex-direction: column; gap: 20px; }
+
+.door-eyebrow { margin: 0; color: var(--cl-accent); }
+.door-title { margin: 0; font-size: clamp(40px, 5vw, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; color: var(--cl-text); text-wrap: balance; }
+.door-title:focus { outline: none; }
+.door-title:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 4px; border-radius: 8px; }
+.door-accent { color: var(--cl-accent); }
+.door-lede { margin: 0; max-inline-size: 46ch; font-size: 19px; line-height: 1.55; color: var(--cl-text-2); text-wrap: pretty; }
+
+/* The art: a disc in one fruit with a mark drawn in at its middle, its strokes one after another
+   and the knob last, as on the boards. Still motion and reduced motion show it drawn. */
+.door-disc-art {
+  --cl-mark-accent: var(--cl-burnt-tangerine);
+  display: grid; place-items: center; inline-size: min(360px, 78vw); aspect-ratio: 1; border-radius: 999px;
+  background: var(--cl-limoncello); color: var(--cl-chocolate);
+}
+.door-disc-art[data-tone='cream'] { --cl-mark-accent: var(--cl-accent); background: var(--cl-surface); color: var(--cl-text); }
+.door-disc-art[data-tone='chocolate'] { --cl-mark-accent: var(--cl-tangerine); background: var(--cl-night-chocolate); color: var(--cl-whipped-cream); }
+.door-disc-art[data-tone='pistachio'] { --cl-mark-accent: var(--cl-paprika); background: var(--cl-pistachio); color: var(--cl-night-chocolate); }
+.door-disc-art[data-tone='mousse'] { --cl-mark-accent: var(--cl-limoncello); background: var(--cl-mousse); color: var(--cl-night-chocolate); }
+.door-disc-art > svg { inline-size: 62%; block-size: auto; stroke-width: 1.1; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='still']) .door-disc-art path:not([fill='currentColor']) {
+    stroke-dasharray: 1; stroke-dashoffset: 1; animation: door-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  :root:not([data-motion='still']) .door-disc-art path:nth-of-type(2) { animation-delay: 700ms; }
+  :root:not([data-motion='still']) .door-disc-art path[fill='currentColor'] { opacity: 0; animation: door-fade 600ms ease 1100ms forwards; }
+}
+@keyframes door-draw { to { stroke-dashoffset: 0; } }
+@keyframes door-fade { to { opacity: 1; } }
+
+/* The guide line (Knocking and the endings, pages/guideLine.ts): from the wordmark round the art
+   to the page's one action, behind the page, drawn once; wide screens only, as on the boards. */
+.door-guide { position: absolute; inset-inline-start: 0; inset-block-start: 0; z-index: -1; overflow: visible; pointer-events: none; stroke-linecap: round; stroke-linejoin: round; }
+.door-guide path { stroke: var(--cl-accent); stroke-width: 2.5; stroke-dasharray: 0 99999; }
+.door-guide-halo { fill: var(--cl-accent); transform-box: fill-box; transform-origin: center; animation: door-halo 1.4s ease-in-out infinite alternate; }
+.door-guide-ring { fill: var(--cl-ground); stroke: var(--cl-accent); stroke-width: 2.5; }
+.door-guide-dot { fill: var(--cl-accent); }
+@keyframes door-halo { from { transform: scale(0.6); opacity: 0.55; } to { transform: scale(1.35); opacity: 0.12; } }
+:root[data-motion='still'] .door-guide-halo { animation: none; }
+
+/* The panel: fields, actions and notes, straight on the ground. */
+.door-panel, .door-form { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.door-field { display: flex; flex-direction: column; gap: 8px; }
+.door-input[aria-invalid='true'] { border-color: var(--cl-accent); }
+.door-hint { font-size: 14px; line-height: 1.45; color: var(--cl-text-2); }
+.door-error { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--cl-accent); }
+.door-panel-text { margin: 0; font-size: 16px; line-height: 1.55; color: var(--cl-text-2); text-wrap: pretty; }
+.door-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-block-start: 6px; }
+/* A filled link button carries no underline; the quiet one keeps its own. */
+.door a.cl-btn:not(.cl-btn--quiet) { text-decoration: none; }
+.door-note {
+  margin: 0; padding-block-start: 12px; border-block-start: 1px solid var(--cl-hairline);
+  font-size: 15px; line-height: 1.5; color: var(--cl-text-2); text-wrap: pretty;
+}
+.door-foot { display: flex; flex-direction: column; gap: 12px; }
+
+/* The address that no longer opens a room, struck through. */
+.door-address {
+  margin: 0; font: 500 14px/1.5 ui-monospace, Menlo, monospace; letter-spacing: 0.04em;
+  color: var(--cl-text-2); overflow-wrap: anywhere;
+}
+.door-address del { text-decoration: line-through; text-decoration-color: var(--cl-accent); text-decoration-thickness: 1.5px; }
+
+/* A borrowed line and the person it's credited to. */
+.door-quote { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.door-quote-line { margin: 0; font-size: 16px; line-height: 1.5; font-style: italic; }
+.door-quote-line p { margin: 0; text-wrap: pretty; }
+.door-quote-by { font-size: 14px; color: var(--cl-text-2); }
+
+.door-small { margin: 0; font-size: 15px; line-height: 1.6; color: var(--cl-text-2); }
+.door-small a { color: var(--cl-text); font-weight: 700; text-underline-offset: 3px; }
+.door-small a:hover { color: var(--cl-accent); }
+
+/* The waiting screen: your seat and its two buttons on the left, the wait on the right. */
+.door-seat { inline-size: min(300px, 78vw); aspect-ratio: 3 / 4; }
+.door .door-seat > video { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.door-rest { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; block-size: 100%; color: var(--cl-text); font-size: 15px; font-weight: 600; }
+.door-preview-note { margin: 0; font-size: 14px; color: var(--cl-text-2); text-align: center; }
+.door-controls { display: flex; justify-content: center; gap: 16px; }
+.door-control-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.door-control-caption { font: 600 12px/16px var(--cl-font); }
+/* The call buttons' pressed look marks a resting camera or mic, as on Getting ready. */
+.door .door-control.cl-callbtn[aria-pressed] { --cl-mark-accent: var(--cl-call-accent); background: var(--cl-call); color: var(--cl-call-ring); }
+.door .door-control.cl-callbtn[data-look='pressed'] { --cl-mark-accent: var(--cl-call-pressed-accent); background: var(--cl-call-pressed); color: var(--cl-call-pressed-ring); }
+.door-wait {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px 24px;
+  border: 1.75px solid var(--cl-line); border-radius: 20px;
+}
+.door-wait-row { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+.door-pulse { inline-size: 10px; block-size: 10px; flex: none; border-radius: 50%; background: var(--cl-accent); animation: door-pulse 1.8s ease-in-out infinite; }
+@keyframes door-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cl-accent) 50%, transparent); } 50% { box-shadow: 0 0 0 6px transparent; } }
+.door-timer { margin-inline-start: auto; font: 600 14px/1 var(--cl-font); color: var(--cl-text-2); font-variant-numeric: tabular-nums; }
+.door-wait-note { margin: 0; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.door-seen { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; font-size: 15px; color: var(--cl-text-2); }
+.door-seen-name { color: var(--cl-text); font-weight: 700; overflow-wrap: anywhere; }
+
+/* Host reclaim (HostPassDoor): End meeting for all in the leave colour, as the room's Leave is,
+   and the quiet second choice beside it. */
+.door .door-cta--leave { background: var(--cl-leave); color: var(--cl-on-leave); }
+.door .door-cta--leave:hover { background: var(--cl-paprika); }
+.door-textaction {
+  padding: 6px 10px; border: 0; background: none; color: inherit; font: inherit; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+}
+.door-textaction:hover { color: var(--cl-accent); }
+.door-textaction:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 2px; }
+
+@media (max-width: 899px) {
+  .door-guide { display: none; }
+  .door-head, .door-grid { padding-inline: 16px; }
+  .door-head { padding-block: 16px; }
+  .door-grid { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 32px; padding-block: 8px 48px; }
+  .door-art { flex: none; }
+  .door-side { flex: none; max-inline-size: none; }
+  .door-disc-art { inline-size: min(220px, 60vw); }
+  .door-lede { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-pulse, .door-guide-halo { animation: none; }
+}
+:root[data-motion='still'] .door-pulse { animation: none; }

@@ -1,0 +1,24 @@
+/* Cloche Lines: type (Type and voice board). One family, Nunito, in four weights: a rounded sans whose
+   stroke ends are round like the line's. Monospace appears only for room names and event logs. */
+:root {
+  --cl-font: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --cl-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --cl-weight-regular: 400;
+  --cl-weight-medium: 500;
+  --cl-weight-semibold: 600;
+  --cl-weight-bold: 700;
+
+  /* size / line height, weight, tracking */
+  --cl-display: 700 64px/68px var(--cl-font);   --cl-display-tracking: -0.03em;   /* Step inside. */
+  --cl-h1: 700 40px/44px var(--cl-font);        --cl-h1-tracking: -0.02em;        /* Mo is at the door. */
+  --cl-h2: 700 28px/34px var(--cl-font);        --cl-h2-tracking: -0.01em;        /* Your room is ready. */
+  --cl-h3: 600 20px/26px var(--cl-font);                                          /* Who can come in */
+  --cl-body-lg: 400 18px/27px var(--cl-font);                                     /* ledes */
+  --cl-body: 400 16px/24px var(--cl-font);                                        /* everything you read */
+  --cl-small: 500 14px/20px var(--cl-font);                                       /* Camera off · Muted · Host */
+  --cl-label: 700 12px/16px var(--cl-font);     --cl-label-tracking: 0.08em;      /* YOUR ROOM: the only capitals */
+  --cl-mono: 400 15px/22px var(--cl-font-mono);                                   /* late-night-letters */
+
+  --cl-measure: 64ch;
+}

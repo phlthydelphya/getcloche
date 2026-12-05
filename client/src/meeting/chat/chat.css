@@ -1,0 +1,265 @@
+/* The chat panel. One file for the folder, latch-chat-prefixed classes, and only the room's
+   properties: a panel that needs a colour the room has not already earned does not get one. */
+
+.latch-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-space-3);
+  min-block-size: 0;
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+}
+.latch-chat *, .latch-chat *::before, .latch-chat *::after { box-sizing: border-box; }
+.latch-chat :focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 3px; }
+
+/* The switcher: one pill per thread, and only when there is a choice to make. */
+.latch-chat-threads { display: flex; flex-wrap: wrap; gap: var(--cl-space-1); }
+.latch-chat-thread {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cl-space-2);
+  min-block-size: var(--cl-touch);
+  padding-inline: var(--cl-space-3);
+  border: 1px solid var(--cl-edge);
+  border-radius: var(--cl-radius-pill);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--cl-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.latch-chat-thread:hover { background: var(--cl-ground); }
+/* The open thread is filled, not outlined: one thread reads as open, and the word is what says it. */
+.latch-chat-thread[aria-pressed="true"] {
+  border-color: var(--cl-text);
+  background: var(--cl-text);
+  color: var(--cl-surface);
+}
+.latch-chat-unread {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding-inline: var(--cl-space-1);
+  border-radius: var(--cl-radius-pill);
+  background: var(--cl-text);
+  color: var(--cl-surface);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--cl-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+/* On the filled thread the badge inverts, so a count never sits as ink on ink. */
+.latch-chat-thread[aria-pressed="true"] .latch-chat-unread {
+  background: var(--cl-surface);
+  color: var(--cl-text);
+}
+
+/* The way to start a direct message. Nobody but you? Then this is left out. */
+.latch-chat-picker {
+  min-block-size: var(--cl-touch);
+  padding-inline: var(--cl-space-3);
+  border: 1px solid var(--cl-edge);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+/* The list. It is the one part that scrolls, so the composer stays put. */
+.latch-chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-space-2);
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Name and time share the first line; the body and the marker take the rest of the width. */
+.latch-chat-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--cl-space-2);
+  row-gap: var(--cl-space-1);
+  min-inline-size: 0;
+  padding: var(--cl-space-2) var(--cl-space-3);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-ground);
+}
+/* A direct message: a dashed stitch, so a private thread never reads as the room's. */
+.latch-chat-message[data-private="true"] { border: 1px dashed var(--cl-edge); }
+/* Your own messages sit on the raised surface, so a thread reads both ways without a colour. */
+.latch-chat-message[data-from-you="true"] {
+  border: 1px solid var(--cl-edge);
+  background: var(--cl-surface);
+}
+.latch-chat-from {
+  margin-inline-end: auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--cl-weight-semibold);
+}
+.latch-chat-time {
+  flex: none;
+  color: var(--cl-text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.latch-chat-body {
+  flex: 1 0 100%;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 24px;
+}
+.latch-chat-note {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--cl-text-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+.latch-chat-empty {
+  flex: 1;
+  margin: 0;
+  padding-block: var(--cl-space-4);
+  color: var(--cl-text-2);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* The composer: box, emoji and Send on one line, the note and the count under them. An open emoji
+   grid takes the line above, so the box stays where it was. */
+.latch-chat-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: var(--cl-space-2);
+  flex: none;
+}
+.latch-chat-composer textarea {
+  min-inline-size: 0;
+  padding: var(--cl-space-2) var(--cl-space-3);
+  border: 1px solid var(--cl-edge);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+  font-size: 16px;
+  line-height: 24px;
+  resize: none;
+}
+.latch-chat-composer textarea::placeholder { color: var(--cl-text-2); }
+.latch-chat-composer textarea:disabled {
+  background: var(--cl-ground);
+  color: var(--cl-text-2);
+  cursor: not-allowed;
+}
+.latch-chat-composer button[type="submit"] {
+  min-block-size: var(--cl-touch);
+  padding-inline: var(--cl-space-4);
+  border: 1px solid var(--cl-text);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-text);
+  color: var(--cl-surface);
+  font-family: var(--cl-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--cl-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.latch-chat-composer button[type="submit"]:hover:not(:disabled) { opacity: 0.9; }
+.latch-chat-composer button[type="submit"]:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* The emoji button: a square the height of Send, quiet until the grid is open. */
+.latch-chat-emoji-toggle {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--cl-touch);
+  block-size: var(--cl-touch);
+  padding: 0;
+  border: 1px solid var(--cl-edge);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-surface);
+  color: var(--cl-text-2);
+  cursor: pointer;
+}
+.latch-chat-emoji-toggle:hover:not(:disabled),
+.latch-chat-emoji-toggle[aria-expanded="true"] { background: var(--cl-ground); color: var(--cl-text); }
+.latch-chat-emoji-toggle:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* The grid: eight across (EMOJI_COLUMNS in EmojiPicker.tsx), on the line above the box. */
+.latch-chat-emoji {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  padding: var(--cl-space-2);
+  border: 1px solid var(--cl-edge);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-surface);
+}
+.latch-chat-emoji button {
+  display: grid;
+  place-items: center;
+  min-block-size: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cl-radius-field);
+  background: none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.latch-chat-emoji button:hover { background: var(--cl-ground); }
+/* Inside the tight grid the ring sits within the cell, so it never hides a neighbour. */
+.latch-chat-emoji button:focus-visible { outline-offset: -2px; }
+/* A phone's chat sheet is short: two rows and the top of the third show, the rest scroll inside
+   the grid, and the box stays in sight under it. */
+@media (max-width: 719px) {
+  .latch-chat-emoji { max-block-size: 100px; overflow-y: auto; overscroll-behavior: contain; }
+}
+.latch-chat-composer-note,
+.latch-chat-count {
+  grid-column: 1 / -1;
+  color: var(--cl-text-2);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.latch-chat-composer-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.latch-chat-badge,
+.latch-chat-claimed {
+  margin-inline-start: var(--cl-space-2);
+  color: var(--cl-text-2);
+  font-size: 0.75rem;
+}
+
+.latch-chat-badge {
+  font-weight: 600;
+}

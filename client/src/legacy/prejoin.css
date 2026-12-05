@@ -1,0 +1,277 @@
+/* Getting ready, in Cloche Lines (the "Getting ready" board of the beta mockups canvas). Every
+   colour is a --cl-* role (design/cloche-ds/tokens/colors.css), so light and dark follow the shell.
+   Buttons, fields, the switch's look and the seat come from the design system's components
+   (cl-btn, cl-callbtn, cl-field, cl-input, cl-seat); this sheet lays the screen out and dresses
+   the shared device rows and switches (DeviceList, EffectsList), only inside .pj-page, so the
+   call's own copies of them keep the room's look. Wide: the seat and its controls, the words,
+   and an open panel side by side from 1200px (under the controls from 900px). Below 900px it is
+   one column, as on the phone board. */
+
+.pj-page {
+  min-block-size: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font: var(--cl-body);
+}
+/* The shell's global h1, h2 and p rules (shell.css, cloche.css) would win otherwise. */
+.pj-page :where(h1, h2, p, figure) { margin: 0; color: inherit; font-family: var(--cl-font); letter-spacing: normal; }
+
+/* ---- Header: the name, the way in, Motion ---- */
+.pj-head {
+  inline-size: 100%;
+  max-inline-size: 1320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 22px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+}
+.pj-brand { display: inline-flex; color: var(--cl-text); text-decoration: none; }
+.pj-steps { position: relative; list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; }
+.pj-steps::before { content: ''; position: absolute; inset-inline: 7px; inset-block-start: 7px; block-size: 2px; background: var(--cl-line-quiet); }
+.pj-steps > li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font: 500 13px/16px var(--cl-font); color: var(--cl-text-2); }
+.pj-step-dot { inline-size: 16px; block-size: 16px; box-sizing: border-box; border: 2px solid var(--cl-line-quiet); border-radius: 50%; background: var(--cl-ground); }
+.pj-steps > li[aria-current='step'] { font-weight: 700; color: var(--cl-text); }
+.pj-steps > li[aria-current='step'] .pj-step-dot { border-color: var(--cl-accent); background: var(--cl-accent); }
+.pj-step-of { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- The page: four areas on a grid ---- */
+.pj-main {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  max-inline-size: 1320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 16px 32px 56px;
+  display: grid;
+  align-content: start;
+  gap: 22px 40px;
+  grid-template-columns: minmax(0, 380px) minmax(0, 520px);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "look intro" "look words" "panel words";
+}
+@media (min-width: 1200px) {
+  .pj-main[data-panel] {
+    grid-template-columns: minmax(0, 380px) minmax(0, 520px) minmax(0, 380px);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "look intro panel" "look words panel";
+  }
+}
+
+/* ---- The words ---- */
+.pj-intro { grid-area: intro; display: flex; flex-direction: column; gap: 22px; padding-block-start: 8px; }
+.pj-eyebrow { color: var(--cl-accent); }
+.pj-title { font: 700 clamp(36px, 4.2vw, 56px)/1.04 var(--cl-font); letter-spacing: -0.035em; }
+.pj-accent { color: var(--cl-accent); }
+.pj-words { grid-area: words; display: flex; flex-direction: column; gap: 22px; }
+.pj-page .cl-field { gap: 8px; }
+.pj-optional { font-weight: 500; color: var(--cl-text-2); }
+.pj-fix {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: var(--cl-radius-card);
+  border-inline-start: 3px solid var(--cl-accent);
+  background: var(--cl-surface);
+}
+.pj-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-block-start: 4px; }
+.pj-go--guest { flex-direction: column; align-items: flex-start; gap: 10px; }
+.pj-page .pj-primary { --cl-mark-accent: currentColor; min-block-size: 56px; padding-inline: 30px; font-size: 17px; }
+.pj-note { font-size: 15px; color: var(--cl-text-2); }
+.pj-later { padding-block-start: 14px; border-block-start: 1px solid var(--cl-hairline); font-size: 15px; color: var(--cl-text-2); }
+.pj-later a { color: var(--cl-text); font-weight: 700; }
+.pj-later a:hover { color: var(--cl-accent); }
+
+/* ---- The seat and its controls ---- */
+.pj-look { grid-area: look; align-self: start; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+/* Dashed: the line closes round a seat only once that person's key is ready (README, Lines). */
+.pj-page .pj-seat { inline-size: 100%; max-inline-size: 360px; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; outline-style: dashed; }
+/* .cl-seat > video sets display: block, which would show the preview while the camera rests. */
+.pj-seat > video[hidden] { display: none; }
+.pj-rest { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: 600 16px/1.3 var(--cl-font); }
+.pj-rest svg { stroke-width: 1.4; }
+.pj-status { position: absolute; inset-inline: 16px; inset-block-start: 16px; text-align: center; font: var(--cl-small); }
+.pj-page .pj-you { left: 16px; bottom: 14px; max-inline-size: calc(100% - 32px); padding: 6px 12px; font: 600 15px/20px var(--cl-font); }
+.pj-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.pj-control-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; inline-size: 78px; }
+.pj-caption { font: 600 12px/16px var(--cl-font); text-align: center; }
+/* The look follows data-look, not aria-pressed: Camera and Mic are pressed while on (their state),
+   but look pressed while resting, as on the board. */
+.pj-page .pj-control.cl-callbtn { --pj-control-bg: var(--cl-call); --cl-mark-accent: var(--cl-call-accent); background: var(--pj-control-bg); color: var(--cl-call-ring); }
+.pj-page .pj-control.cl-callbtn[data-look='pressed'] { --pj-control-bg: var(--cl-call-pressed); --cl-mark-accent: var(--cl-call-pressed-accent); color: var(--cl-call-pressed-ring); }
+.pj-page .pj-control.cl-callbtn:disabled { opacity: 0.5; cursor: default; }
+
+/* ---- The panel: camera and mic, or camera effects ---- */
+.pj-panel {
+  grid-area: panel;
+  align-self: start;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: var(--cl-radius-panel);
+  background: var(--cl-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pj-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pj-page .pj-close { padding-inline: 6px; }
+.pj-help { font: var(--cl-small); font-weight: 400; color: var(--cl-text-2); }
+.pj-speaker { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.pj-speaker > .latch-device { align-self: stretch; }
+.pj-page .pj-test { min-block-size: 48px; }
+.pj-meter { display: flex; align-items: center; gap: 10px; }
+.pj-meter-label { font: 600 13px/16px var(--cl-font); color: var(--cl-text-2); }
+.pj-meter-line { position: relative; flex: 1 1 0; block-size: 3px; border-radius: 999px; background: var(--cl-line-quiet); }
+.pj-meter-line::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--pj-level, 0) * 100%); border-radius: inherit; background: var(--cl-accent); }
+
+/* The shared device rows (DeviceList, legacyCall.css), dressed as Lines fields. */
+.pj-page .latch-device { gap: 8px; }
+.pj-page .latch-device-label { margin: 0; font: 600 14px/20px var(--cl-font); letter-spacing: normal; text-transform: none; color: var(--cl-text); }
+.pj-page .latch-device-field {
+  min-block-size: 48px;
+  padding: 0 12px;
+  border: 1.5px solid var(--cl-edge);
+  border-radius: var(--cl-radius-field);
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font: 400 15px/1.2 var(--cl-font);
+}
+.pj-page .latch-device-list { margin-block-start: 4px; padding: 4px; border: 1.5px solid var(--cl-edge); border-radius: var(--cl-radius-field); background: var(--cl-ground); box-shadow: none; }
+.pj-page .latch-prejoin-option { min-block-size: 44px; padding: 0 12px; border-radius: 8px; color: var(--cl-text); font: 500 15px/1.2 var(--cl-font); }
+.pj-page .latch-device-option[data-active] { background: var(--cl-surface); }
+.pj-page .latch-prejoin-check { color: var(--cl-accent); }
+.pj-page :is(.latch-device-field, .latch-prejoin-option, .latch-effects-choices > button):focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 2px; }
+
+/* The shared switches (EffectsList's Switch), drawn as the design system's .cl-switch. */
+.pj-page .latch-effects { gap: 4px; }
+.pj-page .latch-prejoin-switch,
+.pj-page .latch-effects-follow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cl-text);
+  font: 600 15px/1.3 var(--cl-font);
+  text-align: start;
+}
+.pj-page .latch-prejoin-switch { cursor: pointer; }
+.pj-page .latch-prejoin-track { position: relative; flex: none; inline-size: 60px; block-size: 34px; box-sizing: border-box; border: 1.5px solid var(--cl-text); border-radius: var(--cl-radius-pill); background: var(--cl-switch-track); }
+.pj-page .latch-prejoin-track > span {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 4px;
+  inline-size: 24px;
+  block-size: 24px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--cl-edge);
+  border-radius: 50%;
+  background: var(--cl-switch-knob);
+  transform: translateY(-50%);
+  transition: inset-inline-start var(--cl-dur-state) var(--cl-ease-state), background-color var(--cl-dur-state) var(--cl-ease-state);
+}
+.pj-page .latch-prejoin-track > span::after { content: none; }
+.pj-page .latch-prejoin-switch[aria-checked='true'] .latch-prejoin-track { background: var(--cl-switch-track-on); }
+.pj-page .latch-prejoin-switch[aria-checked='true'] .latch-prejoin-track > span { inset-inline-start: 29px; transform: translateY(-50%); border-color: transparent; background: var(--cl-switch-knob-on); }
+.pj-page .latch-effects-choices { gap: 6px; }
+.pj-page .latch-effects-choices > button { min-block-size: 44px; padding: 0 14px; border: 1.5px solid var(--cl-edge); border-radius: var(--cl-radius-pill); background: var(--cl-ground); color: var(--cl-text); font: 600 14px/1 var(--cl-font); }
+.pj-page .latch-effects-choices > button[aria-checked='true'] { border-color: var(--cl-text); background: var(--cl-text); color: var(--cl-ground); }
+
+/* ---- Bring someone in: the share sheet ---- */
+.pj-invite-sheet {
+  /* The share panel's accent labels and Leave words sit on this surface (colors.css). */
+  --cl-accent: var(--cl-accent-on-surface);
+  --cl-leave: var(--cl-accent-on-surface);
+  position: fixed;
+  inset-inline: 16px;
+  inset-block-start: 50%;
+  z-index: 20;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  max-inline-size: 440px;
+  max-block-size: calc(100dvh - 32px);
+  margin-inline: auto;
+  overflow: auto;
+  padding: 24px;
+  border: 1.5px solid var(--cl-edge);
+  border-radius: var(--cl-radius-card);
+  background: var(--cl-surface);
+  color: var(--cl-text);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pj-invite-close { align-self: flex-end; }
+
+/* ---- Phones: one column ---- */
+@media (max-width: 899px) {
+  .pj-head { padding: 14px 16px; }
+  .pj-brand { --ds-wordmark-size: 20px; }
+  .pj-steps { gap: 0; }
+  .pj-steps::before, .pj-step-dot, .pj-steps > li:not([aria-current]) { display: none; }
+  .pj-steps > li[aria-current='step'] { font-weight: 600; color: var(--cl-text-2); }
+  .pj-step-of { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; }
+  .pj-main {
+    padding: 4px 16px 20px;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "look" "panel" "words";
+  }
+  .pj-eyebrow { display: none; }
+  .pj-title { font-size: 26px; line-height: 1.1; letter-spacing: -0.03em; }
+  .pj-page .pj-seat { max-inline-size: 204px; border-radius: 16px; }
+  .pj-controls { gap: 12px; }
+  .pj-control-cell { inline-size: auto; }
+  .pj-caption { display: none; }
+  .pj-page .pj-control.cl-callbtn { inline-size: 52px; block-size: 52px; }
+  .pj-words { gap: 14px; }
+  .pj-go { flex-direction: column; align-items: stretch; }
+  .pj-note, .pj-later { text-align: center; }
+  .pj-later { border: 0; padding: 0; }
+}
+
+/* The guide line (the board's, pages/guideLine.ts): it runs behind the screen from the wordmark
+   round the seat and the name fields to the screen's one action, drawing itself once. Each stop
+   settles as the line reaches it, --e going from 1 to 0; a stop that takes focus settles at once.
+   Phones have no line (the board draws none), so nothing waits on it there. */
+.pj-page { position: relative; isolation: isolate; }
+.pj-guide { position: absolute; inset-inline-start: 0; inset-block-start: 0; z-index: -1; overflow: visible; pointer-events: none; stroke-linecap: round; stroke-linejoin: round; }
+.pj-guide path { stroke: var(--cl-accent); stroke-width: 2.5; stroke-dasharray: 0 99999; }
+.pj-guide-halo { fill: var(--cl-accent); transform-box: fill-box; transform-origin: center; animation: pj-halo 1.4s ease-in-out infinite alternate; }
+.pj-guide-ring { fill: var(--cl-ground); stroke: var(--cl-accent); stroke-width: 2.5; }
+.pj-guide-dot { fill: var(--cl-accent); }
+@keyframes pj-halo { from { transform: scale(0.6); opacity: 0.55; } to { transform: scale(1.35); opacity: 0.12; } }
+.pj-page .pj-gfx { transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.7s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.pj-page .pj-gfx:is(:focus, :focus-within) { --e: 0 !important; }
+.pj-page .pj-fx-mirror { transform-origin: 0% 50%; transform: perspective(900px) rotateY(calc(var(--e, 0) * -80deg)); opacity: calc(1 - var(--e, 0) * 0.8); }
+.pj-page .pj-fx-lift { transform-origin: 50% 100%; transform: perspective(700px) rotateX(calc(var(--e, 0) * 70deg)); opacity: calc(1 - var(--e, 0) * 0.8); }
+.pj-page .pj-fx-pop { transform: scale(calc(1 - var(--e, 0) * 0.5)) rotate(calc(var(--e, 0) * -8deg)); opacity: calc(1 - var(--e, 0)); }
+/* The button's own looks, kept under the move: half strength while disabled, a press nudge. */
+.pj-page .pj-fx-pop:disabled { opacity: calc(0.5 - var(--e, 0) * 0.5); }
+.pj-page .pj-fx-pop:active:not(:disabled) { transform: translateY(1px); }
+@media (max-width: 899px) {
+  .pj-guide { display: none; }
+}
+
+/* Still: the whole app's still mode, or the device's reduced motion. */
+:root[data-motion='still'] .pj-page :is(.cl-btn, .cl-callbtn, .latch-prejoin-track > span) { transition: none; }
+:root[data-motion='still'] .pj-page .pj-gfx { --e: 0 !important; transition: none; }
+:root[data-motion='still'] .pj-guide-halo { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pj-page .latch-prejoin-track > span { transition: none; }
+  .pj-page .pj-gfx { --e: 0 !important; transition: none; }
+  .pj-guide-halo { animation: none; }
+}

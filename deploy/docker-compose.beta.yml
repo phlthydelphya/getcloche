@@ -1,0 +1,85 @@
+# BETA-01 G3: beta overlay. Use WITH the base file, never alone and never with
+# docker-compose.test.yml (that one publishes the JVB REST port):
+#
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.beta.yml up -d
+#
+# Topology (docs/superpowers/plans/2026-10-05-beta-01.md section 1.2):
+#   tcp 80, 443  -> caddy -> meet-signal:8080 (compose network, plain HTTP) -> jvb:8080
+#   udp 10000    -> jvb (media, published directly; JVB_PORT from .env, default 10000)
+#
+# Required in the VPS-side .env (never committed):
+#   JVB_ADVERTISE_IPS  the VPS public IPv4 (base file, mandatory)
+#   LATCH_DOMAIN       public host name; A record only, no AAAA (IPv4 only until FU-9 is
+#                      qualified). Rehearsal: <dashed-ipv4>.nip.io. Local: <name>.localhost
+#                      (Caddy issues those from its own local CA, nothing leaves the machine).
+# TRUSTED_PROXIES is fixed below and deliberately NOT read from .env: a stray value there must
+# not widen who may set a caller's client key.
+#
+# Caddyfile: deploy/caddy/Caddyfile is the sec-rev-approved G2 file plus one ruled line
+# (`protocols h1 h2`, Alt-Svc option B), sha256 ad5977a60cc67b131ea758bb6c8fe11dcede2220ef701c43df07e328f4fffd5b
+# (the same constant is in deploy/check-beta-exposure.cjs), vetted for Caddy v2.10.2 only. Any
+# change of the caddy image re-opens that review (board 527cf89, C-3).
+# Set no GODEBUG on any service: GODEBUG=http2xconnect=1 makes read_body kill every h2 WebSocket
+# at 10 s (G2 finding F1).
+#
+# 443/udp is NOT published, and `protocols h1 h2` in the Caddyfile means Caddy starts no HTTP/3
+# listener and sends no Alt-Svc header. Do not publish 443/udp: QUIC was not covered by the G2
+# review.
+
+name: latch
+
+services:
+  caddy:
+    # v2.10.2, pinned by the multi-arch index digest (retrieved 2026-10-05; linux/amd64 is in it).
+    image: caddy:2.10.2-alpine@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d
+    environment:
+      LATCH_DOMAIN: ${LATCH_DOMAIN:?Set LATCH_DOMAIN to the public host name in .env}
+    ports:
+      # IPv4 only (board FU-9: IPv6 caller keying is not qualified end to end). Without the
+      # explicit 0.0.0.0 Docker also publishes on [::], reachable by bare IPv6 address.
+      - "0.0.0.0:80:80"
+      - "0.0.0.0:443:443"
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Certificates and the ACME account key only. No call data.
+      - caddy_data:/data
+    networks:
+      default:
+        ipv4_address: 172.28.77.2
+    depends_on:
+      - meet-signal
+    # Covers the 3 bootstrap stderr lines the Caddyfile's `log default` cannot reach (G2, info).
+    logging:
+      driver: none
+    restart: unless-stopped
+
+  jvb:
+    # Pinned by digest (plan C6). Same image as the mutable tag in the base file.
+    image: jitsi/jvb:stable-10741@sha256:69bbc3b34d6497fab6c59f1b5696792f0c8f495b188bcb1ab94daa445f255a55
+    # Same mapping as the base file, but IPv4 only (base binds [::] as well; FU-9).
+    ports: !override
+      - "0.0.0.0:${JVB_PORT:-10000}:${JVB_PORT:-10000}/udp"
+    logging:
+      driver: none
+
+  meet-signal:
+    environment:
+      # Exactly one address: Caddy. Never the bridge gateway (board FU-8).
+      TRUSTED_PROXIES: 172.28.77.2
+    # Unpublish the base file's "${HTTP_PORT:-8080}:8080": Docker would otherwise serve plain
+    # HTTP to the world around Caddy and ufw (plan C1).
+    ports: !reset []
+    logging:
+      driver: none
+
+volumes:
+  caddy_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        # ip_range keeps Docker's automatic assignment (jvb, meet-signal) in the upper half, so
+        # it can never hand caddy's fixed 172.28.77.2 to another container that starts first.
+        - subnet: 172.28.77.0/24
+          ip_range: 172.28.77.128/25

@@ -1,0 +1,15 @@
+/* The site's page: SiteLayout wraps the landing and the reading pages (How it works,
+   Transparency) in .site, so the Lines ground, ink and face are set here, once, for all three.
+   The landing and info.css draw in Lines and read the --cl-* roles. */
+
+.site {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100dvh;
+  overflow-x: clip;
+  background: var(--cl-ground);
+  color: var(--cl-text);
+  font-family: var(--cl-font);
+}
+.site .site-header { border-bottom: 0; background: transparent; }
+.site .wordmark, .site .customer { color: var(--cl-text); }

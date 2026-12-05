@@ -1,0 +1,60 @@
+/* Look inside (LookInside.tsx): the tour card that sits over the stage, in the knock card's shape
+   (room-lines.css .host-knock), so the walkthrough reads as part of the room. One accent line down
+   its door side; no shadow (Lines draws none). */
+.latch-room .latch-room-notices .li-tour {
+  display: grid;
+  gap: 2px;
+  max-inline-size: 44rem;
+  margin-block: 4px;
+  padding: 12px 18px 4px;
+  border-inline-start: 2px solid var(--cl-accent-on-surface);
+  border-radius: 18px;
+  background: var(--cl-surface);
+  color: var(--cl-text);
+}
+.li-tour-eyebrow {
+  margin: 0;
+  color: var(--cl-text-2);
+  font: 700 13px/18px var(--cl-font);
+}
+.li-tour-title {
+  margin: 0;
+  font: 800 18px/24px var(--cl-font);
+}
+.li-tour-body {
+  margin: 2px 0 0;
+  color: var(--cl-text);
+  font: 500 15px/22px var(--cl-font);
+}
+.li-tour-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0;
+}
+.li-tour-link, .li-again {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cl-text);
+  font: 600 14px/20px var(--cl-font);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.li-tour-link:hover, .li-again:hover { color: var(--cl-accent-on-surface); }
+.li-again:hover { color: var(--cl-accent); }
+.li-tour-link:focus-visible, .li-again:focus-visible {
+  outline: 2px solid var(--cl-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 719px) {
+  .latch-room .latch-room-notices .li-tour { padding: 10px 14px 2px; }
+  .li-tour-title { font-size: 16px; line-height: 22px; }
+  .li-tour-body { font-size: 14px; line-height: 20px; }
+}

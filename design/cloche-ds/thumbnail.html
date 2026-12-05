@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cloche Lines</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+html, body { margin: 0; width: 1280px; height: 854px; overflow: hidden; }
+body { display: flex; background: var(--cl-whipped-cream); color: var(--cl-chocolate); }
+.m { width: 960px; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 0 96px; box-sizing: border-box; }
+.m .cl-mark { width: 200px; height: 200px; --cl-mark-accent: var(--cl-burnt-tangerine); }
+.m .cl-mark svg { stroke-width: 1.2; }
+.w { font: 700 168px/1 var(--cl-font); letter-spacing: -0.04em; }
+.t { font: var(--cl-body-lg); color: var(--cl-cocoa); }
+.s { width: 320px; display: flex; flex-direction: column; }
+.s div { flex: 1; }
+</style>
+</head>
+<body>
+<div class="m">
+<span class="cl-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M 3 18 A 9 9 0 0 1 21 18" stroke="currentColor"/><path d="M 1.5 18 H 22.5" style="stroke: var(--cl-mark-accent, currentColor)"/><path d="M 10.5 6.2 A 1.5 1.5 0 1 0 13.5 6.2 A 1.5 1.5 0 1 0 10.5 6.2 Z" fill="currentColor" stroke="none"/></svg></span>
+<span class="w">Cloche</span>
+<span class="t">Warm lines for a private room.</span>
+</div>
+<div class="s">
+<div style="background:var(--cl-tangerine)"></div>
+<div style="background:var(--cl-limoncello)"></div>
+<div style="background:var(--cl-pistachio)"></div>
+<div style="background:var(--cl-avocado)"></div>
+<div style="background:var(--cl-avocado-skin)"></div>
+<div style="background:var(--cl-chocolate)"></div>
+</div>
+</body>
+</html>

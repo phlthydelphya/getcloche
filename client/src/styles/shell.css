@@ -1,0 +1,112 @@
+*, *::before, *::after { box-sizing: border-box; }
+/* Brand canon @debf23e :220-227: hidden until needed, 8 px, pill, transparent track.
+   Touch devices and forced colours match nothing here and keep the native scrollbar. */
+@media (hover: hover) and (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    html::-webkit-scrollbar, .latch-flyout-body::-webkit-scrollbar, .latch-legacy-notices::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+      background: transparent;
+    }
+    /* Chrome 154 doesn't repaint X:hover::-webkit-scrollbar-thumb unless the scroller's own style
+       changes on that state, so each scroller sets --scrollbar-now and the thumb reads it.
+       Set on every scroller, so a list never inherits the root's hover. The flyout body takes
+       focus itself (tabIndex=0, Flyout.tsx), and :has() doesn't match the element itself. */
+    html, .latch-flyout-body, .latch-legacy-notices {
+      --scrollbar-now: transparent;
+    }
+    html:hover,
+    .latch-flyout-body:hover, .latch-flyout-body:focus-visible, .latch-flyout-body:has(:focus-visible),
+    .latch-legacy-notices:hover, .latch-legacy-notices:has(:focus-visible) {
+      --scrollbar-now: var(--cl-text-2);
+    }
+    html::-webkit-scrollbar-thumb, .latch-flyout-body::-webkit-scrollbar-thumb, .latch-legacy-notices::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-now);
+      border-radius: var(--cl-radius-pill);
+    }
+    /* One more pseudo-class than the rule above, so it wins. */
+    html::-webkit-scrollbar-thumb:hover, .latch-flyout-body::-webkit-scrollbar-thumb:hover, .latch-legacy-notices::-webkit-scrollbar-thumb:hover {
+      background: var(--cl-text);
+    }
+  }
+  /* Firefox (E29): thin and the colours only; no size, no pill, no thumb-hover colour. */
+  @supports not selector(::-webkit-scrollbar) {
+    html, .latch-flyout-body, .latch-legacy-notices {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+    html:hover,
+    .latch-flyout-body:hover, .latch-flyout-body:focus-visible, .latch-flyout-body:has(:focus-visible),
+    .latch-legacy-notices:hover, .latch-legacy-notices:has(:focus-visible) {
+      scrollbar-color: var(--cl-text-2) transparent;
+    }
+  }
+}
+body {
+  margin: 0; font-family: var(--cl-font);
+  background: var(--cl-ground); color: var(--cl-text);
+}
+h1 { font-size: clamp(2.25rem, 4.6vw, 3.6rem); line-height: 1.08; margin: 0 0 var(--cl-space-5); }
+p { color: var(--cl-text-2); line-height: 1.5; margin: 0 0 var(--cl-space-4); }
+/* Focus: a 2 px ring, 2 px out (Q5), with the separator filling the gap so the ring reads on any fill. */
+:focus-visible { outline: 2px solid var(--cl-focus); outline-offset: 4px; }
+
+/* Buttons: design/BRAND.md, Space and shape. */
+.btn {
+  /* Small buttons: the Lines primary, tangerine with its on-primary text, in both themes. */
+  --btn-bg: var(--cl-primary); --btn-fg: var(--cl-on-primary); --btn-border: var(--cl-primary);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--cl-space-2);
+  min-block-size: var(--cl-touch);
+  padding: var(--cl-space-2) var(--cl-space-4);
+  border: 1px solid var(--btn-border); border-radius: var(--cl-radius-field);
+  background: var(--btn-bg); color: var(--btn-fg);
+  font-family: var(--cl-font); font-size: 14px; line-height: 20px;
+  font-weight: var(--cl-weight-semibold); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--cl-dur-state) var(--cl-ease-state), transform var(--cl-dur-state) var(--cl-ease-state);
+}
+.btn-secondary, .btn-quiet { --btn-bg: var(--cl-surface); --btn-fg: var(--cl-text); --btn-border: var(--cl-edge); }
+/* Danger is text and icons only in Cloche, never a fill. */
+.btn-danger { --btn-bg: var(--cl-ground); --btn-fg: var(--cl-leave); --btn-border: var(--cl-leave); }
+.btn:hover:not(:disabled):not([aria-busy="true"]) { background: color-mix(in srgb, var(--btn-bg) 88%, var(--btn-fg)); }
+/* Pressed: one step past hover, no movement (Q7). */
+.btn:active:not(:disabled):not([aria-busy="true"]) { background: color-mix(in srgb, var(--btn-bg) 80%, var(--btn-fg)); transform: scale(.97); }
+.btn:focus-visible { box-shadow: 0 0 0 2px var(--cl-ground); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn[aria-busy="true"] { cursor: progress; }
+.btn[aria-invalid="true"] { --btn-border: var(--cl-leave); }
+/* Busy labels: both labels share one cell, so the button keeps its width (Q6). */
+.btn-label { display: inline-grid; }
+.btn-label > * { grid-area: 1 / 1; }
+.btn-label > [data-shown="false"] { visibility: hidden; }
+/* Status label: a compact icon plus plain text (design system :100); failures in the leave colour. */
+.latch-status-label {
+  display: inline-flex; align-items: center; gap: var(--cl-space-2);
+  margin: var(--cl-space-2) 0 0; padding: var(--cl-space-1) var(--cl-space-3);
+  border-radius: var(--cl-radius-field);
+  font-size: 14px; line-height: 20px;
+}
+.latch-status-label--failure { background: var(--cl-ground); color: var(--cl-leave); }
+
+/* Site chrome: the room's header, hairline below, the arch wordmark left. */
+.site-header {
+  display: flex; align-items: center; gap: var(--cl-space-4);
+  block-size: 68px; padding-inline: max(var(--cl-space-5), calc((100% - 1240px) / 2 + var(--cl-space-5)));
+  border-bottom: 1px solid var(--cl-hairline);
+}
+.wordmark { display: inline-flex; color: var(--cl-text); text-decoration: none; border-radius: 8px; }
+.site-header-divider { inline-size: 1px; block-size: 24px; background: var(--cl-hairline); }
+.customer { color: var(--cl-text-2); font-size: 15px; }
+.site-main { padding: var(--cl-space-5); max-width: 1240px; margin: 0 auto; }
+@media (max-width: 759px) { .site-header { padding-inline: 16px; } .site-main { padding-inline: 16px; } }
+
+/* Landing: pages/landing.css (UI Pass 5). */
+
+.actions { display: flex; gap: var(--cl-space-3); flex-wrap: wrap; align-items: center; }
+.boot { min-height: 100dvh; }
+
+.room { min-height: 100dvh; background: var(--cl-ground); color: var(--cl-text); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,19 @@
+# Reviewed RustSec advisories that do not reach the shipped WebAssembly (security truth pass,
+# 2026-12-04). Each ignore says why. Remove one when the fix can be taken. cargo audit reads this
+# file when run from mls-wasm/ (npm run security:scan does).
+[advisories]
+ignore = [
+  # libcrux-kem 0.0.9 panics on short hybrid keys and short seeds. It sits in Cargo.lock only
+  # through hpke-rs's optional libcrux backend, which this build does not enable:
+  # `cargo tree --target all -e all -i libcrux-kem` prints nothing. hpke-rs-libcrux pins 0.0.9.
+  "RUSTSEC-2026-0330",
+  "RUSTSEC-2026-0331",
+  # crypto-bigint 0.5.5 timing issues, reached only through p256 in hpke-rs-rust-crypto for P-256
+  # suites. Cloche's one suite, MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519, uses no P-256.
+  # The fix (0.7.6) is outside the semver range its users accept.
+  "RUSTSEC-2026-0387",
+  # curve25519-dalek 4.1.3 (Ed25519 signatures): an arithmetic bug in the AVX-512 backend. The
+  # shipped target is wasm32, which never selects that backend; no 4.x release carries the fix.
+  # The 5.x copy (X25519 in X-Wing) is updated to the fixed 5.1.0.
+  "RUSTSEC-2026-0620",
+]

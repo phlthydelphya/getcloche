@@ -1,0 +1,20 @@
+# Local-only diagnostics for automated integration checks.
+# NOLOG-01: this overlay is the only place container logs are kept. It serves
+# test traffic on a developer machine and is never part of a deployment.
+services:
+  jvb:
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - ./jvb/logging.test.properties:/defaults/logging.properties:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "1"
+  meet-signal:
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "1"

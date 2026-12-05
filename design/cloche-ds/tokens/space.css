@@ -1,0 +1,33 @@
+/* Cloche Lines: space and shape. Round where people touch, flat everywhere, no shadows: a hairline
+   separates, never a shadow. */
+:root {
+  /* One 4 px scale */
+  --cl-space-1: 4px;
+  --cl-space-2: 8px;
+  --cl-space-3: 12px;
+  --cl-space-4: 16px;
+  --cl-space-5: 20px;
+  --cl-space-6: 24px;
+  --cl-space-7: 32px;
+  --cl-space-8: 40px;
+  --cl-space-9: 56px;
+  --cl-space-10: 72px;
+
+  /* The grid rule (In use — a grid board): the line lives in the gutters, so gutters are wide
+     enough to hold it. A spine runs down the door side, one rib under each row, a stem to each seat. */
+  --cl-gutter-row: 32px;   /* between rows: holds a rib */
+  --cl-gutter-seat: 16px;  /* between seats in a row: holds a stem */
+  --cl-gutter-door: 56px;  /* the door side: holds the spine */
+
+  /* Corners */
+  --cl-radius-field: 12px; /* text fields, the room-name field */
+  --cl-radius-seat: 12px;  /* seats in a call */
+  --cl-radius-card: 16px;  /* cards, tables, the knock card */
+  --cl-radius-panel: 22px; /* the dock and side panels */
+  --cl-radius-pill: 999px; /* buttons, switches, call buttons */
+
+  /* Controls */
+  --cl-control: 52px;      /* buttons and fields */
+  --cl-call-button: 56px;  /* round call buttons */
+  --cl-touch: 44px;        /* smallest hit area anywhere */
+}

@@ -1,0 +1,73 @@
+# BETA-GATE: deploy/caddy/Caddyfile plus the beta gate (deploy/beta-gate). NOT sec-rev vetted.
+# Mounted only by deploy/docker-compose.beta-gate.yml. deploy/check-beta-exposure.cjs pins the
+# vetted Caddyfile's hash, so a gated stack fails that check until this file is reviewed.
+{
+	# Discard every runtime log, including the error log that otherwise
+	# records client IP and the full URL (room id and tokens) on a 502.
+	log default {
+		output discard
+	}
+	# No admin API and no autosaved config: nothing changes at runtime,
+	# nothing extra is written to the config directory.
+	admin off
+	persist_config off
+	# Vetted for Caddy v2.10.2 only (sec rev, 2026-10-05, repo 32cc037). read_body maps to Go's
+	# http.Server.ReadTimeout. It is safe for WebSockets only because v2.10.2's x/net (v0.42.0) keeps
+	# RFC 8441 extended CONNECT off by default; with it on, every WebSocket over HTTP/2 dies at 10 s.
+	# Never set GODEBUG=http2xconnect=1 on this container. Any image change re-opens Q-14 (re-vet).
+	servers {
+		protocols h1 h2
+		timeouts {
+			read_header 5s
+			read_body 10s
+			idle 2m
+		}
+	}
+}
+
+# The other names the site answers to (LATCH_ALIASES: the www name, the beta's old DuckDNS name)
+# send every request to LATCH_DOMAIN with its path and query, so old links and beta passes keep
+# working. A room's password rides after the #, which never reaches a server; the browser keeps it
+# across the redirect. 308 keeps the method. Caddy obtains a certificate for each name.
+{$LATCH_ALIASES} {
+	redir https://{$LATCH_DOMAIN}{uri} 308
+}
+
+# Set LATCH_DOMAIN to the public host name; Caddy obtains the certificate.
+{$LATCH_DOMAIN} {
+	# No `log` directive: per-request access logging stays off.
+
+	# FU-4: /<room>/ -> /<room>. Room ids match meet-signal's rule
+	# ^[A-Za-z0-9_-]{1,64}$ (meet-signal/internal/site/handlers.go:10).
+	@trailingRoom path_regexp trailingRoom ^/([A-Za-z0-9_-]{1,64})/$
+	redir @trailingRoom /{re.trailingRoom.1} 308
+
+	# Beta gate. Gated: any URL carrying beta_pass (the gate answers 302 or 403, never 2xx,
+	# so a pass in a URL never reaches meet-signal) and room creation. Open: the landing
+	# page and every site page, room links /<room>, static assets, /ws and the join APIs,
+	# so visitors can read about Cloche and invited guests need no pass. The gate gets no
+	# copy_headers back: nothing it knows is forwarded.
+	@betaPass query beta_pass=*
+	@betaCreate {
+		method POST
+		path /api/rooms
+	}
+	forward_auth @betaPass beta-gate:8081 {
+		uri /verify
+	}
+	forward_auth @betaCreate beta-gate:8081 {
+		uri /verify
+	}
+
+	# The beta notice. Pull up a chair sends a browser here when room creation answers
+	# "pass required"; the gate draws the notice, or sends a pass holder back to /. Two
+	# path segments, so it can never be a room id; only this one path reaches the gate.
+	handle /beta/notice {
+		reverse_proxy beta-gate:8081
+	}
+
+	reverse_proxy meet-signal:8080 {
+		# meet-signal uses no cookies; dropping Cookie keeps the beta session out of it.
+		header_up -Cookie
+	}
+}

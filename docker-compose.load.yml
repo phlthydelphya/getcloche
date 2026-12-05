@@ -1,0 +1,56 @@
+# 50P-03b load topology (board 2026-09-26 05:40, Option 1): the load generator
+# runs on the compose network and gives every participant its own source
+# address, so meet-signal sees real per-caller keys with TRUSTED_PROXIES empty.
+#
+# The default network is pinned to 198.18.0.0/16 (RFC 2544 benchmarking range).
+# Docker assigns container addresses only from ip_range 198.18.0.0/24; the load
+# container adds its source addresses above it (scripts/load/entrypoint.sh).
+# The project name is latch (docker-compose.yml), so this replaces the shared
+# stack and its latch_default network for the length of the run.
+#
+# One load run at a time. Nothing here runs until the kit is approved and the
+# stack is free. Run from a clean checkout of the tree under test (main merged
+# into this lane); --build makes meet-signal and the harness come from that tree,
+# and the harness refuses to start without the server SHA and image ID.
+#   F="-f docker-compose.yml -f docker-compose.load.yml"
+#   export LATCH_SOURCE_COUNT=50 LATCH_HARNESS_SHA=$(git rev-parse --short HEAD)
+#   export LATCH_SUT_SHA=$LATCH_HARNESS_SHA   # compose needs LATCH_SOURCE_COUNT even for down
+#   test -z "$(git status --porcelain)" && docker compose $F down
+#   docker compose $F up -d --build meet-signal
+#   export LATCH_SUT_IMAGE=$(docker inspect -f '{{.Image}}' $(docker compose $F ps -q meet-signal))
+#   docker compose $F --profile load run --rm --build load \
+#     --sources --preflight-only --clients 50 --out /out/50p-03b-preflight.log
+#
+# Teardown, back to the normal network:
+#   docker compose $F --profile load down
+#   docker compose up -d --build        # plain, from the tree under test
+# UNVERIFIED until first use: how a plain `docker compose up` reacts if a
+# latch_default still carries the pinned 198.18.0.0/16 config. Record it then.
+services:
+  meet-signal:
+    environment:
+      TRUSTED_PROXIES: ""
+
+  load:
+    profiles: ["load"]
+    build:
+      context: scripts
+      dockerfile: load/Dockerfile
+    cap_add: [NET_ADMIN]
+    depends_on: [meet-signal]
+    environment:
+      LATCH_TEST_URL: http://meet-signal:8080
+      LATCH_SOURCE_COUNT: ${LATCH_SOURCE_COUNT:?set LATCH_SOURCE_COUNT to the --clients value}
+      LATCH_HARNESS_SHA: ${LATCH_HARNESS_SHA:-unknown}
+      LATCH_SUT_SHA: ${LATCH_SUT_SHA:-}
+      LATCH_SUT_IMAGE: ${LATCH_SUT_IMAGE:-}
+    volumes:
+      - ./artifacts:/out
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 198.18.0.0/16
+          ip_range: 198.18.0.0/24
+          gateway: 198.18.0.1

@@ -1,0 +1,11 @@
+# Test only (Slice 8 kit, docs/superpowers/plans/2026-11-29-slice8-load-qualification-kit.md,
+# Finding 7). Use after docker-compose.pooled.yml, never alone and never in a deployment:
+#   docker compose -p latch-pool -f docker-compose.yml -f docker-compose.pooled.yml \
+#     -f docker-compose.pcap.yml up --build -d
+# The bridge reads jvb/custom-jvb.pcap.conf, which includes the shipped config and lets the
+# private debug REST turn on packet capture for one endpoint at a time.
+services:
+  jvb:
+    volumes:
+      - ./jvb/custom-jvb.pcap.conf:/config/custom-jvb.conf
+      - ./jvb/custom-jvb.conf:/config/custom-jvb.shipped.conf

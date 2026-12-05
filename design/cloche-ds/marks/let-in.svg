@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Let in: The line comes through the door to the table. -->
+  <path d="M 5.11 6.21 A 9 9 0 1 1 5.11 17.79" stroke="currentColor"/>
+  <path d="M 1 12 H 12" style="stroke: var(--cl-mark-accent, currentColor)"/>
+</svg>

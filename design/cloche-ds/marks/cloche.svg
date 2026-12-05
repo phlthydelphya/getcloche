@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Cloche: Dome, plate and knob. Half the circle, and the whole idea. -->
+  <path d="M 3 18 A 9 9 0 0 1 21 18" stroke="currentColor"/>
+  <path d="M 1.5 18 H 22.5" style="stroke: var(--cl-mark-accent, currentColor)"/>
+  <path d="M 10.5 6.2 A 1.5 1.5 0 1 0 13.5 6.2 A 1.5 1.5 0 1 0 10.5 6.2 Z" fill="currentColor" stroke="none"/>
+</svg>

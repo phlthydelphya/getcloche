@@ -1,0 +1,22 @@
+# gitleaks: the default rules, minus findings reviewed as not secret (2026-12-04, 22 findings).
+# Allow by value or by exact file, never a whole kind of file, so a real secret pasted into a
+# test still fails. scripts/export-public.sh runs gitleaks with this file.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Published media-v2 test vectors: keys from a throwaway test group, needed by the tests"
+paths = ['''docs/evidence/p0-simulcast-spike/media-v2-(real-group|vectors)\.json$''']
+
+[[allowlists]]
+description = "Made-up invite secrets, room passwords and env values in tests; a crate name in Cargo.lock"
+regexTarget = "match"
+regexes = [
+  '''(test|fresh)-inv-sec-[0-9]+''',
+  ''''inv-sec-[0-9]+''',
+  '''(bad|wrong)-secret-32-chars-long-12345''',
+  '''ABCD-EFGH-IJKL-MNOP-QRST-UVWX-YZ12-3''',
+  '''ABCDEFGHJKMNPQRSTVWXYZ12345''',
+  '''JVB_ADVERTISE_IPS=192\.0\.2\.40''',
+  '''libcrux-secrets''',
+]

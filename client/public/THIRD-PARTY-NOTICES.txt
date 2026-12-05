@@ -1,0 +1,63 @@
+Third-party notices for Latch
+
+qrcode-generator 2.0.4
+Registry: https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz
+Licence: MIT
+
+(a) Header of dist/qrcode.mjs, lines 5-10, verbatim:
+
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+
+(b) LICENSE from the upstream repository at commit 83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8, verbatim:
+https://raw.githubusercontent.com/kazuhikoarase/qrcode-generator/83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8/LICENSE
+
+MIT License
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+MediaPipe Tasks Vision 1.0.1 (background blur, served from /vendor/obscura/)
+Source: https://github.com/google-ai-edge/mediapipe
+Licence: Apache License, Version 2.0
+Files: vendor/obscura/vendor/mediapipe/obscura-mediapipe.js and
+vendor/obscura/vendor/mediapipe/vision_wasm_internal.wasm.
+Modified by the Obscura project (see the header of obscura-mediapipe.js, lines 1-13):
+tasks-vision is rebuilt as an ImageSegmenter-only script, bundled with its emscripten
+loader, and wrapped in a network guard that refuses requests outside /vendor/obscura/.
+The wasm is unmodified.
+The full licence text is served at /vendor/obscura/licenses/MediaPipe-Apache-2.0.txt.
+
+
+MediaPipe SelfieSegmenter (landscape) model
+File: vendor/obscura/vendor/models/selfie_segmenter_landscape.tflite
+Download: https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter_landscape/float16/latest/selfie_segmenter_landscape.tflite
+Model card: https://storage.googleapis.com/mediapipe-assets/Model%20Card%20MediaPipe%20Selfie%20Segmentation.pdf
+(dated May 6, 2021; covers the general and landscape models)
+Licence: Apache License, Version 2.0 ("LICENSED UNDER Apache License, Version 2.0",
+model card page 1). The full licence text is the same file as above.
+
+
+Obscura (segmenter.js, renderer.js): first-party, the Latch owner's own work, from the owner's auteura project @49dbc27; shipped on the same terms as the rest of Latch.

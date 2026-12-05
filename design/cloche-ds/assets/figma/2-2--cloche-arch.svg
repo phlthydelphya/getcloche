@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="92" height="116" viewBox="0 0 92 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cloche arch" clip-path="url(#clip0_0_8)">
+<path id="Outer band (sand)" d="M0 0C24.3999 0 47.8005 12.2214 65.0538 33.9756C82.3072 55.7298 92 85.2349 92 116H83.2C83.2 87.5688 74.4343 60.3021 58.8313 40.1982C43.2283 20.0943 22.066 8.8 0 8.8L0 0Z" fill="#D4B89A"/>
+<path id="Middle band (rose)" d="M0 8.8C22.066 8.8 43.2283 20.0943 58.8313 40.1982C74.4343 60.3021 83.2 87.5688 83.2 116H70.4C70.4 90.7514 62.9829 66.5369 49.7803 48.6834C36.5778 30.83 18.6712 20.8 0 20.8L0 8.8Z" fill="#CA8573"/>
+<path id="Inner band (sage)" d="M0 20.8C18.6712 20.8 36.5778 30.83 49.7803 48.6834C62.9829 66.5369 70.4 90.7514 70.4 116H59.2C59.2 93.934 52.9629 72.7717 41.8607 57.1687C30.7586 41.5657 15.7008 32.8 0 32.8L0 20.8Z" fill="#52695A"/>
+</g>
+<defs>
+<clipPath id="clip0_0_8">
+<rect width="92" height="116" fill="white"/>
+</clipPath>
+</defs>
+</svg>

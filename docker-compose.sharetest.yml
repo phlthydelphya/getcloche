@@ -1,0 +1,12 @@
+# SCREEN-01 19a only: a meet-signal built with the latch_sharetest tag, which
+# announces 2 share slots (meet-signal/internal/focus/share_slots_sharetest.go).
+# Add it on top of docker-compose.test.yml for the 19a smoke and nothing else.
+# Since Slice 6 every shipped image also has share slots 2 (owner sign-off), so
+# this overlay pins the 19a value rather than turning sharing on. Its own image
+# name keeps it from replacing the default or plain test image.
+services:
+  meet-signal:
+    image: latch-sharetest-meet-signal
+    build:
+      args:
+        GO_TAGS: latch_sharetest

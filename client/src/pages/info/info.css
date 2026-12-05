@@ -1,0 +1,241 @@
+/* The reading pages (How it works, Transparency, Uses) in Lines, after the beta mockups' boards: the
+   landing's page, header, footer, type and band (landing.css, .ln-*), and these blocks for the
+   pages' own lists. Colours are the --cl-* roles; the dark cards keep chocolate in both themes. */
+
+.info-main { padding-block-end: 24px; }
+.info-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding-block-start: 48px; }
+.info-hero-copy { flex: 3 1 520px; min-inline-size: 0; display: flex; flex-direction: column; gap: 20px; }
+.ln-page .info-title { font-size: clamp(44px, 5.4vw, 72px); line-height: 1.03; }
+.ln-page .info-hero .ln-lede { max-inline-size: 50ch; }
+.info-hero-art { flex: 1 1 240px; display: flex; justify-content: center; }
+.info-badge {
+  --cl-mark-accent: var(--cl-tangerine);
+  display: grid; place-items: center; inline-size: 260px; block-size: 260px; border-radius: 999px;
+  background: light-dark(var(--cl-night-chocolate), var(--cl-espresso)); color: var(--cl-whipped-cream);
+}
+.info-badge .cl-mark { inline-size: 46%; block-size: 46%; }
+.info-badge svg { stroke-width: 1.2; }
+
+.info-intro { display: flex; flex-direction: column; gap: 14px; margin-block-end: 40px; }
+.ln-page .info-wide { max-inline-size: 56ch; }
+
+/* Cards: cream in light, espresso-dark surface in dark; the first case card is the chocolate one. */
+.info-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.info-parts { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.info-case { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.info-steps { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.info-part { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.info-part-step {
+  display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 999px;
+  background: var(--cl-primary); color: var(--cl-on-primary); font-size: 20px; font-weight: 700;
+}
+.info-card {
+  box-sizing: border-box; align-self: stretch; flex: 1; display: flex; flex-direction: column; gap: 8px;
+  padding: 24px; border-radius: 20px; background: var(--cl-surface);
+}
+.info-card--dark { background: light-dark(var(--cl-night-chocolate), var(--cl-espresso)); color: var(--cl-whipped-cream); }
+.ln-page .info-card--dark .info-card-body { color: var(--cl-creme); }
+.ln-page .info-role { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cl-accent); }
+.ln-page .info-card-title { font-size: 20px; line-height: 1.25; }
+.ln-page .info-card-body { font-size: 15px; line-height: 1.55; color: var(--cl-text-2); }
+.info-step-number { color: var(--cl-accent); font-variant-numeric: tabular-nums; }
+
+/* The intro beside its list: the stack, what ships. */
+.info-split { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 48px; }
+.info-split-intro { flex: 1 1 300px; min-inline-size: 0; margin-block-end: 0; }
+.info-stack { flex: 2 1 560px; min-inline-size: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 40px; }
+.info-stack-row { display: flex; flex-direction: column; gap: 6px; padding-block: 20px; border-block-start: 1px solid var(--cl-hairline); }
+.info-stack dt { font-size: 17px; font-weight: 700; }
+.info-stack dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--cl-text-2); }
+
+/* Lists with a mark at each line: what ships, what happens when it's over, the limits. */
+.info-ticks, .info-list { list-style: none; margin: 0; padding: 0; }
+.info-ticks { flex: 2 1 520px; min-inline-size: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 32px; font-size: 16px; line-height: 1.45; }
+.info-ticks li { display: flex; gap: 12px; }
+.info-ticks .cl-mark { flex: none; inline-size: 20px; block-size: 20px; margin-block-start: 2px; }
+/* A list line is plain text with its marker set in the margin, so a bold lead-in runs on. */
+.info-list { display: flex; flex-direction: column; max-inline-size: 72ch; }
+.info-list li {
+  position: relative; padding-block: 16px; padding-inline-start: 32px; border-block-start: 1px solid var(--cl-hairline);
+  font-size: 17px; line-height: 1.55;
+}
+.info-list .cl-mark { position: absolute; inset-inline-start: 0; inset-block-start: 19px; inline-size: 20px; block-size: 20px; }
+.info-list li:not(:has(.cl-mark))::before {
+  content: ''; position: absolute; inset-inline-start: 6px; inset-block-start: 26px;
+  inline-size: 8px; block-size: 8px; border-radius: 999px; background: var(--cl-accent);
+}
+.info-text { display: flex; flex-direction: column; gap: 14px; }
+
+/* Never kept: each item struck through, and the one thing kept. */
+.info-never { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.info-never li {
+  padding: 8px 16px; border: 1.5px solid var(--cl-line-quiet); border-radius: 999px;
+  font-size: 15px; color: var(--cl-text-2);
+}
+.info-never s { text-decoration-color: var(--cl-accent); text-decoration-thickness: 1.5px; }
+.info-never .info-never-kept { border-color: transparent; background: var(--cl-limoncello); color: var(--cl-chocolate); font-weight: 700; }
+
+.ln-page .info-more { margin-block-start: 24px; }
+.ln-page .info-link { color: var(--cl-text); font-weight: 700; text-underline-offset: 3px; }
+.ln-page .info-link:hover { color: var(--cl-accent); }
+.ln-page .info-band-link { color: var(--cl-limoncello); font-weight: 700; }
+.info-band-failed { margin: 0; color: var(--cl-limoncello); font-weight: 700; }
+
+/* Transparency's own blocks: what's over beside its intro, the logs as cards, the limits as
+   outlined cards, and Never kept on a chocolate card. */
+.info-split-list { flex: 2 1 560px; min-inline-size: 0; }
+.info-logs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.info-limits { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.info-limit {
+  box-sizing: border-box; padding: 24px; border: 1.5px solid var(--cl-line-quiet); border-radius: 20px;
+  font-size: 16px; line-height: 1.55;
+}
+.info-never-card {
+  display: flex; flex-direction: column; gap: 28px; padding: 48px; border-radius: 28px;
+  background: light-dark(var(--cl-night-chocolate), var(--cl-espresso)); color: var(--cl-whipped-cream);
+}
+.info-never-card .info-intro { margin-block-end: 0; }
+.info-never-card .info-never li { border-color: color-mix(in srgb, var(--cl-whipped-cream) 30%, transparent); color: var(--cl-biscuit); }
+.info-never-card .info-never s { text-decoration-color: var(--cl-tangerine); }
+
+/* Uses: each use on a card, its mark on a fruit disc beside the words and what helps under them;
+   the road's three stops side by side, each a card with its list; "Being tested" on a plan
+   that waits on a test. */
+.info-road { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: stretch; }
+.info-uses { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.info-use { flex-direction: row; align-items: flex-start; gap: 20px; }
+.info-use-mark {
+  --cl-mark-accent: var(--cl-burnt-tangerine);
+  flex: none; display: grid; place-items: center; inline-size: 88px; block-size: 88px; border-radius: 999px;
+  background: var(--cl-limoncello); color: var(--cl-chocolate);
+}
+.info-use-mark[data-tone='pistachio'] { --cl-mark-accent: var(--cl-paprika); background: var(--cl-pistachio); color: var(--cl-night-chocolate); }
+.info-use-mark[data-tone='tangerine'] { --cl-mark-accent: var(--cl-night-chocolate); background: var(--cl-tangerine); color: var(--cl-night-chocolate); }
+.info-use-mark[data-tone='chocolate'] { --cl-mark-accent: var(--cl-tangerine); background: var(--cl-night-chocolate); color: var(--cl-whipped-cream); }
+.info-use-mark .cl-mark { inline-size: 56%; block-size: 56%; }
+.info-use-mark svg { stroke-width: 1.4; }
+.info-use-words { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: 8px; }
+.info-card .info-ticks { flex: none; grid-template-columns: 1fr; gap: 10px; margin-block-start: 8px; font-size: 15px; }
+.info-card .info-ticks .cl-mark { inline-size: 18px; block-size: 18px; }
+.ln-page .info-tested {
+  display: inline-block; margin-inline-start: 4px; padding: 1px 8px; border-radius: 999px;
+  background: var(--cl-limoncello); color: var(--cl-chocolate); font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .info-use { flex-direction: column; }
+  .info-use-mark { inline-size: 72px; block-size: 72px; }
+}
+
+/* The pages' moves (owner, 2026-12-04), driven by --e, --a, --d and --h from landingJourney.ts;
+   .ln-fx-drift and .ln-fx-dolly are the landing's (landing.css). How it works moves like a
+   machine: round() counts each move in clicks, cards run on straight rails, and each click lands
+   with a short snap. Transparency flows: its moves ride sin() curves and ease in late, so the
+   page drifts and sways. Without motion the engine holds every value at rest, so each piece
+   stands where the page puts it. */
+/* How far a card's move reaches: half on a phone, where a card fills the view. */
+.info { --info-reach: 1; }
+@media (max-width: 759px) { .info { --info-reach: 0.5; } }
+.info--machine { --info-snap: cubic-bezier(0.3, 0, 0.2, 1.5); }
+.info--machine .ln-guide-ghost { stroke-dasharray: 8 6; }
+.info--machine .ln-guide-halo { animation-timing-function: steps(3, jump-none); }
+.info--machine .ln-fx-drift { transform: translateY(calc(round(var(--d, 0) * 4, 1) / 4 * -70px)); }
+.info--machine .ln-fx-dolly { transform: scale(calc(1 + round(var(--e, 0) * 4, 1) / 4 * 0.45)); }
+.info--machine .ln-fx-dolly > * { transform: scale(calc(1 / (1 + round(var(--e, 0) * 4, 1) / 4 * 0.45))); }
+.info--machine :is([data-fx], [data-fx] > *, .info-dial, .info-frame) { transition: transform 160ms var(--info-snap); }
+/* The privacy mark turns like a dial as the hero scrolls away, a notch at a time. */
+.info-dial { transform: rotate(calc(round(var(--h, 0) * 8, 1) * -22.5deg)); }
+/* The three parts: each card rises into place on its rail, a click at a time, like a piston. */
+.info-fx-piston { transform: translateY(calc(round(var(--e, 0) * 5, 1) / 5 * var(--spd, 1) * 160px * var(--info-reach))); opacity: calc(1 - var(--a, 0) * 0.5); }
+.info-machine { position: relative; }
+.info-parts { position: relative; }
+.info-wire { position: absolute; inset: 0 0 auto; overflow: visible; pointer-events: none; }
+.info-wire-rail { stroke: var(--cl-text); stroke-opacity: 0.4; stroke-width: 2; }
+/* The belt indexes: the sealed frames move on in even steps, never a glide. */
+.info-wire-frames { stroke: var(--cl-accent); stroke-width: 6; stroke-dasharray: 10 60; animation: info-belt 1.4s steps(7) infinite; }
+@keyframes info-belt { to { stroke-dashoffset: -70; } }
+@media (max-width: 899px) { .info-wire { display: none; } }
+/* Under the hood: each row slides out like a drawer, the next from the other side. */
+.info-fx-drawer { transform: translateX(calc(round(var(--e, 0) * 4, 1) / 4 * var(--dir, 1) * 120px * var(--info-reach))); opacity: calc(1 - var(--a, 0) * 0.6); }
+/* The case: the cards shuttle in on rails from alternate sides. */
+.info-fx-shuttle { transform: translateX(calc(round(var(--e, 0) * 5, 1) / 5 * var(--dir, 1) * 200px * var(--info-reach))); opacity: calc(1 - var(--a, 0) * 0.5); }
+/* Follow one frame: the frame holds still while the machines come through; each is a toothed
+   ring that turns a notch for every stretch of flight, and the frame flips once at each. */
+.info-gate {
+  position: absolute; left: 50%; top: 50%; inline-size: 560px; block-size: 560px; margin: -280px 0 0 -280px; pointer-events: none;
+  transform: translateZ(calc((var(--fly, 1020) + var(--z, 0)) * 1px));
+  opacity: min(calc((800 - var(--fly, 1020) - var(--z, 0)) / 400), calc((3300 + var(--fly, 1020) + var(--z, 0)) / 1100));
+}
+.info-gate::before {
+  content: ''; position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%;
+  border: 3px dashed color-mix(in srgb, var(--cl-whipped-cream) 55%, transparent);
+  transform: rotate(calc(round(var(--fly, 1020) / 120, 1) * 6deg)); transition: transform 160ms var(--info-snap);
+}
+.info-gate[data-last]::before { border-style: solid; border-color: var(--cl-tangerine); }
+.info-gate-label {
+  position: absolute; left: 50%; top: -22px; transform: translateX(-50%); white-space: nowrap;
+  padding: 10px 18px; border: 1.5px solid color-mix(in srgb, var(--cl-whipped-cream) 55%, transparent); border-radius: 999px;
+  background: var(--cl-night-chocolate); color: var(--cl-whipped-cream); font-size: 18px; font-weight: 700;
+}
+.info-gate[data-last] .info-gate-label { border-color: var(--cl-tangerine); color: var(--cl-tangerine); }
+.info-frame {
+  position: absolute; left: 50%; top: 50%; inline-size: 132px; block-size: 132px; margin: -66px 0 0 -66px;
+  display: grid; place-items: center; border-radius: 28px; background: var(--cl-tangerine);
+  transform: rotate(calc(round(down, (var(--fly, 1020) + 500) / 900, 1) * 180deg));
+}
+@media (max-width: 480px) { .info-gate { scale: 0.6; } .info-frame { scale: 0.8; } }
+
+.info--flow { --info-flow: cubic-bezier(0.22, 1, 0.36, 1); }
+.info--flow .ln-guide-halo { animation-duration: 2.6s; }
+.info--flow :is([data-fx], .info-float) { transition: transform 600ms var(--info-flow), opacity 600ms var(--info-flow), clip-path 600ms var(--info-flow); }
+/* The cover floats off as the hero scrolls away, turning on a slow curve; at rest it bobs. */
+.info-float { transform: translateY(calc(var(--h, 0) * 80px)) rotate(calc(sin(var(--h, 0) * 2.4rad) * 12deg)) scale(calc(1 + var(--h, 0) * 0.15)); animation: info-bob 6s ease-in-out infinite; }
+@keyframes info-bob { 50% { translate: 0 -8px; } }
+/* When a room opens: each card comes in on its own S-curve and settles. */
+.info-fx-float {
+  transform: translate(calc(sin(var(--e, 0) * var(--k, 2) * 1rad) * 48px * var(--info-reach)), calc(var(--e, 0) * var(--spd, 1) * 140px * var(--info-reach))) rotate(calc(var(--e, 0) * var(--k, 2) * -2deg));
+  opacity: calc(1 - var(--a, 0) * 0.55);
+}
+/* When it's over: each line ripples sideways and comes to rest. */
+.info-fx-ripple { transform: translateX(calc(sin(var(--e, 0) * var(--k, 2) * 1.4rad) * 28px * var(--info-reach))); }
+/* When the room closes: the records drift off on waves as the table clears. */
+.info-clear-stage { background: var(--cl-limoncello); color: var(--cl-chocolate); }
+.ln-page .info-clear-eyebrow, .ln-page .info-clear-accent { color: var(--cl-paprika); }
+.ln-page :is(.info-clear-title, .info-clear-body) { color: var(--cl-chocolate); }
+.info-record {
+  position: absolute; left: 50%; top: 50%; white-space: nowrap; padding: 12px 20px; pointer-events: none;
+  border: 2px solid var(--cl-chocolate); border-radius: 999px; background: var(--cl-limoncello); color: var(--cl-chocolate);
+  font-size: 20px; font-weight: 700;
+  transform: translate(-50%, -50%) translate3d(
+    calc(var(--x) * (1 + var(--fly, 1200) / 1500) * 1px + sin((var(--fly, 1200) / 900 + var(--r)) * 1rad) * 60px),
+    calc(var(--y) * (1 + var(--fly, 1200) / 1500) * 1px + cos((var(--fly, 1200) / 1100 + var(--r)) * 1rad) * 40px),
+    calc((var(--z) - var(--fly, 1200)) * 1px)) rotate(calc(var(--r) * (1 + var(--fly, 1200) / 800) * 1deg));
+  opacity: calc(1.15 - var(--fly, 1200) / 2600);
+}
+/* Nothing written down: the cards ride in on a wave. */
+.info-fx-wave {
+  transform: translateY(calc(var(--e, 0) * var(--spd, 1) * 110px * var(--info-reach) + sin(var(--e, 0) * var(--k, 2) * 1.8rad) * 30px * var(--info-reach))) rotate(calc(sin(var(--e, 0) * var(--k, 2) * 1rad) * 3deg));
+  opacity: calc(1 - var(--a, 0) * 0.5);
+}
+/* Never kept: the card opens like an iris, and the struck records rise into it like bubbles;
+   Your trust stays put. */
+.info-fx-iris { clip-path: circle(calc(75% - var(--a, 0) * 62%) at 50% 50%); }
+.info-fx-bubble { transform: translate(calc(sin(var(--e, 0) * var(--k, 2) * 1.6rad) * 22px * var(--info-reach)), calc(var(--e, 0) * var(--spd, 1) * 70px * var(--info-reach))); opacity: calc(1 - var(--a, 0) * 0.7); }
+/* The honest limits: each card hangs from its top edge and sways in. */
+.info-fx-sway { transform-origin: 50% 0%; transform: translateY(calc(var(--e, 0) * 70px * var(--info-reach))) rotate(calc(sin(var(--e, 0) * var(--k, 2) * 1.2rad) * 7deg)); opacity: calc(1 - var(--a, 0) * 0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .info :is([data-fx], [data-fx] > *, .info-dial, .info-frame, .info-float) { transition: none; animation: none; }
+  .info .info-gate::before { transition: none; }
+  .info .info-wire-frames { animation: none; opacity: 0; }
+  .info .info-fx-iris { clip-path: none; }
+}
+:root[data-motion='still'] .info :is([data-fx], [data-fx] > *, .info-dial, .info-frame, .info-float) { transition: none; animation: none; }
+:root[data-motion='still'] .info .info-gate::before { transition: none; }
+:root[data-motion='still'] .info .info-wire-frames { animation: none; opacity: 0; }
+:root[data-motion='still'] .info .info-fx-iris { clip-path: none; }
+
+@media (max-width: 759px) {
+  .info-hero { padding-block-start: 16px; }
+  .info-badge { inline-size: 180px; block-size: 180px; }
+  .info-never-card { padding: 28px 20px; border-radius: 24px; }
+}
