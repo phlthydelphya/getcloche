@@ -1,15 +1,17 @@
 # Cloche
 
-End-to-end encrypted video calls in the browser, for rooms of up to 60 people. Nothing to
-install and no account: the host makes a room, sends the link, and lets each guest in. Public
-beta at <https://getcloche.app>.
+A room on the internet where the conversations you have are between you and your people.
 
-**Security status:** Cloche has not been audited by an outside security firm. What it claims,
-what backs each claim today, and what has not been checked yet is in
-[`docs/security/CLAIMS-AND-EVIDENCE.md`](docs/security/CLAIMS-AND-EVIDENCE.md). To report a
-security problem, see [`SECURITY.md`](SECURITY.md).
+Cloche is end-to-end encrypted video calls in the browser, for up to 60 people in a room.
+Nothing to install, and no account. The host makes a room, sends the link, and lets each guest
+in. When everyone steps out, the room is gone. The public beta is at <https://getcloche.app>.
 
-## How it works
+**Where we stand on security:** no outside security firm has audited Cloche yet. What we claim,
+what backs each claim today, and what nobody has checked yet are all written down in
+[`docs/security/CLAIMS-AND-EVIDENCE.md`](docs/security/CLAIMS-AND-EVIDENCE.md). Found a security
+problem? Tell us the way [`SECURITY.md`](SECURITY.md) describes.
+
+## How the room works
 
 ```text
 browser ── HTTPS + WebSocket ── Caddy ── meet-signal ── private Colibri2 REST ── Jitsi Videobridge
@@ -24,19 +26,21 @@ browser ── HTTPS + WebSocket ── Caddy ── meet-signal ── private 
 | `jvb/` | Jitsi Videobridge configuration. The bridge forwards encrypted frames it cannot read. |
 | `deploy/` | The beta's Caddy front door, the beta gate (`deploy/beta-gate/`, Telegram invitations) and the Compose overlays. |
 
-The host's browser makes the room password and keeps it in the link after the `#`, which never
-reaches a server. A guest knocks with a proof that it holds the password; the host's browser
-checks it and the host decides. Each browser seals every audio and video frame with AES-GCM
-under keys taken from the room's current MLS epoch before the frame leaves it; the keys change
-whenever someone joins or leaves. A frame with no key, a bad tag or the wrong format is dropped,
-never shown or sent in the clear. The frame format is documented at the top of
-`client/crypto-worker.js`.
+The host's browser makes the room password and tucks it into the link, after the `#`. That part
+of a link never reaches a server. A guest knocks with proof that they hold the password. The
+host's browser checks the proof, and the host decides who comes in.
 
-The server that relays the call also serves the code that holds the keys. A compromised server
-could serve code that leaks them; there is not yet a way for you to check the code you are sent.
-That and the other known gaps are listed in the claims document.
+Before a frame of sound or picture leaves your device, your browser seals it with AES-GCM, under
+keys taken from the room's current MLS epoch. The keys change whenever someone comes in or steps
+out. A frame with no key, a bad tag or the wrong format is dropped. It is never shown, and never
+sent in the clear. The frame format is written up at the top of `client/crypto-worker.js`.
 
-## Run it
+Here's what we can't promise yet. The server that relays your call also serves the code that
+holds the keys. A compromised server could serve code that leaks them, and there isn't yet a way
+for you to check the code you're sent. That gap, and the others we know about, are in the claims
+document.
+
+## Run your own room
 
 Install Docker. Copy `.env.example` to `.env` and set `JVB_ADVERTISE_IPS` to your machine's LAN
 address, even for a call on one machine. Then:
@@ -45,8 +49,9 @@ address, even for a call on one machine. Then:
 docker compose up --build
 ```
 
-Open <http://localhost:8080> in two or three browser windows and join the same room. The Docker
-build compiles the Rust crate and the WebAssembly; no local Rust, Go or wasm-pack is needed.
+Open <http://localhost:8080> in two or three browser windows, join the same room, and wave at
+yourself. The Docker build compiles the Rust crate and the WebAssembly, so you don't need Rust,
+Go or wasm-pack on your machine.
 
 - The defaults are HTTP **8080** and media UDP **10000**; set `HTTP_PORT` and `JVB_PORT` in
   `.env` to move them. The HTTP port is published on every interface, for LAN use.
@@ -54,10 +59,10 @@ build compiles the Rust crate and the WebAssembly; no local Rust, Go or wasm-pac
   reverse proxy, set `TRUSTED_PROXIES` to its address so the room-creation limit sees real
   callers. meet-signal can also serve TLS 1.3 itself with `TLS_CERT_FILE` and `TLS_KEY_FILE`.
 - There is no TURN server, so very restrictive networks may not connect.
-- Anything you put in front of meet-signal must keep its access log off: the WebSocket address
-  carries the room id.
+- Keep the access log off on anything you put in front of meet-signal. The WebSocket address
+  carries the room id, and no log should keep that.
 
-## Check it
+## Check our work
 
 ```sh
 npm ci
@@ -73,12 +78,12 @@ npm run security:scan     # known vulnerabilities in what ships (needs govulnche
 
 `npm run test:mls` runs the MLS integration tests against the Node build of the WebAssembly
 (`scripts/build-wasm.sh`). The two workflows in `.github/workflows/` run all of this on every
-pull request, the Rust tests whenever `mls-wasm/` changes; `security.yml` also fuzzes the parsers that read what strangers send and runs
-every Monday.
+pull request, and the Rust tests whenever `mls-wasm/` changes. `security.yml` also fuzzes the
+parsers that read what strangers send, and runs every Monday.
 
 ## License
 
 Cloche is free software under the GNU Affero General Public License v3.0 ([`LICENSE`](LICENSE)).
-If you run a modified version for other people, the AGPL asks you to offer them its source.
+If you run a changed version for other people, the AGPL asks you to offer them its source too.
 Third-party components and their licences are listed in
 [`client/public/THIRD-PARTY-NOTICES.txt`](client/public/THIRD-PARTY-NOTICES.txt).
